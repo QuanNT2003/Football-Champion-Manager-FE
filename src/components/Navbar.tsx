@@ -1,3 +1,4 @@
+import { useTournamentLocale } from '../utils/tournamentLocalization';
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useNavigate, useLocation } from 'react-router-dom';
 import {
@@ -48,6 +49,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onLogout,
   onOpenLogin,
 }) => {
+  const { comp: competitionName, subTitle } = useTournamentLocale();
   const navigate = useNavigate();
   const location = useLocation();
   const { t, language, setLanguage, languages, currentLanguageOption } = useTranslation();
@@ -360,7 +362,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           }}
                         >
                           <Trophy size={15} color="#16a34a" />
-                          <span>{t('standings.domestic_comps', 'Giải Quốc Nội')} ({federationMenu?.country?.name || 'Domestic'})</span>
+                          <span>{t('standings.domestic_comps', 'Giải Quốc Nội')} ({subTitle(federationMenu?.country?.name) || t('standings.domestic_comps')})</span>
                         </div>
 
                         {/* 1. Vietnam League */}
@@ -413,10 +415,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                             </div>
                             <div>
                               <div style={{ fontSize: '0.86rem', fontWeight: isLeagueActive ? 800 : 700 }}>
-                                {federationMenu?.domestic?.league?.name || 'League'}
+                                {competitionName(federationMenu?.domestic?.league?.name) || t('standings.domestic_comps')}
                               </div>
                               <div style={{ fontSize: '0.72rem', color: isLeagueActive ? '#16a34a' : '#64748b' }}>
-                                4 Hạng Đấu (T1 - T4)
+                                {t('federation.league_format')}
                               </div>
                             </div>
                           </div>
@@ -478,10 +480,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                               </div>
                               <div>
                                 <div style={{ fontSize: '0.86rem', fontWeight: isNatCupActive ? 800 : 700 }}>
-                                  {federationMenu.domestic.nationalCup.name}
+                                  {competitionName(federationMenu.domestic.nationalCup.name)}
                                 </div>
                                 <div style={{ fontSize: '0.72rem', color: isNatCupActive ? '#16a34a' : '#64748b' }}>
-                                  Cúp Quốc Gia (Knockout)
+                                  {t('federation.knockout_format')}
                                 </div>
                               </div>
                             </div>
@@ -544,10 +546,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                               </div>
                               <div>
                                 <div style={{ fontSize: '0.86rem', fontWeight: isSuperCupActive ? 800 : 700 }}>
-                                  {federationMenu.domestic.superCup.name}
+                                  {competitionName(federationMenu.domestic.superCup.name)}
                                 </div>
                                 <div style={{ fontSize: '0.72rem', color: isSuperCupActive ? '#16a34a' : '#64748b' }}>
-                                  Tranh Siêu Cúp
+                                  {t('federation.super_cup_format')}
                                 </div>
                               </div>
                             </div>
@@ -610,10 +612,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                               </div>
                               <div>
                                 <div style={{ fontSize: '0.86rem', fontWeight: isYouthCupActive ? 800 : 700 }}>
-                                  {federationMenu.domestic.youthCup.name}
+                                  {competitionName(federationMenu.domestic.youthCup.name)}
                                 </div>
                                 <div style={{ fontSize: '0.72rem', color: isYouthCupActive ? '#16a34a' : '#64748b' }}>
-                                  Vòng Bảng & Knockout (32 Đội U21)
+                                  {t('federation.youth_format')}
                                 </div>
                               </div>
                             </div>
@@ -710,10 +712,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                                 </div>
                                 <div>
                                   <div style={{ fontSize: '0.84rem', fontWeight: isActive ? 800 : 700 }}>
-                                    {comp.name}
+                                    {competitionName(comp.name, comp)}
                                   </div>
                                   <div style={{ fontSize: '0.72rem', color: isActive ? '#16a34a' : '#64748b' }}>
-                                    Vòng Bảng & Knockout
+                                    {t('federation.group_knockout_format')}
                                   </div>
                                 </div>
                               </div>
@@ -809,10 +811,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                                 </div>
                                 <div>
                                   <div style={{ fontSize: '0.84rem', fontWeight: isActive ? 800 : 700 }}>
-                                    {comp.name}
+                                    {competitionName(comp.name, comp)}
                                   </div>
                                   <div style={{ fontSize: '0.72rem', color: isActive ? '#16a34a' : '#64748b' }}>
-                                    Giải Đấu Quốc Tế
+                                    {t('standings.international_comps')}
                                   </div>
                                 </div>
                               </div>

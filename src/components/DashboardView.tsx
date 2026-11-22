@@ -1,3 +1,4 @@
+import { formatKickoffTime } from '../utils/matchTime';
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Club, TimelineData, DashboardData } from '../types';
@@ -102,18 +103,6 @@ export const DashboardView: React.FC<Props> = ({
 
   const hasValidLogo = club.logo_url && !logoError && !club.logo_url.includes('default_logo');
 
-  // Format kickoff time (e.g. 1970-01-01T20:00:00.000Z -> 20:00)
-  const formatKickoffTime = (timeStr?: string | null) => {
-    if (!timeStr) return '20:00';
-    if (timeStr.includes('T')) {
-      const timePart = timeStr.split('T')[1];
-      return timePart ? timePart.slice(0, 5) : '20:00';
-    }
-    if (timeStr.includes(':')) {
-      return timeStr.slice(0, 5);
-    }
-    return String(timeStr);
-  };
 
 
   // Format currency

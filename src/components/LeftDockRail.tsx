@@ -4,6 +4,7 @@ import {
   LayoutDashboard,
   Trophy,
   Users,
+  Sprout,
   Compass,
   Dumbbell,
   Briefcase,
@@ -53,6 +54,15 @@ export const LeftDockRail: React.FC<Props> = ({ squadCount = 16 }) => {
             {squadCount > 0 && <span className="dock-badge">{squadCount}</span>}
           </div>
           <span className="dock-item-label">{t('nav.dock.squad')}</span>
+        </NavLink>
+
+        <NavLink
+          to="/academy"
+          className={({ isActive }) => `dock-item ${isActive ? 'active' : ''}`}
+          title={t('academy.nav')}
+        >
+          <div className="dock-icon-box"><Sprout size={20} /></div>
+          <span className="dock-item-label">{t('academy.nav')}</span>
         </NavLink>
 
         <NavLink

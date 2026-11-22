@@ -10,6 +10,7 @@ import { GameLayout } from './layouts/GameLayout';
 import { AuthScreen } from './components/AuthScreen';
 import { ClubOnboardingScreen } from './components/ClubOnboardingScreen';
 import { DashboardView } from './components/DashboardView';
+import { AcademyView } from './components/AcademyView';
 import { SquadView } from './components/SquadView';
 import { TacticsView } from './components/TacticsView';
 import { MatchCenterView } from './components/MatchCenterView';
@@ -267,6 +268,10 @@ export function App() {
               onRefreshSquad={() => club && loadClubSquad(club.id)}
             />
           }
+        />
+        <Route
+          path="/academy"
+          element={club && <AcademyView key={`${club.id}:${timeline?.season?.id ?? ''}`} clubId={club.id} seasonId={timeline?.season?.id} onSelectPlayer={setSelectedPlayer} onSquadChanged={refreshClubData} />}
         />
         <Route
           path="/staff"
