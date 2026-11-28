@@ -65,12 +65,13 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [newsLoading, setNewsLoading] = useState(false);
 
   useEffect(() => {
+    let cancelled = false;
     if (club?.id) {
       setNewsLoading(true);
       clubsApi
         .getNews(club.id, 1, 15)
         .then((res) => {
-          if (res && res.items) {
+          if (!cancelled && res && res.items) {
             setClubNews(res.items);
           }
         })
@@ -78,10 +79,14 @@ export const Navbar: React.FC<NavbarProps> = ({
           console.warn('Failed to load club news for navbar:', err);
         })
         .finally(() => {
-          setNewsLoading(false);
+          if (!cancelled) setNewsLoading(false);
         });
+    } else {
+      setClubNews([]);
+      setNewsLoading(false);
     }
-  }, [club?.id]);
+    return () => { cancelled = true; };
+  }, [club?.id, showNewsModal]);
 
   useEffect(() => {
     const cId = club?.country_id?.toString() || '1';
