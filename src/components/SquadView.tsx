@@ -1,3 +1,5 @@
+import { PlayerAvailabilityBadges } from './common/PlayerAvailabilityBadges';
+import { hasPlayerRestrictions } from '../utils/playerAvailability';
 import { useTranslation } from '../i18n';
 import { PlayerAvatar } from './common/PlayerAvatar';
 import React, { useState } from 'react';
@@ -269,6 +271,7 @@ export const SquadView: React.FC<Props> = ({ players, onSelectPlayer, onRefreshS
                         <div>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                             <strong style={{ color: '#0f172a', fontSize: '0.95rem' }}>{playerName}</strong>
+                            <PlayerAvailabilityBadges player={player} onInspect={() => onSelectPlayer(player)} />
                             {player.is_on_loan && (
                               <span
                                 style={{
@@ -340,24 +343,12 @@ export const SquadView: React.FC<Props> = ({ players, onSelectPlayer, onRefreshS
                         </span>
                       </div>
                     </td>
-                    <td>
-                      {player.status?.is_injured ? (
-                        <span style={{ background: '#fee2e2', color: '#dc2626', border: '1px solid #fecaca', padding: '2px 8px', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 700 }}>
-                          {t('squad.status_injured', 'Chấn Thương 🚑')}
-                        </span>
-                      ) : player.status?.is_suspended ? (
-                        <span style={{ background: '#fee2e2', color: '#dc2626', border: '1px solid #fecaca', padding: '2px 8px', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 700 }}>
-                          {t('squad.status_suspended', 'Treo Giò 🟥')}
-                        </span>
-                      ) : player.status?.is_transfer_listed ? (
-                        <span style={{ background: '#fef3c7', color: '#b45309', border: '1px solid #fde68a', padding: '2px 8px', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 700 }}>
-                          {t('squad.status_listed', 'Rao Bán 🏷️')}
-                        </span>
+                    <td className="squad-status-cell">
+                      {!hasPlayerRestrictions(player) && (player.status?.is_transfer_listed ? (
+                        <span className="badge badge-warning">{t('squad.status_listed', 'Rao Bán 🏷️')}</span>
                       ) : (
-                        <span style={{ background: '#dcfce7', color: '#15803d', border: '1px solid #bbf7d0', padding: '2px 8px', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 700 }}>
-                          {t('squad.status_ready', 'Sẵn Sàng')}
-                        </span>
-                      )}
+                        <span className="badge badge-success">{t('squad.status_ready', 'Sẵn Sàng')}</span>
+                      ))}
                     </td>
                     <td>
                       <strong style={{ color: '#059669', fontFamily: 'var(--font-game)', fontSize: '0.95rem' }}>

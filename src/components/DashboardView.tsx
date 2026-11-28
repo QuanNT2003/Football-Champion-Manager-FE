@@ -1,3 +1,5 @@
+import { MatchScorers } from './MatchScorers';
+import { MatchPreviewLink } from './MatchPreviewLink';
 import { formatKickoffTime } from '../utils/matchTime';
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -18,6 +20,7 @@ import { useTournamentLocale } from '../utils/tournamentLocalization';
 interface Props {
   club: Club | null;
   timeline: TimelineData | null;
+  onMatchSimulated?: () => void | Promise<void>;
   onUpgradeFacility?: (facilityId: string) => void;
   onSwitchTab?: (tab: string) => void;
 }
@@ -25,6 +28,7 @@ interface Props {
 export const DashboardView: React.FC<Props> = ({
   club,
   timeline,
+  onMatchSimulated,
 }) => {
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -341,10 +345,10 @@ export const DashboardView: React.FC<Props> = ({
 
             {/* Stadium Action Buttons */}
             <div className="pitch-action-buttons">
-              <button className="btn-full-match-details" onClick={() => navigate('/matches')}>
+              <MatchPreviewLink matchId={nextMatch?.id} onMatchSimulated={async () => { if (club) setDashboardData(await clubsApi.getDashboard(club.id)); await onMatchSimulated?.(); }} className="btn-full-match-details">
                 <Play size={14} className="fill-current" />
                 <span>{t('dashboard.match.details_btn')}</span>
-              </button>
+              </MatchPreviewLink>
               <button className="btn-tactics-quick" onClick={() => navigate('/tactics')}>
                 <Compass size={14} />
                 <span>{t('dashboard.match.tactics_btn')}</span>
@@ -364,7 +368,7 @@ export const DashboardView: React.FC<Props> = ({
                 >
                   {lastMatch.home_club_name}
                 </span>
-                <span className="last-score-pill">{lastMatch.home_score} - {lastMatch.away_score}</span>
+                <MatchPreviewLink matchId={lastMatch.id} onMatchSimulated={async () => { if (club) setDashboardData(await clubsApi.getDashboard(club.id)); await onMatchSimulated?.(); }} className="last-score-pill match-dashboard-result" aria-label={t('matches.match_details')}><span>{lastMatch.home_score} - {lastMatch.away_score}</span><MatchScorers goals={lastMatch.scorers || []} homeId={lastMatch.home_club_id} awayId={lastMatch.away_club_id} /></MatchPreviewLink>
                 <span
                   className={`font-bold text-slate-700 ${lastMatch.away_club_id ? 'cursor-pointer hover:text-emerald-700 hover:underline' : ''}`}
                   onClick={() => lastMatch.away_club_id && navigate(`/clubs/${lastMatch.away_club_id}`)}

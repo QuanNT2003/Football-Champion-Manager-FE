@@ -1,3 +1,4 @@
+import { MatchDetailView } from './components/MatchDetailView';
 import React, { useState, useEffect, useCallback } from 'react';
 import { Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { Club, Player, TimelineData, User } from './types';
@@ -254,6 +255,7 @@ export function App() {
             <DashboardView
               club={club}
               timeline={timeline}
+              onMatchSimulated={refreshClubData}
               onUpgradeFacility={handleUpgradeFacility}
             />
           }
@@ -292,6 +294,7 @@ export function App() {
             />
           }
         />
+        <Route path="/matches/:id" element={<MatchDetailView onMatchSimulated={refreshClubData} />} />
         <Route
           path="/matches"
           element={
@@ -354,7 +357,7 @@ export function App() {
             />
           }
         />
-        <Route path="/clubs/:id" element={<ClubDetailView />} />
+        <Route path="/clubs/:id" element={<ClubDetailView onMatchSimulated={refreshClubData} />} />
       </Route>
 
       {/* Fallback Catch-all Route */}
