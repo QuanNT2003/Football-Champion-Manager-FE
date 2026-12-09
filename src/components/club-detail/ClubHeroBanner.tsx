@@ -25,9 +25,9 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
   return (
     <section
       style={{
-        background: '#ffffff',
+        background: 'var(--game-surface)',
         borderRadius: '20px',
-        border: '1.5px solid #e2e8f0',
+        border: '1.5px solid var(--game-line)',
         boxShadow: '0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04)',
         position: 'relative',
         overflow: 'hidden',
@@ -42,7 +42,7 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
           left: 0,
           right: 0,
           height: '4px',
-          background: 'linear-gradient(90deg, #10b981 0%, #059669 40%, #16a34a 70%, #3b82f6 100%)',
+          background: 'linear-gradient(90deg, var(--game-green-strong) 0%, var(--game-green-strong) 40%, var(--game-green-strong) 70%, var(--game-info-strong) 100%)',
         }}
       />
 
@@ -58,9 +58,9 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
                 borderRadius: '18px',
                 background:
                   club.logo_url && !club.logo_url.includes('default_logo')
-                    ? '#ffffff'
-                    : 'linear-gradient(135deg, #10b981 0%, #047857 100%)',
-                border: '2px solid #bbf7d0',
+                    ? 'var(--game-surface)'
+                    : 'linear-gradient(135deg, var(--game-green-strong) 0%, var(--game-green-deep) 100%)',
+                border: '2px solid var(--game-green-line)',
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
@@ -82,7 +82,7 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
                     style={{
                       fontSize: '1.45rem',
                       fontWeight: 900,
-                      color: '#ffffff',
+                      color: 'var(--game-on-color)',
                       letterSpacing: '0.5px',
                       textTransform: 'uppercase',
                       lineHeight: 1.1,
@@ -90,7 +90,7 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
                   >
                     {club.short_name || club.name.slice(0, 3).toUpperCase()}
                   </span>
-                  <span style={{ fontSize: '10px', color: '#fef08a', marginTop: '2px' }}>★</span>
+                  <span style={{ fontSize: '10px', color: 'var(--game-gold)', marginTop: '2px' }}>★</span>
                 </>
               )}
             </div>
@@ -103,7 +103,7 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
                     fontSize: '1.85rem',
                     fontWeight: 900,
                     margin: 0,
-                    color: '#0f172a',
+                    color: 'var(--game-ink)',
                     letterSpacing: '-0.5px',
                     lineHeight: 1.2,
                   }}
@@ -117,9 +117,9 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
                       fontWeight: 800,
                       padding: '3px 9px',
                       borderRadius: '6px',
-                      background: '#ecfdf5',
-                      color: '#065f46',
-                      border: '1px solid #a7f3d0',
+                      background: 'var(--game-accent-soft)',
+                      color: 'var(--game-success)',
+                      border: '1px solid var(--game-green-line)',
                     }}
                   >
                     {club.short_name}
@@ -142,11 +142,11 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '6px',
-                    background: '#f8fafc',
+                    background: 'var(--game-input)',
                     padding: '4px 11px',
                     borderRadius: '20px',
-                    border: '1px solid #e2e8f0',
-                    color: '#334155',
+                    border: '1px solid var(--game-line)',
+                    color: 'var(--game-text)',
                     fontWeight: 600,
                   }}
                 >
@@ -165,15 +165,15 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '6px',
-                    background: '#fefce8',
-                    color: '#854d0e',
+                    background: 'var(--game-gold-soft)',
+                    color: 'var(--game-gold)',
                     padding: '4px 11px',
                     borderRadius: '20px',
                     fontWeight: 700,
-                    border: '1px solid #fef08a',
+                    border: '1px solid var(--game-gold-line)',
                   }}
                 >
-                  <Trophy size={13} style={{ color: '#ca8a04' }} />
+                  <Trophy size={13} style={{ color: 'var(--game-gold)' }} />
                   <span>
                     {comp(club.current_competition?.name || `Tier ${club.current_competition?.tier || 1}`)}
                   </span>
@@ -184,15 +184,15 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '6px',
-                    background: '#f0fdf4',
+                    background: 'var(--game-accent-soft)',
                     padding: '4px 11px',
                     borderRadius: '20px',
-                    border: '1px solid #bbf7d0',
-                    color: '#166534',
+                    border: '1px solid var(--game-green-line)',
+                    color: 'var(--game-accent)',
                     fontWeight: 600,
                   }}
                 >
-                  <Calendar size={13} style={{ color: '#16a34a' }} />
+                  <Calendar size={13} style={{ color: 'var(--game-accent)' }} />
                   <span>
                     {t('club_detail.founded')}: <strong>{club.founded_year || 1990}</strong>
                   </span>
@@ -204,15 +204,15 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '6px',
-                      background: '#f1f5f9',
+                      background: 'var(--game-raised)',
                       padding: '4px 11px',
                       borderRadius: '20px',
-                      border: '1px solid #cbd5e1',
-                      color: '#334155',
+                      border: '1px solid var(--game-line-strong)',
+                      color: 'var(--game-text)',
                       fontWeight: 600,
                     }}
                   >
-                    <Building2 size={13} style={{ color: '#0284c7' }} />
+                    <Building2 size={13} style={{ color: 'var(--game-info)' }} />
                     <span>
                       {club.stadium.name} ({(club.stadium.capacity || 25000).toLocaleString()}{' '}
                       {t('club_detail.seats')})
@@ -233,8 +233,8 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
           >
             <div
               style={{
-                background: '#fffbeb',
-                border: '1px solid #fde68a',
+                background: 'var(--game-gold-soft)',
+                border: '1px solid var(--game-gold-line)',
                 borderRadius: '12px',
                 padding: '10px 14px',
                 display: 'flex',
@@ -247,11 +247,11 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
                   width: '32px',
                   height: '32px',
                   borderRadius: '8px',
-                  background: '#fef3c7',
+                  background: 'var(--game-gold-soft)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: '#d97706',
+                  color: 'var(--game-gold)',
                   flexShrink: 0,
                 }}
               >
@@ -262,13 +262,13 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
                   style={{
                     fontSize: '0.7rem',
                     fontWeight: 700,
-                    color: '#92400e',
+                    color: 'var(--game-gold)',
                     textTransform: 'uppercase',
                   }}
                 >
                   {t('club_detail.reputation')}
                 </div>
-                <div style={{ fontSize: '1.15rem', fontWeight: 900, color: '#b45309', lineHeight: 1.1 }}>
+                <div style={{ fontSize: '1.15rem', fontWeight: 900, color: 'var(--game-gold)', lineHeight: 1.1 }}>
                   {club.reputation}
                 </div>
               </div>
@@ -276,8 +276,8 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
 
             <div
               style={{
-                background: '#f0fdfa',
-                border: '1px solid #99f6e4',
+                background: 'var(--game-teal-soft)',
+                border: '1px solid var(--game-teal-line)',
                 borderRadius: '12px',
                 padding: '10px 14px',
                 display: 'flex',
@@ -290,11 +290,11 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
                   width: '32px',
                   height: '32px',
                   borderRadius: '8px',
-                  background: '#ccfbf1',
+                  background: 'var(--game-teal-soft)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: '#0d9488',
+                  color: 'var(--game-teal)',
                   flexShrink: 0,
                 }}
               >
@@ -305,13 +305,13 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
                   style={{
                     fontSize: '0.7rem',
                     fontWeight: 700,
-                    color: '#115e59',
+                    color: 'var(--game-teal)',
                     textTransform: 'uppercase',
                   }}
                 >
                   {t('club_detail.world_rank')}
                 </div>
-                <div style={{ fontSize: '1.15rem', fontWeight: 900, color: '#0f766e', lineHeight: 1.1 }}>
+                <div style={{ fontSize: '1.15rem', fontWeight: 900, color: 'var(--game-teal)', lineHeight: 1.1 }}>
                   #{club.world_rank || 1}
                 </div>
               </div>
@@ -319,8 +319,8 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
 
             <div
               style={{
-                background: '#f0fdf4',
-                border: '1px solid #bbf7d0',
+                background: 'var(--game-accent-soft)',
+                border: '1px solid var(--game-green-line)',
                 borderRadius: '12px',
                 padding: '10px 14px',
                 display: 'flex',
@@ -333,11 +333,11 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
                   width: '32px',
                   height: '32px',
                   borderRadius: '8px',
-                  background: '#dcfce7',
+                  background: 'var(--game-accent-soft)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: '#16a34a',
+                  color: 'var(--game-accent)',
                   flexShrink: 0,
                 }}
               >
@@ -348,13 +348,13 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
                   style={{
                     fontSize: '0.7rem',
                     fontWeight: 700,
-                    color: '#166534',
+                    color: 'var(--game-accent)',
                     textTransform: 'uppercase',
                   }}
                 >
                   {t('club_detail.avg_ovr_label')}
                 </div>
-                <div style={{ fontSize: '1.15rem', fontWeight: 900, color: '#15803d', lineHeight: 1.1 }}>
+                <div style={{ fontSize: '1.15rem', fontWeight: 900, color: 'var(--game-accent)', lineHeight: 1.1 }}>
                   {club.avgOvr || 65}
                 </div>
               </div>
@@ -362,8 +362,8 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
 
             <div
               style={{
-                background: '#faf5ff',
-                border: '1px solid #e9d5ff',
+                background: 'var(--game-violet-soft)',
+                border: '1px solid var(--game-violet-line)',
                 borderRadius: '12px',
                 padding: '10px 14px',
                 display: 'flex',
@@ -376,11 +376,11 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
                   width: '32px',
                   height: '32px',
                   borderRadius: '8px',
-                  background: '#f3e8ff',
+                  background: 'var(--game-violet-soft)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: '#9333ea',
+                  color: 'var(--game-violet)',
                   flexShrink: 0,
                 }}
               >
@@ -391,13 +391,13 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
                   style={{
                     fontSize: '0.7rem',
                     fontWeight: 700,
-                    color: '#6b21a8',
+                    color: 'var(--game-violet)',
                     textTransform: 'uppercase',
                   }}
                 >
                   {t('club_detail.squad_label')}
                 </div>
-                <div style={{ fontSize: '1.15rem', fontWeight: 900, color: '#7e22ce', lineHeight: 1.1 }}>
+                <div style={{ fontSize: '1.15rem', fontWeight: 900, color: 'var(--game-violet)', lineHeight: 1.1 }}>
                   {club.squadCount ?? 0} {t('club_detail.squad_count')}
                 </div>
               </div>
@@ -408,10 +408,10 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
         {/* Right: Manager / Owner Card */}
         <div
           style={{
-            background: '#f8fafc',
+            background: 'var(--game-input)',
             borderRadius: '16px',
             padding: '18px 22px',
-            border: '1.5px solid #e2e8f0',
+            border: '1.5px solid var(--game-line)',
             minWidth: '260px',
             boxShadow: '0 2px 10px rgba(15, 23, 42, 0.04)',
             display: 'flex',
@@ -425,7 +425,7 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
                 fontSize: '0.72rem',
                 fontWeight: 800,
                 textTransform: 'uppercase',
-                color: '#64748b',
+                color: 'var(--game-muted)',
                 letterSpacing: '0.05em',
               }}
             >
@@ -437,9 +437,9 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
                   fontSize: '0.7rem',
                   padding: '3px 8px',
                   borderRadius: '6px',
-                  background: '#f0f9ff',
-                  color: '#0284c7',
-                  border: '1px solid #bae6fd',
+                  background: 'var(--game-info-soft)',
+                  color: 'var(--game-info)',
+                  border: '1px solid var(--game-info-line)',
                   fontWeight: 800,
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -454,9 +454,9 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
                   fontSize: '0.7rem',
                   padding: '3px 8px',
                   borderRadius: '6px',
-                  background: '#f0fdf4',
-                  color: '#15803d',
-                  border: '1px solid #bbf7d0',
+                  background: 'var(--game-accent-soft)',
+                  color: 'var(--game-accent)',
+                  border: '1px solid var(--game-green-line)',
                   fontWeight: 800,
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -475,14 +475,14 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
                 height: '44px',
                 borderRadius: '50%',
                 background: club.isAiManaged
-                  ? 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)'
-                  : 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                  ? 'var(--game-info-strong)'
+                  : 'var(--game-green-strong)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 fontWeight: 900,
                 fontSize: '1rem',
-                color: '#ffffff',
+                color: 'var(--game-on-color)',
                 boxShadow: '0 3px 8px rgba(0,0,0,0.12)',
                 flexShrink: 0,
               }}
@@ -498,7 +498,7 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
                 style={{
                   display: 'block',
                   fontSize: '0.96rem',
-                  color: '#0f172a',
+                  color: 'var(--game-ink)',
                   fontWeight: 800,
                   whiteSpace: 'nowrap',
                   overflow: 'hidden',
@@ -508,7 +508,7 @@ export const ClubHeroBanner: React.FC<Props> = ({ club }) => {
                 {club.manager?.username ||
                   (club.isAiManaged ? 'CLB do AI / Liên Đoàn' : 'Ban Huấn Luyện')}
               </strong>
-              <span style={{ fontSize: '0.78rem', color: '#64748b', display: 'block', marginTop: '2px' }}>
+              <span style={{ fontSize: '0.78rem', color: 'var(--game-muted)', display: 'block', marginTop: '2px' }}>
                 {club.manager
                   ? t('club_detail.manager_role_user')
                   : club.isAiManaged

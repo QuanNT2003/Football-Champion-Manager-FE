@@ -1,22 +1,13 @@
-import React, { createContext, useContext, useState, useEffect, useMemo, ReactNode } from 'react';
-import { Language, LanguageOption, SUPPORTED_LANGUAGES, Translations } from './types';
+import React, { useState, useEffect, useMemo, ReactNode } from 'react';
+import { Language, SUPPORTED_LANGUAGES, Translations } from './types';
 import { vi } from './vi';
 import { en } from './en';
+import { I18nContext } from './context';
 
 const dictionaries: Record<Language, Translations> = {
   vi,
   en,
 };
-
-interface I18nContextType {
-  language: Language;
-  setLanguage: (lang: Language) => void;
-  t: (key: string, paramsOrFallback?: Record<string, string | number> | string) => string;
-  languages: LanguageOption[];
-  currentLanguageOption: LanguageOption;
-}
-
-const I18nContext = createContext<I18nContextType | undefined>(undefined);
 
 const STORAGE_KEY = 'fc_language';
 
@@ -84,13 +75,3 @@ export const I18nProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     </I18nContext.Provider>
   );
 };
-
-export const useTranslation = (): I18nContextType => {
-  const context = useContext(I18nContext);
-  if (!context) {
-    throw new Error('useTranslation must be used within an I18nProvider');
-  }
-  return context;
-};
-
-export * from './types';

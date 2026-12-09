@@ -31,10 +31,10 @@ export const TrophyDetailModal: React.FC<TrophyDetailModalProps> = ({ item, onCl
           <div className="modal-summary-banner">
             <div className="modal-badge-large">×{item.count}</div>
             <div>
-              <strong className="text-sm text-slate-800">
+              <strong className="text-sm text-game-ink">
                 {t('trophies.modal_summary', { count: item.count })}
               </strong>
-              <p className="text-xs text-slate-500 m-0">{t('trophies.modal_sub')}</p>
+              <p className="text-xs text-game-muted m-0">{t('trophies.modal_sub')}</p>
             </div>
           </div>
 

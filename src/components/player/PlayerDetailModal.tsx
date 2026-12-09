@@ -4,10 +4,13 @@ import { useTranslation } from '../../i18n';
 import { PlayerSkillsTab } from './PlayerSkillsTab';
 import { PlayerMatchesTab } from './PlayerMatchesTab';
 import { PlayerStatsTab } from './PlayerStatsTab';
+import { PlayerStatusTab } from './PlayerStatusTab';
 import { PlayerTransfersTab } from './PlayerTransfersTab';
 import { PlayerInjuriesTab } from './PlayerInjuriesTab';
 import { PlayerOfferTab } from './PlayerOfferTab';
 import { PlayerContractTab } from './PlayerContractTab';
+import { PlayerEditTab } from './PlayerEditTab';
+import { type PlayerEditResult } from '../../services/player-edit.service';
 import { RenewContractModal } from '../common/RenewContractModal';
 import React, { useState, useEffect } from 'react';
 import { Player, PlayerDetailData } from '../../types';
@@ -42,7 +45,7 @@ export interface Props {
   playersList?: Player[];
   currentClubId?: string;
   cashBalance?: number;
-  initialTab?: 'skills' | 'matches' | 'statistics' | 'transfers' | 'injuries' | 'offer' | 'contract';
+  initialTab?: 'skills' | 'status' | 'matches' | 'statistics' | 'transfers' | 'injuries' | 'offer' | 'contract' | 'edit';
   onClose: () => void;
   onSelectPlayer?: (player: Player) => void;
   onPlayerUpdated?: () => void;
@@ -62,8 +65,11 @@ export const PlayerDetailModal: React.FC<Props> = ({
   onOfferSuccess,
 }) => {
   const { t } = useTranslation();
-  const [detail, setDetail] = useState<PlayerDetailData | null>(null);
+  const [loadedDetail, setDetail] = useState<PlayerDetailData | null>(null);
+  // Discard the previous player's profile immediately while navigating the modal.
+  const detail = loadedDetail && String(loadedDetail.id) === String(player.id) ? loadedDetail : null;
   const [loading, setLoading] = useState<boolean>(true);
+  const [profileError, setProfileError] = useState(false);
   const [isFavorite, setIsFavorite] = useState<boolean>(false);
   const [isMovingSquad, setIsMovingSquad] = useState<boolean>(false);
 
@@ -125,7 +131,11 @@ export const PlayerDetailModal: React.FC<Props> = ({
   // Chỉ hiển thị tab Offer khi: Cầu thủ KHÔNG thuộc CLB của mình VÀ đang trong diện chuyển nhượng
   const isEligibleForOffer = !isOwnClub && (isTransferListed || isLoanListed || isFreeAgent);
 
-  const [activeTab, setActiveTab] = useState<'skills' | 'matches' | 'statistics' | 'transfers' | 'injuries' | 'offer' | 'contract'>(() => {
+  const [activeTab, setActiveTab] = useState<NonNullable<Props['initialTab']>>(() => {
+    if (initialTab === 'edit') return isOwnClub ? 'edit' : 'skills';
+    if (initialTab === 'status') {
+      return isOwnClub ? 'status' : 'skills';
+    }
     if (initialTab === 'offer') {
       return isEligibleForOffer ? 'offer' : 'skills';
     }
@@ -146,7 +156,11 @@ export const PlayerDetailModal: React.FC<Props> = ({
         setActiveTab('skills');
       }
     } else if (initialTab) {
-      if (initialTab === 'contract' && !isOwnClub) {
+      if (initialTab === 'edit' && !isOwnClub) {
+        setActiveTab('skills');
+      } else if (initialTab === 'status' && !isOwnClub) {
+        setActiveTab('skills');
+      } else if (initialTab === 'contract' && !isOwnClub) {
         setActiveTab('skills');
       } else if (initialTab === 'injuries' && !isOwnClub) {
         setActiveTab('skills');
@@ -157,6 +171,10 @@ export const PlayerDetailModal: React.FC<Props> = ({
   }, [initialTab, isEligibleForOffer, isOwnClub]);
 
   useEffect(() => {
+    if (activeTab === 'edit' && !isOwnClub) setActiveTab('skills');
+    if (activeTab === 'status' && !isOwnClub) {
+      setActiveTab('skills');
+    }
     if (activeTab === 'offer' && !isEligibleForOffer) {
       setActiveTab('skills');
     }
@@ -169,6 +187,21 @@ export const PlayerDetailModal: React.FC<Props> = ({
   }, [isEligibleForOffer, isOwnClub, activeTab]);
 
   // Offer State
+  const handleProfileSaved = (result: PlayerEditResult) => {
+    setDetail(current => {
+      if (!current) return current;
+      if (String(current.id) === result.player.id) return {
+        ...current,
+        squad_number: result.player.squad_number ?? undefined,
+        preferred_foot: result.player.preferred_foot,
+        height: `${result.player.height}cm`, weight: `${result.player.weight}kg`,
+      };
+      if (String(current.id) === result.swappedPlayer?.id) return { ...current, squad_number: result.swappedPlayer.squad_number ?? undefined };
+      return current;
+    });
+    onPlayerUpdated?.();
+  };
+
   const [isLoan, setIsLoan] = useState<boolean>(false);
   const [offerAmount, setOfferAmount] = useState<number>(0);
   const [proposedWage, setProposedWage] = useState<number>(0);
@@ -353,10 +386,12 @@ export const PlayerDetailModal: React.FC<Props> = ({
   const fetchPlayerDetail = async (id: string) => {
     try {
       setLoading(true);
+      setProfileError(false);
       const data: any = await playersApi.getPlayerById(id, currentClubId ? String(currentClubId) : undefined);
       setDetail(data);
     } catch (err) {
       console.error('Failed to load player detail:', err);
+      setProfileError(true);
     } finally {
       setLoading(false);
     }
@@ -399,6 +434,8 @@ export const PlayerDetailModal: React.FC<Props> = ({
   useEffect(() => {
     let isMounted = true;
     setLoading(true);
+    setDetail(null);
+    setProfileError(false);
     playersApi
       .getPlayerById(player.id, currentClubId ? String(currentClubId) : undefined)
       .then((data: any) => {
@@ -410,6 +447,7 @@ export const PlayerDetailModal: React.FC<Props> = ({
       .catch((err) => {
         console.error('Failed to load player detail:', err);
         if (isMounted) {
+          setProfileError(true);
           setLoading(false);
         }
       });
@@ -446,12 +484,12 @@ export const PlayerDetailModal: React.FC<Props> = ({
   // Chiều cao & Cân nặng chuẩn hóa từ DB
   const rawHeight = detail?.height || (player as any).height;
   const pHeight = rawHeight && rawHeight !== '-' 
-    ? `${Math.round(parseFloat(String(rawHeight).replace(/[^\d.]/g, '')))} cm` 
+    ? `${parseFloat(String(rawHeight).replace(/[^\d.]/g, ''))} cm`
     : '-';
 
   const rawWeight = detail?.weight || (player as any).weight;
   const pWeight = rawWeight && rawWeight !== '-' 
-    ? `${Math.round(parseFloat(String(rawWeight).replace(/[^\d.]/g, '')))} kg` 
+    ? `${parseFloat(String(rawWeight).replace(/[^\d.]/g, ''))} kg`
     : '-';
 
   // Chân thuận
@@ -529,9 +567,9 @@ export const PlayerDetailModal: React.FC<Props> = ({
                   fontWeight: 800,
                   padding: '3px 8px',
                   borderRadius: '6px',
-                  background: '#fef3c7',
-                  border: '1px solid #fde68a',
-                  color: '#b45309',
+                  background: 'var(--game-gold-soft)',
+                  border: '1px solid var(--game-gold-line)',
+                  color: 'var(--game-gold)',
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '4px',
@@ -541,7 +579,7 @@ export const PlayerDetailModal: React.FC<Props> = ({
               </span>
             )}
             {isOwnClub && (
-              <button className="pm-icon-btn" title={t('player_modal.edit_name_tooltip', 'Chỉnh sửa tên / biệt danh')}>
+              <button type="button" className="pm-icon-btn" title={t('player_edit.title')} aria-label={t('player_edit.title')} onClick={() => setActiveTab('edit')}>
                 <Edit2 size={16} />
               </button>
             )}
@@ -550,7 +588,7 @@ export const PlayerDetailModal: React.FC<Props> = ({
               onClick={() => setIsFavorite(!isFavorite)}
               title={t('player_modal.fav_tooltip', 'Đánh dấu yêu thích')}
             >
-              <Star size={17} fill={isFavorite ? '#eab308' : 'none'} color={isFavorite ? '#eab308' : '#64748b'} />
+              <Star size={17} fill={isFavorite ? 'var(--game-gold)' : 'none'} color={isFavorite ? 'var(--game-gold)' : 'var(--game-muted)'} />
             </button>
 
             {isOwnClub && (
@@ -569,9 +607,9 @@ export const PlayerDetailModal: React.FC<Props> = ({
                   gap: '4px',
                   marginLeft: '6px',
                   opacity: isMovingSquad ? 0.7 : 1,
-                  background: '#ecfdf5',
-                  color: '#047857',
-                  border: '1px solid #a7f3d0',
+                  background: 'var(--game-accent-soft)',
+                  color: 'var(--game-success)',
+                  border: '1px solid var(--game-green-line)',
                 }}
                 onClick={handleDirectMoveSquad}
                 title={
@@ -623,7 +661,7 @@ export const PlayerDetailModal: React.FC<Props> = ({
               </div>
 
               <div style={{ marginTop: '4px' }}>
-                <h3 style={{ margin: '0 0 4px 0', fontSize: '1.12rem', fontWeight: 800, color: '#0f172a' }}>
+                <h3 style={{ margin: '0 0 4px 0', fontSize: '1.12rem', fontWeight: 800, color: 'var(--game-ink)' }}>
                   {pName}
                 </h3>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', flexWrap: 'wrap' }}>
@@ -637,9 +675,9 @@ export const PlayerDetailModal: React.FC<Props> = ({
                         fontWeight: 800,
                         padding: '2px 7px',
                         borderRadius: '4px',
-                        background: '#fef3c7',
-                        border: '1px solid #fde68a',
-                        color: '#b45309',
+                        background: 'var(--game-gold-soft)',
+                        border: '1px solid var(--game-gold-line)',
+                        color: 'var(--game-gold)',
                       }}
                     >
                       🤝 {t('player_modal.badge_loan', 'Mượn')}
@@ -666,9 +704,9 @@ export const PlayerDetailModal: React.FC<Props> = ({
                     justifyContent: 'center',
                     gap: '5px',
                     opacity: isMovingSquad ? 0.7 : 1,
-                    background: '#ecfdf5',
-                    color: '#047857',
-                    border: '1px solid #a7f3d0',
+                    background: 'var(--game-accent-soft)',
+                    color: 'var(--game-success)',
+                    border: '1px solid var(--game-green-line)',
                   }}
                   onClick={handleDirectMoveSquad}
                   title={
@@ -687,14 +725,14 @@ export const PlayerDetailModal: React.FC<Props> = ({
             </div>
 
             {/* OVR & Potential Ratings Card */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', background: '#ffffff', padding: '10px 12px', borderRadius: '10px', border: '1px solid #e2e8f0', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.03)' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', background: 'var(--game-surface)', padding: '10px 12px', borderRadius: '10px', border: '1px solid var(--game-line)', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.03)' }}>
               <div style={{ textAlign: 'center' }}>
-                <span style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>OVR</span>
-                <div style={{ fontSize: '1.25rem', fontWeight: 900, color: '#d97706', fontFamily: 'var(--font-game)' }}>{pOvr}</div>
+                <span style={{ fontSize: '0.72rem', color: 'var(--game-muted)', fontWeight: 700, textTransform: 'uppercase' }}>OVR</span>
+                <div style={{ fontSize: '1.25rem', fontWeight: 900, color: 'var(--game-gold)', fontFamily: 'var(--font-game)' }}>{pOvr}</div>
               </div>
               <div style={{ textAlign: 'center' }}>
-                <span style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>{t('player_modal.col_potential', 'Tiềm năng')}</span>
-                <div style={{ fontSize: '1.25rem', fontWeight: 900, color: '#16a34a', fontFamily: 'var(--font-game)' }}>{pPotential}</div>
+                <span style={{ fontSize: '0.72rem', color: 'var(--game-muted)', fontWeight: 700, textTransform: 'uppercase' }}>{t('player_modal.col_potential', 'Tiềm năng')}</span>
+                <div style={{ fontSize: '1.25rem', fontWeight: 900, color: 'var(--game-accent)', fontFamily: 'var(--font-game)' }}>{pPotential}</div>
                 <div className="pm-stars-wrap" style={{ fontSize: '0.75rem', marginTop: '-2px' }}>{renderStars(pPotential)}</div>
               </div>
             </div>
@@ -750,7 +788,7 @@ export const PlayerDetailModal: React.FC<Props> = ({
               {(detail?.is_on_loan || detail?.contract?.is_loan_contract || player.is_on_loan) && (
                 <div className="pm-info-row">
                   <span className="pm-label">{t('player_modal.parent_club_label', 'CLB Gốc:')}</span>
-                  <span className="pm-value pm-val-bold" style={{ color: '#0369a1', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                  <span className="pm-value pm-val-bold" style={{ color: 'var(--game-info)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                     {detail?.contract?.parent_club_name || detail?.on_loan?.parent_club_name || player.parent_club?.name || t('player_modal.owning_club', 'CLB Chủ Quản')}
                   </span>
                 </div>
@@ -763,7 +801,7 @@ export const PlayerDetailModal: React.FC<Props> = ({
               </div>
               <div className="pm-info-row">
                 <span className="pm-label">{t('player_modal.col_wage', 'Lương tuần:')}</span>
-                <span className="pm-value pm-val-bold" style={{ color: '#047857' }}>
+                <span className="pm-value pm-val-bold" style={{ color: 'var(--game-success)' }}>
                   {pWages}
                 </span>
               </div>
@@ -776,8 +814,8 @@ export const PlayerDetailModal: React.FC<Props> = ({
               </div>
               <div className="pm-info-row">
                 <span className="pm-label">{t('player_modal.experience', 'Kinh nghiệm:')}</span>
-                <span className="pm-value pm-val-bold" style={{ color: '#d97706', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                  <Zap size={14} fill="#f59e0b" color="#f59e0b" />
+                <span className="pm-value pm-val-bold" style={{ color: 'var(--game-gold)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                  <Zap size={14} fill="var(--game-gold)" color="var(--game-gold)" />
                   {formatNumber(pExperience)} EXP
                 </span>
               </div>
@@ -787,8 +825,13 @@ export const PlayerDetailModal: React.FC<Props> = ({
           {/* RIGHT COLUMN: TABS & CONTENT */}
           <div className="pm-right-col">
             <PlayerAvailabilityPanel player={player} detail={detail} loading={loading} />
-            {/* 5 Tabs Navigation Header */}
+            {/* Tabs Navigation Header */}
             <div className="pm-tabs-bar">
+              {isOwnClub && activeTab === 'edit' && (
+                <button type="button" className="pm-tab-btn active" onClick={() => setActiveTab('edit')}>
+                  <Edit2 size={15} /><span>{t('player_edit.title')}</span>
+                </button>
+              )}
               <button
                 className={`pm-tab-btn ${activeTab === 'skills' ? 'active' : ''}`}
                 onClick={() => setActiveTab('skills')}
@@ -796,6 +839,15 @@ export const PlayerDetailModal: React.FC<Props> = ({
                 <Star size={15} />
                 <span>{t('player.tab_skills')}</span>
               </button>
+              {isOwnClub && (
+                <button
+                  className={`pm-tab-btn ${activeTab === 'status' ? 'active' : ''}`}
+                  onClick={() => setActiveTab('status')}
+                >
+                  <HeartPulse size={15} />
+                  <span>{t('player.tab_status')}</span>
+                </button>
+              )}
               <button
                 className={`pm-tab-btn ${activeTab === 'matches' ? 'active' : ''}`}
                 onClick={() => setActiveTab('matches')}
@@ -839,7 +891,7 @@ export const PlayerDetailModal: React.FC<Props> = ({
                 <button
                   className={`pm-tab-btn ${activeTab === 'offer' ? 'active' : ''}`}
                   onClick={() => setActiveTab('offer')}
-                  style={activeTab === 'offer' ? { color: '#16a34a', borderBottomColor: '#16a34a', fontWeight: 700 } : {}}
+                  style={activeTab === 'offer' ? { color: 'var(--game-accent)', borderBottomColor: 'var(--game-success)', fontWeight: 700 } : {}}
                 >
                   <Coins size={15} />
                   <span>{t('player.tab_offer')}</span>
@@ -849,19 +901,28 @@ export const PlayerDetailModal: React.FC<Props> = ({
 
             {/* Tab Content Body */}
             <div className="pm-tab-content">
-              {loading ? (
+              {loading || (!detail && !profileError) ? (
                 <div className="pm-loading-state">
                   <div className="pm-spinner" />
                   <span>{t('player_modal.loading_profile', 'Đang tải hồ sơ cầu thủ...')}</span>
                 </div>
+              ) : profileError ? (
+                <p role="alert">{t('player_status.load_error')}</p>
               ) : (
                 <>
                   {/* TAB 1: SKILLS */}
+                  {isOwnClub && activeTab === 'edit' && (
+                    <PlayerEditTab key={player.id} playerId={player.id} onSaved={handleProfileSaved} />
+                  )}
                   {activeTab === 'skills' && (
                     <PlayerSkillsTab
                       detail={detail}
                       pPosCode={pPosCode}
                     />
+                  )}
+
+                  {isOwnClub && activeTab === 'status' && (
+                    <PlayerStatusTab detail={detail} />
                   )}
 
                   {/* TAB 2: MATCHES THIS SEASON */}
@@ -946,13 +1007,13 @@ export const PlayerDetailModal: React.FC<Props> = ({
           onClose={() => !cancellingOffer && setConfirmCancelModal(false)}
           message={
             <div>
-              <p style={{ margin: '0 0 1rem 0', color: '#475569' }}>
+              <p style={{ margin: '0 0 1rem 0', color: 'var(--game-text)' }}>
                 {t('player_modal.confirm_cancel_msg', 'Bạn có chắc chắn muốn rút lại lời đề nghị chuyển nhượng đang chờ phản hồi cho cầu thủ này không?')}
               </p>
               <div
                 style={{
-                  background: '#fef2f2',
-                  border: '1px solid #fecaca',
+                  background: 'var(--game-danger-soft)',
+                  border: '1px solid var(--game-danger-line)',
                   borderRadius: '10px',
                   padding: '0.85rem 1rem',
                   fontSize: '0.86rem',
@@ -961,9 +1022,9 @@ export const PlayerDetailModal: React.FC<Props> = ({
                   gap: '0.4rem',
                 }}
               >
-                <div>{t('player_modal.player_label', 'Cầu thủ:')} <strong style={{ color: '#0f172a' }}>{player.name || player.common_name || (player.first_name ? player.first_name + ' ' + (player.last_name || '') : 'Cầu thủ')}</strong></div>
+                <div>{t('player_modal.player_label', 'Cầu thủ:')} <strong style={{ color: 'var(--game-ink)' }}>{player.name || player.common_name || (player.first_name ? player.first_name + ' ' + (player.last_name || '') : 'Cầu thủ')}</strong></div>
                 <div>{t('player_modal.type_label', 'Hình thức:')} <strong>{existingOffer && existingOffer.is_loan ? t('player_modal.type_loan', 'Cho Mượn') : t('player_modal.type_buy', 'Mua Đứt')}</strong></div>
-                <div>{t('player_modal.refund_fee_label', 'Mức phí hoàn trả:')} <strong style={{ color: '#dc2626' }}>{existingOffer && existingOffer.is_loan ? '€0 (Mượn)' : '€' + Number(existingOffer ? existingOffer.offer_amount : 0).toLocaleString()}</strong></div>
+                <div>{t('player_modal.refund_fee_label', 'Mức phí hoàn trả:')} <strong style={{ color: 'var(--game-danger)' }}>{existingOffer && existingOffer.is_loan ? '€0 (Mượn)' : '€' + Number(existingOffer ? existingOffer.offer_amount : 0).toLocaleString()}</strong></div>
               </div>
             </div>
           }
@@ -1001,15 +1062,15 @@ export const PlayerDetailModal: React.FC<Props> = ({
           onClose={() => !terminatingContract && setShowTerminateModal(false)}
           message={
             <div>
-              <p style={{ margin: '0 0 1rem 0', color: '#475569' }}>
+              <p style={{ margin: '0 0 1rem 0', color: 'var(--game-text)' }}>
                 {(detail?.contract?.is_loan_contract || detail?.is_on_loan || player.is_on_loan)
                   ? t('contract.confirm_terminate_loan_msg', 'Bạn có chắc chắn muốn chấm dứt hợp đồng mượn với cầu thủ này? Cầu thủ sẽ rời khỏi đội bóng ngay lập tức và được hoàn trả về CLB chủ quản gốc.')
                   : t('contract.confirm_terminate_player_msg', 'Bạn có chắc chắn muốn kết thúc hợp đồng với cầu thủ này? Cầu thủ sẽ rời khỏi đội bóng ngay lập tức và trở thành cầu thủ tự do.')}
               </p>
               <div
                 style={{
-                  background: '#fef2f2',
-                  border: '1px solid #fecaca',
+                  background: 'var(--game-danger-soft)',
+                  border: '1px solid var(--game-danger-line)',
                   borderRadius: '10px',
                   padding: '0.85rem 1rem',
                   fontSize: '0.86rem',
@@ -1018,9 +1079,9 @@ export const PlayerDetailModal: React.FC<Props> = ({
                   gap: '0.4rem',
                 }}
               >
-                <div>{t('player_modal.player_label', 'Cầu thủ:')} <strong style={{ color: '#0f172a' }}>{player.name || player.common_name || (player.first_name ? player.first_name + ' ' + (player.last_name || '') : 'Cầu thủ')}</strong></div>
+                <div>{t('player_modal.player_label', 'Cầu thủ:')} <strong style={{ color: 'var(--game-ink)' }}>{player.name || player.common_name || (player.first_name ? player.first_name + ' ' + (player.last_name || '') : 'Cầu thủ')}</strong></div>
                 {(detail?.contract?.is_loan_contract || detail?.is_on_loan || player.is_on_loan) && (
-                  <div>{t('contract.parent_club_label', 'CLB Chủ Quản (Gốc):')} <strong style={{ color: '#0369a1' }}>{detail?.contract?.parent_club_name || detail?.on_loan?.parent_club_name || player.parent_club?.name || t('player_modal.owning_club', 'CLB Chủ Quản')}</strong></div>
+                  <div>{t('contract.parent_club_label', 'CLB Chủ Quản (Gốc):')} <strong style={{ color: 'var(--game-info)' }}>{detail?.contract?.parent_club_name || detail?.on_loan?.parent_club_name || player.parent_club?.name || t('player_modal.owning_club', 'CLB Chủ Quản')}</strong></div>
                 )}
                 <div>{t('contract.weekly_wage_label', 'Mức Lương Tuần:')} <strong>{formatCurrency(detail?.contract?.weekly_wage || detail?.contract?.salary || 0)} / {t('common.week', 'tuần')}</strong></div>
               </div>

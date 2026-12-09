@@ -1,0 +1,49 @@
+/* Light theme adaptations shared by every feature, including portal dialogs. */
+.game-feature { gap: 20px; }
+.game-feature-heading { min-height: 58px; padding: 0 0 8px; gap: 12px; border: 0; background: none; border-radius: 0; }
+.game-feature-heading > svg { box-sizing: content-box; padding: 11px; width: 21px; height: 21px; background: var(--game-accent-soft); border-radius: 12px; }
+.game-feature-heading h1 { font-size: clamp(22px,2.4vw,29px); font-weight: 750; line-height: 1.45; letter-spacing: -.04em; text-transform: none; }
+.game-feature-body { border-radius: 14px; background: white; box-shadow: var(--shadow-card); }
+.game-feature-body :is(.glass-panel, .card) { border-radius: 10px; box-shadow: none; }
+.game-feature-body :is(.view-title, .card-title, .section-title) { text-transform: none; letter-spacing: -.015em; }
+.game-feature-body .table-hud thead th { font-weight: 600; font-size: 10px; letter-spacing: .015em; text-transform: none; }
+.game-feature-body .table-hud td { font-size: 12px; }
+.game-feature-body .table-hud tr:hover td { background: var(--game-hover); }
+.game-feature-body :is(.btn, .input-select, .input-text) { border-radius: 8px; }
+.game-feature-body .btn-primary, .btn-primary { color: var(--game-on-accent); }
+.onboarding-arena-page { background: var(--game-bg); }
+.onboarding-arena-page .onboarding-topbar-hud { background: white; box-shadow: none; }
+.onboarding-arena-page .onboarding-stepper-hud { background: white; }
+.onboarding-arena-page .onboarding-card-hud { box-shadow: var(--shadow-card); }
+.onboarding-arena-page .onboarding-brand-hud h2 { font-size: 18px; font-weight: 750; }
+.onboarding-arena-page .onboarding-card-hud, .onboarding-arena-page .tier-card-hud { background: white; }
+.training-workspace .training-button.is-primary { color: var(--game-on-accent); }
+.training-workspace .training-message { color: var(--game-success); border-color: var(--game-green-line); background: var(--game-teal-soft); }
+.training-workspace .training-message.is-error { color: var(--game-danger); border-color: var(--game-danger-line); background: var(--game-danger-soft); }
+.training-workspace .training-library-count, .training-workspace .training-programme-number { background: #102039e8; color: #b7d0ff; }
+.training-workspace .training-programme-slot.is-selected { box-shadow: 0 0 0 2px var(--game-accent-soft); }
+.training-workspace .training-panel { box-shadow: none; }
+.academy-page .academy-primary { color: var(--game-on-accent); }
+.training-workspace .training-library-track { scrollbar-color: var(--game-line-strong) transparent; }
+.training-result-dialog, .training-players-dialog { box-shadow: var(--shadow-elevated); }
+.infrastructure-hero h2 { color: white; }
+.infrastructure-hero .infrastructure-eyebrow, .infrastructure-hero .infrastructure-capacity, .infrastructure-hero .infrastructure-stadium-expansion strong { color: #a4c5ff; }
+.infrastructure-hero .infrastructure-capacity strong { color: white; }
+.infrastructure-hero .infrastructure-upgrade { color: white; }
+.infrastructure-card .infrastructure-upgrade { border-radius: 8px; }
+.game-feature-body .infrastructure-heading h3 { font-size: 24px; }
+.club-transfers-header h1 { font-size: 26px; font-weight: 750; letter-spacing: -.04em; }
+.club-transfer-section { background: white; box-shadow: var(--shadow-card); }
+.club-transfer-directions { background: #eaf0f9; }
+.club-transfer-directions a[aria-current] { background: white; box-shadow: 0 2px 6px #1020390a; }
+.game-route-loading { color: var(--game-muted); }
+.game-route-loading svg { color: var(--game-accent); }
+.pm-status-view .pm-status-heading h3 { font-size: 19px; line-height: 1.5; letter-spacing: -.02em; text-transform: none; }
+.pm-status-view .pm-status-value { font-size: 24px; }
+.player-modal-overlay, .staff-modal-overlay { background: var(--game-scrim); }
+@media (max-width: 650px) {
+  .game-feature-heading { gap: 10px; }
+  .game-feature-heading h1 { font-size: 21px; }
+  .game-feature-heading > svg { padding: 9px; width: 19px; height: 19px; }
+  .club-transfers-header h1 { font-size: 22px; }
+}

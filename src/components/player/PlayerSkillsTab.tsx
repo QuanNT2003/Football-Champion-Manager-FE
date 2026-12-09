@@ -100,6 +100,12 @@ export const PlayerSkillsTab: React.FC<Props> = ({
           <span className="fm-legend-bar fm-legend-secondary" />
           <span>{t('skills.legend_preferred', 'Chỉ số bổ trợ')}</span>
         </span>
+        {detail?.is_own_club && <span className="fm-legend-item">
+          <span className="fm-attr-growth">(+N)</span>
+          <span>{detail.skills?.growth_season
+            ? t('skills.season_growth_legend', { season: detail.skills.growth_season })
+            : t('skills.season_growth_current')}</span>
+        </span>}
       </div>
 
       {/* Multi-Column Categories Layout */}
@@ -114,7 +120,7 @@ export const PlayerSkillsTab: React.FC<Props> = ({
         {/* If Goalkeeper, put Goalkeeping Column first */}
         {isGK && (
           <div className="fm-attr-column">
-            <div className="fm-attr-col-header" style={{ color: '#db2777' }}>
+            <div className="fm-attr-col-header" style={{ color: 'var(--game-pink)' }}>
               <span className="fm-attr-col-title">
                 <Shield size={16} />
                 <span>{t('skills.col_goalkeeping', 'Thủ Môn')}</span>
@@ -129,7 +135,7 @@ export const PlayerSkillsTab: React.FC<Props> = ({
 
         {/* 1. Technical Column */}
         <div className="fm-attr-column">
-          <div className="fm-attr-col-header" style={{ color: '#d97706' }}>
+          <div className="fm-attr-col-header" style={{ color: 'var(--game-gold)' }}>
             <span className="fm-attr-col-title">
               <Award size={16} />
               <span>{t('skills.col_technical', 'Kỹ Thuật')}</span>
@@ -143,7 +149,7 @@ export const PlayerSkillsTab: React.FC<Props> = ({
 
         {/* 2. Mental Column */}
         <div className="fm-attr-column">
-          <div className="fm-attr-col-header" style={{ color: '#0284c7' }}>
+          <div className="fm-attr-col-header" style={{ color: 'var(--game-info)' }}>
             <span className="fm-attr-col-title">
               <Brain size={16} />
               <span>{t('skills.col_mental', 'Tâm Lý')}</span>
@@ -157,7 +163,7 @@ export const PlayerSkillsTab: React.FC<Props> = ({
 
         {/* 3. Physical Column */}
         <div className="fm-attr-column">
-          <div className="fm-attr-col-header" style={{ color: '#16a34a' }}>
+          <div className="fm-attr-col-header" style={{ color: 'var(--game-accent)' }}>
             <span className="fm-attr-col-title">
               <Dumbbell size={16} />
               <span>{t('skills.col_physical', 'Thể Chất')}</span>

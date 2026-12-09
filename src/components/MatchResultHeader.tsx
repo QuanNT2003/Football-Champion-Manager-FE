@@ -50,4 +50,3 @@ export function MatchResultHeader({ match, pending = false }: { match: Match; pe
     </div>
   </header>;
 }
-

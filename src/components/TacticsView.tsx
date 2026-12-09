@@ -865,12 +865,12 @@ export const TacticsView: React.FC<Props> = ({
           padding: '12px 20px',
           borderRadius: '12px',
           border: '1.5px solid rgba(255, 255, 255, 0.1)',
-          background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95))',
+          background: 'linear-gradient(135deg, var(--game-input), var(--game-raised))',
           flexWrap: 'wrap',
           gap: '12px',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--game-dim)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               {t('tactics.squad_level', 'Tuyến Đội:')}
             </span>
             <div style={{ display: 'flex', gap: '8px' }}>
@@ -886,11 +886,11 @@ export const TacticsView: React.FC<Props> = ({
                   padding: '7px 16px',
                   borderRadius: '8px',
                   ...(activeSquadTab === 'FIRST_TEAM' ? {
-                    background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-                    borderColor: '#34d399',
-                    color: '#fff',
+                    background: 'var(--game-green-strong)',
+                    borderColor: 'var(--game-success)',
+                    color: 'var(--game-on-color)',
                     boxShadow: '0 4px 12px rgba(16, 185, 129, 0.35)',
-                  } : { background: 'rgba(255, 255, 255, 0.06)', color: '#94a3b8' })
+                  } : { background: 'rgba(255, 255, 255, 0.06)', color: 'var(--game-dim)' })
                 }}
               >
                 <Shield size={15} /> {t('tactics.first_team', 'Đội Một')} ({firstTeamCount})
@@ -908,8 +908,8 @@ export const TacticsView: React.FC<Props> = ({
                   padding: '7px 16px',
                   borderRadius: '8px',
                   ...(activeSquadTab === 'YOUTH_U21' ? {
-                    background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', borderColor: '#34d399', color: '#fff', boxShadow: '0 4px 12px rgba(16, 185, 129, 0.35)',
-                  } : { background: 'rgba(255, 255, 255, 0.06)', color: '#94a3b8' })
+                    background: 'var(--game-green-strong)', borderColor: 'var(--game-success)', color: 'var(--game-on-color)', boxShadow: '0 4px 12px rgba(16, 185, 129, 0.35)',
+                  } : { background: 'rgba(255, 255, 255, 0.06)', color: 'var(--game-dim)' })
                 }}
               >
                 <Sparkles size={15} /> {t('tactics.youth_u21', 'Đội Trẻ U21')} ({youthTeamCount})
@@ -924,7 +924,7 @@ export const TacticsView: React.FC<Props> = ({
               gap: '6px',
               padding: '4px 10px',
               borderRadius: '6px',
-              background: 'rgba(16, 185, 129, 0.15)', color: '#34d399',
+              background: 'rgba(16, 185, 129, 0.15)', color: 'var(--game-success)',
               fontWeight: 600,
             }}>
               <span style={{ width: 7, height: 7, borderRadius: '50%', background: 'currentColor' }}></span>
@@ -1149,7 +1149,7 @@ export const TacticsView: React.FC<Props> = ({
         {/* SECTION 1: ĐỘI HÌNH CHÍNH (STARTING XI) */}
         <div className="lineup-section">
           <div className="section-title">
-            <UserCheck size={16} color="#059669" />
+            <UserCheck size={16} color="var(--game-success)" />
             <span>{t('tactics.starting_11')}</span>
           </div>
 
@@ -1242,7 +1242,7 @@ export const TacticsView: React.FC<Props> = ({
             <div>
               <div className="bench-header-actions">
                 <span className="section-title">
-                  <UserX size={15} color="#059669" />
+                  <UserX size={15} color="var(--game-success)" />
                   {t('tactics.substitutes_bench', 'BĂNG GHẾ DỰ BỊ (9 GHẾ)')}
                 </span>
                 <button
@@ -1326,7 +1326,7 @@ export const TacticsView: React.FC<Props> = ({
             <div>
               <div className="section-title-wrap">
                 <div className="section-title">
-                  <Users size={15} color="#64748b" />
+                  <Users size={15} color="var(--game-muted)" />
                   <span>{t('tactics.reserves_title', 'NGOÀI DANH SÁCH ĐĂNG KÝ')} ({reservePlayers.length})</span>
                 </div>
 
@@ -1422,7 +1422,7 @@ export const TacticsView: React.FC<Props> = ({
             {headCoach?.preferredFormation && (
               <div className="coach-pref-card">
                 <div className="coach-pref-text">
-                  <Trophy size={18} color="#b45309" />
+                  <Trophy size={18} color="var(--game-gold)" />
                   <div>
                     <strong>{t('tactics.coach_fav_formation', 'Sơ đồ ưa thích của HLV {name}').replace('{name}', headCoach.name)}</strong>
                     <span>{headCoach.preferredFormation.name} ({headCoach.preferredFormation.code})</span>

@@ -1,96 +1,63 @@
-import React from 'react';
-import { Outlet } from 'react-router-dom';
+import { Suspense, useCallback, useEffect, useState } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
+import { CheckCircle2, Loader2 } from 'lucide-react';
 import { Club, Player, TimelineData, User } from '../types';
-import { Navbar } from '../components/Navbar';
-import { LeftDockRail } from '../components/LeftDockRail';
+import { FeatureFrame } from '../components/shell/FeatureFrame';
+import { GameTopBar } from '../components/shell/GameTopBar';
+import { GameSidebar } from '../components/shell/GameSidebar';
+import { useTranslation } from '../i18n';
 import { PlayerDetailModal } from '../components/player';
 
 interface Props {
-  club: Club | null;
-  user: User | null;
+  club: Club;
+  user: User;
   timeline: TimelineData | null;
   players: Player[];
   selectedPlayer: Player | null;
   globalNotification: string | null;
   onLogout: () => void;
-  onUpgradeFacility: (facilityId: string) => Promise<void> | void;
-  onUpdateTransferListing: (playerId: string, isTransfer: boolean, isLoan: boolean, price?: number) => Promise<void> | void;
-  refreshClubData: () => Promise<void> | void;
   loadClubSquad: (clubId: string) => Promise<void> | void;
   setSelectedPlayer: (player: Player | null) => void;
 }
 
-export const GameLayout: React.FC<Props> = ({
-  club,
-  user,
-  timeline,
-  players,
-  selectedPlayer,
-  globalNotification,
-  onLogout,
-  onUpgradeFacility,
-  onUpdateTransferListing,
-  refreshClubData,
-  loadClubSquad,
-  setSelectedPlayer,
-}) => {
+export function GameLayout({
+  club, user, timeline, players, selectedPlayer, globalNotification, onLogout, loadClubSquad, setSelectedPlayer,
+}: Props) {
+  const { t, language } = useTranslation();
+  const { pathname } = useLocation();
+  const [navigationOpen, setNavigationOpen] = useState(false);
+  const closeNavigation = useCallback(() => setNavigationOpen(false), []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
-    <div className="app-container master-cockpit-layout">
-      {/* Global Notification Banner */}
-      {globalNotification && (
-        <div className="notification-banner">
-          <span className="notification-icon">⚽</span>
-          <span>{globalNotification}</span>
-        </div>
-      )}
-
-      {/* 1. TOP HEADER HUD: Chiều dài luôn 100% màn hình, nội dung bên trong đi theo content */}
-      <Navbar
-        club={club}
-        timeline={timeline}
-        user={user}
-        onOpenLogin={() => {}}
-        onLogout={onLogout}
-      />
-
-      {/* 2. KHUNG NỘI DUNG CHÍNH (Căn giữa theo container content 1380px) */}
-      <div className="cockpit-stage-wrapper">
-        <div className="cockpit-body-row">
-          {/* Menu bên trái điều hướng CLB (nằm dưới Header, áp sát vào Content) */}
-          <LeftDockRail squadCount={players.length} />
-
-          {/* Phần nội dung chính (Dashboard, Squad, Tactics...) */}
-          <main className="main-content center-content-wrapper">
-            <Outlet
-              context={{
-                club,
-                user,
-                timeline,
-                players,
-                onUpgradeFacility,
-                onUpdateTransferListing,
-                refreshClubData,
-                loadClubSquad,
-                setSelectedPlayer,
-              }}
-            />
-          </main>
-        </div>
+    <div className="game-shell">
+      <a href="#main-content" className="management-skip-link">{language === 'en' ? 'Skip to main content' : 'Đến nội dung chính'}</a>
+      <GameSidebar squadCount={players.length} open={navigationOpen} onClose={closeNavigation} />
+      <div className="game-stage">
+        <GameTopBar club={club} user={user} timeline={timeline} onLogout={onLogout} navigationOpen={navigationOpen} onOpenNavigation={() => setNavigationOpen(true)} />
+        <main id="main-content" className="game-main" tabIndex={-1}>
+          <FeatureFrame>
+            <Suspense fallback={<div className="game-route-loading" role="status"><Loader2 className="animate-spin" size={24} /> {t('common.loading')}</div>}>
+              <Outlet context={{ setSelectedPlayer }} />
+            </Suspense>
+          </FeatureFrame>
+        </main>
       </div>
-
-      {/* Modals */}
+      {globalNotification && (
+        <div className="game-toast" role="status"><CheckCircle2 size={20} /> {globalNotification}</div>
+      )}
       {selectedPlayer && (
         <PlayerDetailModal
           player={selectedPlayer}
           playersList={players}
-          currentClubId={club?.id || '1'}
+          currentClubId={club.id}
           onClose={() => setSelectedPlayer(null)}
-          onSelectPlayer={(p) => setSelectedPlayer(p)}
-          onPlayerUpdated={() => {
-            if (club) loadClubSquad(club.id);
-          }}
+          onSelectPlayer={setSelectedPlayer}
+          onPlayerUpdated={() => loadClubSquad(club.id)}
         />
       )}
     </div>
   );
-};
+}

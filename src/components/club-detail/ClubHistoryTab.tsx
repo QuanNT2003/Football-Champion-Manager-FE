@@ -26,9 +26,9 @@ export const ClubHistoryTab: React.FC<Props> = ({
         className="glass-panel"
         style={{
           padding: '20px 24px',
-          background: 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)',
-          color: '#fff',
-          border: '1.5px solid #d97706',
+          background: 'linear-gradient(135deg, var(--game-raised) 0%, var(--game-rail) 100%)',
+          color: 'var(--game-on-color)',
+          border: '1.5px solid var(--game-gold)',
           borderRadius: '16px',
         }}
       >
@@ -48,13 +48,13 @@ export const ClubHistoryTab: React.FC<Props> = ({
                 margin: 0,
                 fontSize: '1.1rem',
                 fontWeight: 800,
-                color: '#fef08a',
+                color: 'var(--game-gold)',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
               }}
             >
-              <Trophy size={18} style={{ color: '#fef08a' }} />
+              <Trophy size={18} style={{ color: 'var(--game-gold)' }} />
               {t('club_detail.trophy_room')}
             </h3>
             <span style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.6)' }}>
@@ -66,7 +66,7 @@ export const ClubHistoryTab: React.FC<Props> = ({
               fontSize: '0.8rem',
               fontWeight: 800,
               background: 'rgba(254, 240, 138, 0.2)',
-              color: '#fef08a',
+              color: 'var(--game-gold)',
               padding: '3px 10px',
               borderRadius: '12px',
             }}
@@ -98,7 +98,7 @@ export const ClubHistoryTab: React.FC<Props> = ({
                 }}
               >
                 <div style={{ fontSize: '2rem', marginBottom: '4px' }}>🏆</div>
-                <strong style={{ fontSize: '0.85rem', color: '#fef08a', display: 'block' }}>
+                <strong style={{ fontSize: '0.85rem', color: 'var(--game-gold)', display: 'block' }}>
                   {comp(tr.competition_name)}
                 </strong>
                 <span style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.7)' }}>
@@ -124,7 +124,7 @@ export const ClubHistoryTab: React.FC<Props> = ({
 
       {/* BẢNG THÀNH TÍCH QUA CÁC MÙA GIẢI */}
       <div className="glass-panel" style={{ overflowX: 'auto', padding: '16px 20px' }}>
-        <h4 style={{ margin: '0 0 12px', fontSize: '1rem', fontWeight: 800, color: '#0f172a' }}>
+        <h4 style={{ margin: '0 0 12px', fontSize: '1rem', fontWeight: 800, color: 'var(--game-ink)' }}>
           {t('club_detail.season_records')}
         </h4>
 
@@ -148,14 +148,14 @@ export const ClubHistoryTab: React.FC<Props> = ({
                   <td><strong>Mùa {rec.season_number}</strong></td>
                   <td><strong>{comp(rec.competition_name)}</strong></td>
                   <td>
-                    <span style={{ fontSize: '0.9rem', fontWeight: 800, color: '#0f172a' }}>
+                    <span style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--game-ink)' }}>
                       #{rec.position}
                     </span>
                   </td>
                   <td>{rec.played}</td>
                   <td>{rec.wins} - {rec.draws} - {rec.losses}</td>
                   <td>{rec.goal_difference > 0 ? `+${rec.goal_difference}` : rec.goal_difference}</td>
-                  <td><strong style={{ color: '#15803d' }}>{rec.points}</strong></td>
+                  <td><strong style={{ color: 'var(--game-accent)' }}>{rec.points}</strong></td>
                   <td>
                     <span
                       style={{
@@ -163,8 +163,8 @@ export const ClubHistoryTab: React.FC<Props> = ({
                         fontWeight: 800,
                         padding: '2px 8px',
                         borderRadius: '4px',
-                        background: '#dcfce7',
-                        color: '#15803d',
+                        background: 'var(--game-accent-soft)',
+                        color: 'var(--game-accent)',
                       }}
                     >
                       {rec.achievement_label}
@@ -175,8 +175,8 @@ export const ClubHistoryTab: React.FC<Props> = ({
             </tbody>
           </table>
         ) : (
-          <div style={{ textAlign: 'center', padding: '30px 0', color: '#64748b', fontSize: '0.85rem' }}>
-            <History size={32} style={{ margin: '0 auto 8px', color: '#cbd5e1' }} />
+          <div style={{ textAlign: 'center', padding: '30px 0', color: 'var(--game-muted)', fontSize: '0.85rem' }}>
+            <History size={32} style={{ margin: '0 auto 8px', color: 'var(--game-dim)' }} />
             <span>{t('club_detail.no_season_records')}</span>
           </div>
         )}

@@ -252,7 +252,7 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
         inset: 0,
         width: '100vw',
         height: '100vh',
-        backgroundColor: 'rgba(15, 23, 42, 0.65)',
+        backgroundColor: 'var(--game-scrim)',
         backdropFilter: 'blur(5px)',
         WebkitBackdropFilter: 'blur(5px)',
         display: 'flex',
@@ -277,8 +277,8 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
           overflow: 'hidden',
           borderRadius: '16px',
           boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-          border: '1px solid #cbd5e1',
-          background: '#ffffff',
+          border: '1px solid var(--game-line-strong)',
+          background: 'var(--game-surface)',
           fontFamily: 'var(--font-body, -apple-system, sans-serif)',
           animation: 'scaleUp 0.18s cubic-bezier(0.16, 1, 0.3, 1)',
         }}
@@ -287,8 +287,8 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
         <div
           style={{
             padding: '1.15rem 1.75rem',
-            background: '#ffffff',
-            borderBottom: '1.5px solid #e2e8f0',
+            background: 'var(--game-surface)',
+            borderBottom: '1.5px solid var(--game-line)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -300,12 +300,12 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                 width: 42,
                 height: 42,
                 borderRadius: '12px',
-                background: '#e0f2fe',
-                border: '1px solid #bae6fd',
+                background: 'var(--game-info-soft)',
+                border: '1px solid var(--game-info-line)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#0284c7',
+                color: 'var(--game-info)',
                 boxShadow: '0 2px 6px rgba(2, 132, 199, 0.15)',
               }}
             >
@@ -317,7 +317,7 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                   fontSize: '1.2rem',
                   fontWeight: 800,
                   fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)',
-                  color: '#0f172a',
+                  color: 'var(--game-ink)',
                   letterSpacing: '-0.02em',
                   display: 'flex',
                   alignItems: 'center',
@@ -329,9 +329,9 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                   <span
                     style={{
                       fontSize: '0.75rem',
-                      background: '#fef3c7',
-                      border: '1px solid #fde68a',
-                      color: '#b45309',
+                      background: 'var(--game-gold-soft)',
+                      border: '1px solid var(--game-gold-line)',
+                      color: 'var(--game-gold)',
                       padding: '2px 8px',
                       borderRadius: '12px',
                       fontWeight: 800,
@@ -342,7 +342,7 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                   </span>
                 )}
               </div>
-              <div style={{ fontSize: '0.8rem', color: '#64748b', marginTop: '2px' }}>
+              <div style={{ fontSize: '0.8rem', color: 'var(--game-muted)', marginTop: '2px' }}>
                 {t(
                   'staff_filter.subtitle',
                   'Thiết lập tiêu chuẩn tuyển mộ theo vai trò, bằng cấp, triết lý, tuổi, OVR và các kỹ năng chuyên môn FM'
@@ -355,26 +355,26 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
             onClick={onClose}
             className="cursor-pointer"
             style={{
-              background: '#f1f5f9',
-              border: '1px solid #e2e8f0',
+              background: 'var(--game-raised)',
+              border: '1px solid var(--game-line)',
               borderRadius: '8px',
               width: 32,
               height: 32,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#64748b',
+              color: 'var(--game-muted)',
               transition: 'all 0.15s ease',
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.background = '#fee2e2';
-              e.currentTarget.style.borderColor = '#fca5a5';
-              e.currentTarget.style.color = '#dc2626';
+              e.currentTarget.style.background = 'var(--game-danger-soft)';
+              e.currentTarget.style.borderColor = 'var(--game-danger-line)';
+              e.currentTarget.style.color = 'var(--game-danger)';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.background = '#f1f5f9';
-              e.currentTarget.style.borderColor = '#e2e8f0';
-              e.currentTarget.style.color = '#64748b';
+              e.currentTarget.style.background = 'var(--game-raised)';
+              e.currentTarget.style.borderColor = 'var(--game-line)';
+              e.currentTarget.style.color = 'var(--game-muted)';
             }}
           >
             <X size={17} />
@@ -390,16 +390,16 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
             display: 'flex',
             flexDirection: 'column',
             gap: '1.25rem',
-            background: '#f8fafc',
+            background: 'var(--game-input)',
           }}
         >
           {/* SECTION 1: NHÓM CHUYÊN MÔN, VAI TRÒ & BẰNG CẤP */}
           <div
             style={{
-              background: '#ffffff',
+              background: 'var(--game-surface)',
               borderRadius: '12px',
               padding: '1.2rem',
-              border: '1px solid #e2e8f0',
+              border: '1px solid var(--game-line)',
               boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
             }}
           >
@@ -408,7 +408,7 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                 fontSize: '0.88rem',
                 fontWeight: 800,
                 fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)',
-                color: '#0f172a',
+                color: 'var(--game-ink)',
                 marginBottom: '0.85rem',
                 display: 'flex',
                 alignItems: 'center',
@@ -420,11 +420,11 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                   width: 26,
                   height: 26,
                   borderRadius: '6px',
-                  background: '#dcfce7',
+                  background: 'var(--game-accent-soft)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: '#16a34a',
+                  color: 'var(--game-accent)',
                 }}
               >
                 <Briefcase size={16} />
@@ -434,16 +434,16 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
 
             {/* Category Pills (4 Nhóm Chuyên Môn) */}
             <div style={{ marginBottom: '1.1rem' }}>
-              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', display: 'block', marginBottom: '0.45rem' }}>
+              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--game-muted)', display: 'block', marginBottom: '0.45rem' }}>
                 {t('staff_filter.category_label', 'Nhóm chuyên môn:')}
               </label>
               <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                 {[
-                  { value: '', label: t('staff.role_all', 'Tất cả phân loại'), color: '#475569', bg: '#f1f5f9', border: '#cbd5e1' },
-                  { value: 'COACH', label: `⚽ ${t('staff.type_coach', 'Huấn Luyện Viên (Coach)')}`, color: '#15803d', bg: '#dcfce7', border: '#86efac' },
-                  { value: 'SCOUT', label: `🔍 ${t('staff.type_scout', 'Tuyển Trạch Viên (Scout)')}`, color: '#0369a1', bg: '#e0f2fe', border: '#7dd3fc' },
-                  { value: 'PHYSIO', label: `🩺 ${t('staff.type_physio', 'Bác Sĩ / Trị Liệu (Physio)')}`, color: '#b91c1c', bg: '#fee2e2', border: '#fca5a5' },
-                  { value: 'DIRECTOR', label: `💼 ${t('staff.type_director', 'Giám Đốc (Director)')}`, color: '#7c3aed', bg: '#f3e8ff', border: '#d8b4fe' },
+                  { value: '', label: t('staff.role_all', 'Tất cả phân loại'), color: 'var(--game-text)', bg: 'var(--game-raised)', border: 'var(--game-line-strong)' },
+                  { value: 'COACH', label: `⚽ ${t('staff.type_coach', 'Huấn Luyện Viên (Coach)')}`, color: 'var(--game-accent)', bg: 'var(--game-accent-soft)', border: 'var(--game-green-line)' },
+                  { value: 'SCOUT', label: `🔍 ${t('staff.type_scout', 'Tuyển Trạch Viên (Scout)')}`, color: 'var(--game-info)', bg: 'var(--game-info-soft)', border: 'var(--game-info-line)' },
+                  { value: 'PHYSIO', label: `🩺 ${t('staff.type_physio', 'Bác Sĩ / Trị Liệu (Physio)')}`, color: 'var(--game-danger)', bg: 'var(--game-danger-soft)', border: 'var(--game-danger-line)' },
+                  { value: 'DIRECTOR', label: `💼 ${t('staff.type_director', 'Giám Đốc (Director)')}`, color: 'var(--game-violet)', bg: 'var(--game-violet-soft)', border: 'var(--game-violet-line)' },
                 ].map((cat) => {
                   const isSelected = role === cat.value;
                   return (
@@ -456,9 +456,9 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                         borderRadius: '8px',
                         fontSize: '0.82rem',
                         fontWeight: 700,
-                        border: isSelected ? `2px solid ${cat.color}` : '1px solid #cbd5e1',
-                        background: isSelected ? cat.bg : '#ffffff',
-                        color: isSelected ? cat.color : '#475569',
+                        border: isSelected ? `2px solid ${cat.color}` : '1px solid var(--game-line-strong)',
+                        background: isSelected ? cat.bg : 'var(--game-surface)',
+                        color: isSelected ? cat.color : 'var(--game-text)',
                         cursor: 'pointer',
                         transition: 'all 0.15s ease',
                       }}
@@ -474,7 +474,7 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem' }}>
               {/* Dropdown vai trò cụ thể */}
               <div>
-                <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', display: 'block', marginBottom: '0.4rem' }}>
+                <label style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--game-muted)', display: 'block', marginBottom: '0.4rem' }}>
                   {t('staff_filter.role_label', 'Vai trò cụ thể:')}
                 </label>
                 <select
@@ -484,10 +484,10 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                     width: '100%',
                     padding: '0.45rem 0.75rem',
                     borderRadius: '8px',
-                    border: '1.5px solid #cbd5e1',
+                    border: '1.5px solid var(--game-line-strong)',
                     fontSize: '0.85rem',
-                    background: '#ffffff',
-                    color: '#0f172a',
+                    background: 'var(--game-surface)',
+                    color: 'var(--game-ink)',
                     fontWeight: 600,
                     outline: 'none',
                   }}
@@ -523,16 +523,16 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
 
               {/* Bằng cấp huấn luyện */}
               <div>
-                <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', display: 'block', marginBottom: '0.4rem' }}>
+                <label style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--game-muted)', display: 'block', marginBottom: '0.4rem' }}>
                   {t('staff_filter.license_label', 'Bằng cấp huấn luyện:')}
                 </label>
                 <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
                   {[
-                    { code: '', label: t('staff_filter.all_licenses', 'Tất cả'), color: '#475569', bg: '#f1f5f9' },
-                    { code: 'PRO', label: 'PRO', color: '#b45309', bg: '#fef3c7' },
-                    { code: 'A', label: 'A', color: '#15803d', bg: '#dcfce7' },
-                    { code: 'B', label: 'B', color: '#1d4ed8', bg: '#dbeafe' },
-                    { code: 'C', label: 'C', color: '#475569', bg: '#f1f5f9' },
+                    { code: '', label: t('staff_filter.all_licenses', 'Tất cả'), color: 'var(--game-text)', bg: 'var(--game-raised)' },
+                    { code: 'PRO', label: 'PRO', color: 'var(--game-gold)', bg: 'var(--game-gold-soft)' },
+                    { code: 'A', label: 'A', color: 'var(--game-accent)', bg: 'var(--game-accent-soft)' },
+                    { code: 'B', label: 'B', color: 'var(--game-info)', bg: 'var(--game-info-soft)' },
+                    { code: 'C', label: 'C', color: 'var(--game-text)', bg: 'var(--game-raised)' },
                   ].map((lic) => {
                     const isSelected = license === lic.code;
                     return (
@@ -546,9 +546,9 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                           fontSize: '0.8rem',
                           fontWeight: 800,
                           fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)',
-                          border: isSelected ? `2px solid ${lic.color}` : '1px solid #cbd5e1',
-                          background: isSelected ? lic.bg : '#ffffff',
-                          color: isSelected ? lic.color : '#475569',
+                          border: isSelected ? `2px solid ${lic.color}` : '1px solid var(--game-line-strong)',
+                          background: isSelected ? lic.bg : 'var(--game-surface)',
+                          color: isSelected ? lic.color : 'var(--game-text)',
                           cursor: 'pointer',
                           transition: 'all 0.15s ease',
                         }}
@@ -565,10 +565,10 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
           {/* SECTION 2: TRIẾT LÝ, SƠ ĐỒ & THÔNG SỐ CƠ BẢN */}
           <div
             style={{
-              background: '#ffffff',
+              background: 'var(--game-surface)',
               borderRadius: '12px',
               padding: '1.2rem',
-              border: '1px solid #e2e8f0',
+              border: '1px solid var(--game-line)',
               boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
             }}
           >
@@ -577,7 +577,7 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                 fontSize: '0.88rem',
                 fontWeight: 800,
                 fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)',
-                color: '#0f172a',
+                color: 'var(--game-ink)',
                 marginBottom: '0.95rem',
                 display: 'flex',
                 alignItems: 'center',
@@ -589,11 +589,11 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                   width: 26,
                   height: 26,
                   borderRadius: '6px',
-                  background: '#fef3c7',
+                  background: 'var(--game-gold-soft)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: '#b45309',
+                  color: 'var(--game-gold)',
                 }}
               >
                 <Award size={16} />
@@ -604,7 +604,7 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '1rem' }}>
               {/* Triết lý chiến thuật */}
               <div>
-                <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', display: 'block', marginBottom: '0.4rem' }}>
+                <label style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--game-muted)', display: 'block', marginBottom: '0.4rem' }}>
                   {t('staff_filter.style_label', 'Triết lý chiến thuật:')}
                 </label>
                 <select
@@ -614,10 +614,10 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                     width: '100%',
                     padding: '0.45rem 0.75rem',
                     borderRadius: '8px',
-                    border: '1.5px solid #cbd5e1',
+                    border: '1.5px solid var(--game-line-strong)',
                     fontSize: '0.85rem',
-                    background: '#ffffff',
-                    color: '#0f172a',
+                    background: 'var(--game-surface)',
+                    color: 'var(--game-ink)',
                     fontWeight: 600,
                     outline: 'none',
                   }}
@@ -637,7 +637,7 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
 
               {/* Sơ đồ ưa thích */}
               <div>
-                <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', display: 'block', marginBottom: '0.4rem' }}>
+                <label style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--game-muted)', display: 'block', marginBottom: '0.4rem' }}>
                   {t('staff_filter.formation_label', 'Sơ đồ ưa thích:')}
                 </label>
                 <select
@@ -647,10 +647,10 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                     width: '100%',
                     padding: '0.45rem 0.75rem',
                     borderRadius: '8px',
-                    border: '1.5px solid #cbd5e1',
+                    border: '1.5px solid var(--game-line-strong)',
                     fontSize: '0.85rem',
-                    background: '#ffffff',
-                    color: '#0f172a',
+                    background: 'var(--game-surface)',
+                    color: 'var(--game-ink)',
                     fontWeight: 600,
                     outline: 'none',
                   }}
@@ -666,7 +666,7 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
 
               {/* Quốc Gia (Searchable Input) */}
               <div style={{ position: 'relative' }}>
-                <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', display: 'block', marginBottom: '0.4rem' }}>
+                <label style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--game-muted)', display: 'block', marginBottom: '0.4rem' }}>
                   {t('staff_filter.nationality_label', 'Quốc tịch / Quốc gia:')}
                 </label>
 
@@ -676,8 +676,8 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
-                      background: '#f8fafc',
-                      border: '1.5px solid #cbd5e1',
+                      background: 'var(--game-input)',
+                      border: '1.5px solid var(--game-line-strong)',
                       borderRadius: '8px',
                       padding: '0.45rem 0.75rem',
                     }}
@@ -690,7 +690,7 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                           style={{ width: 22, height: 16, objectFit: 'cover', borderRadius: '3px', boxShadow: '0 1px 2px rgba(0,0,0,0.1)' }}
                         />
                       )}
-                      <span style={{ fontWeight: 700, fontSize: '0.85rem', color: '#0f172a' }}>
+                      <span style={{ fontWeight: 700, fontSize: '0.85rem', color: 'var(--game-ink)' }}>
                         {selectedCountry.name} ({selectedCountry.code})
                       </span>
                     </div>
@@ -703,7 +703,7 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                       style={{
                         background: 'transparent',
                         border: 'none',
-                        color: '#ef4444',
+                        color: 'var(--game-danger)',
                         cursor: 'pointer',
                         padding: '2px',
                         display: 'flex',
@@ -717,7 +717,7 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                 ) : (
                   <div style={{ position: 'relative' }}>
                     <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                      <Search size={15} style={{ position: 'absolute', left: '10px', color: '#94a3b8' }} />
+                      <Search size={15} style={{ position: 'absolute', left: '10px', color: 'var(--game-dim)' }} />
                       <input
                         ref={countryInputRef}
                         type="text"
@@ -732,11 +732,11 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                           width: '100%',
                           padding: '0.5rem 0.75rem 0.5rem 2.1rem',
                           borderRadius: '8px',
-                          border: '1.5px solid #cbd5e1',
+                          border: '1.5px solid var(--game-line-strong)',
                           fontSize: '0.85rem',
-                          background: '#fff',
+                          background: 'var(--game-surface)',
                           outline: 'none',
-                          color: '#0f172a',
+                          color: 'var(--game-ink)',
                         }}
                       />
                     </div>
@@ -751,15 +751,15 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                           right: 0,
                           maxHeight: '210px',
                           overflowY: 'auto',
-                          background: '#ffffff',
-                          border: '1px solid #cbd5e1',
+                          background: 'var(--game-surface)',
+                          border: '1px solid var(--game-line-strong)',
                           borderRadius: '8px',
                           boxShadow: '0 10px 25px rgba(0,0,0,0.15)',
                           zIndex: 100,
                         }}
                       >
                         {filteredCountries.length === 0 ? (
-                          <div style={{ padding: '0.75rem', fontSize: '0.82rem', color: '#94a3b8', textAlign: 'center' }}>
+                          <div style={{ padding: '0.75rem', fontSize: '0.82rem', color: 'var(--game-dim)', textAlign: 'center' }}>
                             {t('skill_modal.no_countries_found', 'Không tìm thấy quốc gia phù hợp')}
                           </div>
                         ) : (
@@ -778,11 +778,11 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                                 gap: '0.6rem',
                                 cursor: 'pointer',
                                 fontSize: '0.83rem',
-                                borderBottom: '1px solid #f1f5f9',
+                                borderBottom: '1px solid var(--game-line)',
                                 transition: 'background 0.15s',
                               }}
-                              onMouseEnter={(e) => (e.currentTarget.style.background = '#f8fafc')}
-                              onMouseLeave={(e) => (e.currentTarget.style.background = '#ffffff')}
+                              onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--game-input)')}
+                              onMouseLeave={(e) => (e.currentTarget.style.background = 'var(--game-surface)')}
                             >
                               {c.flag_url && (
                                 <img
@@ -791,8 +791,8 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                                   style={{ width: 20, height: 14, objectFit: 'cover', borderRadius: '2px' }}
                                 />
                               )}
-                              <span style={{ fontWeight: 600, color: '#1e293b' }}>{c.name}</span>
-                              <span style={{ fontSize: '0.72rem', color: '#94a3b8', marginLeft: 'auto' }}>{c.code}</span>
+                              <span style={{ fontWeight: 600, color: 'var(--game-ink)' }}>{c.name}</span>
+                              <span style={{ fontSize: '0.72rem', color: 'var(--game-dim)', marginLeft: 'auto' }}>{c.code}</span>
                             </div>
                           ))
                         )}
@@ -804,7 +804,7 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
 
               {/* Chỉ số OVR (Min - Max) */}
               <div>
-                <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', display: 'block', marginBottom: '0.4rem' }}>
+                <label style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--game-muted)', display: 'block', marginBottom: '0.4rem' }}>
                   {t('staff_filter.ovr_label', 'Chỉ số OVR (Tổng thể):')}
                 </label>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -819,13 +819,13 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                       width: '100%',
                       padding: '0.45rem 0.6rem',
                       borderRadius: '8px',
-                      border: '1.5px solid #cbd5e1',
+                      border: '1.5px solid var(--game-line-strong)',
                       fontSize: '0.85rem',
                       fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)',
                       fontWeight: 700,
                     }}
                   />
-                  <span style={{ color: '#94a3b8', fontWeight: 600 }}>-</span>
+                  <span style={{ color: 'var(--game-dim)', fontWeight: 600 }}>-</span>
                   <input
                     type="number"
                     min={40}
@@ -837,7 +837,7 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                       width: '100%',
                       padding: '0.45rem 0.6rem',
                       borderRadius: '8px',
-                      border: '1.5px solid #cbd5e1',
+                      border: '1.5px solid var(--game-line-strong)',
                       fontSize: '0.85rem',
                       fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)',
                       fontWeight: 700,
@@ -848,7 +848,7 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
 
               {/* Tuổi (Min - Max) */}
               <div>
-                <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', display: 'block', marginBottom: '0.4rem' }}>
+                <label style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--game-muted)', display: 'block', marginBottom: '0.4rem' }}>
                   {t('staff_filter.age_label', 'Độ tuổi (Năm):')}
                 </label>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -863,13 +863,13 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                       width: '100%',
                       padding: '0.45rem 0.6rem',
                       borderRadius: '8px',
-                      border: '1.5px solid #cbd5e1',
+                      border: '1.5px solid var(--game-line-strong)',
                       fontSize: '0.85rem',
                       fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)',
                       fontWeight: 700,
                     }}
                   />
-                  <span style={{ color: '#94a3b8', fontWeight: 600 }}>-</span>
+                  <span style={{ color: 'var(--game-dim)', fontWeight: 600 }}>-</span>
                   <input
                     type="number"
                     min={25}
@@ -881,7 +881,7 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                       width: '100%',
                       padding: '0.45rem 0.6rem',
                       borderRadius: '8px',
-                      border: '1.5px solid #cbd5e1',
+                      border: '1.5px solid var(--game-line-strong)',
                       fontSize: '0.85rem',
                       fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)',
                       fontWeight: 700,
@@ -895,10 +895,10 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
           {/* SECTION 3: YÊU CẦU CHỈ SỐ KỸ NĂNG CHUYÊN MÔN */}
           <div
             style={{
-              background: '#ffffff',
+              background: 'var(--game-surface)',
               borderRadius: '12px',
               padding: '1.2rem',
-              border: '1px solid #e2e8f0',
+              border: '1px solid var(--game-line)',
               boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
             }}
           >
@@ -908,7 +908,7 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                   fontSize: '0.88rem',
                   fontWeight: 800,
                   fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)',
-                  color: '#0f172a',
+                  color: 'var(--game-ink)',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.5rem',
@@ -919,11 +919,11 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                     width: 26,
                     height: 26,
                     borderRadius: '6px',
-                    background: '#e0f2fe',
+                    background: 'var(--game-info-soft)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: '#0284c7',
+                    color: 'var(--game-info)',
                   }}
                 >
                   <Zap size={16} />
@@ -933,8 +933,8 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                   <span
                     style={{
                       fontSize: '0.75rem',
-                      background: '#e0f2fe',
-                      color: '#0369a1',
+                      background: 'var(--game-info-soft)',
+                      color: 'var(--game-info)',
                       padding: '2px 8px',
                       borderRadius: '10px',
                       fontWeight: 800,
@@ -955,9 +955,9 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                     width: '100%',
                     padding: '0.45rem 0.75rem',
                     borderRadius: '8px',
-                    border: '1.5px dashed #0284c7',
-                    background: '#f0f9ff',
-                    color: '#0369a1',
+                    border: '1.5px dashed var(--game-info)',
+                    background: 'var(--game-info-soft)',
+                    color: 'var(--game-info)',
                     fontSize: '0.84rem',
                     fontWeight: 700,
                     cursor: 'pointer',
@@ -1009,10 +1009,10 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                 style={{
                   padding: '1.5rem',
                   borderRadius: '10px',
-                  background: '#f8fafc',
-                  border: '1.5px dashed #cbd5e1',
+                  background: 'var(--game-input)',
+                  border: '1.5px dashed var(--game-line-strong)',
                   textAlign: 'center',
-                  color: '#64748b',
+                  color: 'var(--game-muted)',
                   fontSize: '0.83rem',
                 }}
               >
@@ -1032,21 +1032,21 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
 
                   const categoryColor =
                     category === 'COACHING'
-                      ? '#16a34a'
+                      ? 'var(--game-accent)'
                       : category === 'MENTAL'
-                      ? '#0284c7'
+                      ? 'var(--game-info)'
                       : category === 'SCOUTING'
-                      ? '#7c3aed'
-                      : '#dc2626';
+                      ? 'var(--game-violet)'
+                      : 'var(--game-danger)';
 
                   const categoryBg =
                     category === 'COACHING'
-                      ? '#f0fdf4'
+                      ? 'var(--game-accent-soft)'
                       : category === 'MENTAL'
-                      ? '#f0f9ff'
+                      ? 'var(--game-info-soft)'
                       : category === 'SCOUTING'
-                      ? '#f5f3ff'
-                      : '#fef2f2';
+                      ? 'var(--game-violet-soft)'
+                      : 'var(--game-danger-soft)';
 
                   return (
                     <div
@@ -1054,8 +1054,8 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                       style={{
                         padding: '0.75rem 1rem',
                         borderRadius: '10px',
-                        background: '#ffffff',
-                        border: '1.5px solid #e2e8f0',
+                        background: 'var(--game-surface)',
+                        border: '1.5px solid var(--game-line)',
                         display: 'flex',
                         flexDirection: 'column',
                         gap: '0.45rem',
@@ -1071,14 +1071,14 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                               fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)',
                               color: categoryColor,
                               background: categoryBg,
-                              border: `1px solid ${categoryColor}44`,
+                              border: `1px solid color-mix(in srgb, ${categoryColor} 32%, transparent)`,
                               padding: '2px 6px',
                               borderRadius: '4px',
                             }}
                           >
                             {category}
                           </span>
-                          <span style={{ fontWeight: 700, fontSize: '0.88rem', color: '#0f172a' }}>{name}</span>
+                          <span style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--game-ink)' }}>{name}</span>
                         </div>
 
                         <button
@@ -1087,7 +1087,7 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                           style={{
                             background: 'transparent',
                             border: 'none',
-                            color: '#94a3b8',
+                            color: 'var(--game-dim)',
                             cursor: 'pointer',
                             padding: '3px',
                             borderRadius: '4px',
@@ -1096,11 +1096,11 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                             transition: 'all 0.15s ease',
                           }}
                           onMouseEnter={(e) => {
-                            e.currentTarget.style.color = '#ef4444';
-                            e.currentTarget.style.background = '#fee2e2';
+                            e.currentTarget.style.color = 'var(--game-danger)';
+                            e.currentTarget.style.background = 'var(--game-danger-soft)';
                           }}
                           onMouseLeave={(e) => {
-                            e.currentTarget.style.color = '#94a3b8';
+                            e.currentTarget.style.color = 'var(--game-dim)';
                             e.currentTarget.style.background = 'transparent';
                           }}
                           title={t('skill_modal.remove_skill_tooltip', 'Xóa chỉ số này')}
@@ -1134,7 +1134,7 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
                             width: '56px',
                             padding: '0.25rem 0.35rem',
                             borderRadius: '6px',
-                            border: `1.5px solid ${categoryColor}66`,
+                            border: `1.5px solid color-mix(in srgb, ${categoryColor} 45%, transparent)`,
                             fontWeight: 800,
                             fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)',
                             fontSize: '0.9rem',
@@ -1157,8 +1157,8 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
         <div
           style={{
             padding: '1rem 1.75rem',
-            background: '#ffffff',
-            borderTop: '1.5px solid #e2e8f0',
+            background: 'var(--game-surface)',
+            borderTop: '1.5px solid var(--game-line)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -1171,9 +1171,9 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
             style={{
               padding: '0.55rem 1rem',
               borderRadius: '8px',
-              border: '1px solid #cbd5e1',
-              background: '#f8fafc',
-              color: '#64748b',
+              border: '1px solid var(--game-line-strong)',
+              background: 'var(--game-input)',
+              color: 'var(--game-muted)',
               fontWeight: 700,
               fontSize: '0.85rem',
               cursor: 'pointer',
@@ -1183,12 +1183,12 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
               transition: 'all 0.15s ease',
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.background = '#f1f5f9';
-              e.currentTarget.style.color = '#0f172a';
+              e.currentTarget.style.background = 'var(--game-raised)';
+              e.currentTarget.style.color = 'var(--game-ink)';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.background = '#f8fafc';
-              e.currentTarget.style.color = '#64748b';
+              e.currentTarget.style.background = 'var(--game-input)';
+              e.currentTarget.style.color = 'var(--game-muted)';
             }}
           >
             <RotateCcw size={15} />
@@ -1202,19 +1202,19 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
               style={{
                 padding: '0.55rem 1.15rem',
                 borderRadius: '8px',
-                border: '1px solid #cbd5e1',
-                background: '#ffffff',
-                color: '#334155',
+                border: '1px solid var(--game-line-strong)',
+                background: 'var(--game-surface)',
+                color: 'var(--game-text)',
                 fontWeight: 700,
                 fontSize: '0.85rem',
                 cursor: 'pointer',
                 transition: 'all 0.15s ease',
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.background = '#f1f5f9';
+                e.currentTarget.style.background = 'var(--game-raised)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.background = '#ffffff';
+                e.currentTarget.style.background = 'var(--game-surface)';
               }}
             >
               {t('common.cancel', 'Hủy')}
@@ -1223,30 +1223,7 @@ export const StaffFilterModal: React.FC<StaffFilterModalProps> = ({
             <button
               type="button"
               onClick={handleApply}
-              style={{
-                padding: '0.55rem 1.35rem',
-                borderRadius: '8px',
-                border: 'none',
-                background: 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)',
-                color: '#ffffff',
-                fontWeight: 800,
-                fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)',
-                fontSize: '0.88rem',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                boxShadow: '0 4px 12px rgba(2, 132, 199, 0.3)',
-                transition: 'all 0.15s ease',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-1px)';
-                e.currentTarget.style.boxShadow = '0 6px 16px rgba(2, 132, 199, 0.4)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'none';
-                e.currentTarget.style.boxShadow = '0 4px 12px rgba(2, 132, 199, 0.3)';
-              }}
+              className="game-action game-action-primary"
             >
               <Check size={16} />
               <span>{t('skill_modal.apply_filters_btn', 'Áp Dụng Bộ Lọc')}</span>

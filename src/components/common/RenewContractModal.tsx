@@ -1,3 +1,4 @@
+import { NumberInput } from './NumberInput';
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { FileCheck, X, Calendar, DollarSign, ArrowRight, Sparkles } from 'lucide-react';
@@ -56,7 +57,7 @@ export const RenewContractModal: React.FC<RenewContractModalProps> = ({
         left: 0,
         right: 0,
         bottom: 0,
-        background: 'rgba(15, 23, 42, 0.75)',
+        background: 'var(--game-scrim)',
         backdropFilter: 'blur(4px)',
         display: 'flex',
         alignItems: 'center',
@@ -71,7 +72,7 @@ export const RenewContractModal: React.FC<RenewContractModalProps> = ({
         style={{
           width: '100%',
           maxWidth: '520px',
-          background: '#ffffff',
+          background: 'var(--game-surface)',
           borderRadius: '16px',
           boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
           overflow: 'hidden',
@@ -84,8 +85,8 @@ export const RenewContractModal: React.FC<RenewContractModalProps> = ({
         <div
           style={{
             padding: '1.25rem 1.5rem',
-            background: 'linear-gradient(135deg, #065f46 0%, #047857 100%)',
-            color: '#ffffff',
+            background: 'var(--game-green-deep)',
+            color: 'var(--game-on-color)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -103,13 +104,13 @@ export const RenewContractModal: React.FC<RenewContractModalProps> = ({
                 justifyContent: 'center',
               }}
             >
-              <FileCheck size={20} color="#ffffff" />
+              <FileCheck size={20} color="var(--game-on-color)" />
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: '#ffffff' }}>
+              <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: 'var(--game-on-color)' }}>
                 {title || t('contract.renew_modal_title', 'Gia Hạn Hợp Đồng')}
               </h3>
-              <div style={{ fontSize: '0.8rem', color: '#a7f3d0', marginTop: '2px' }}>
+              <div style={{ fontSize: '0.8rem', color: 'var(--game-success)', marginTop: '2px' }}>
                 {name}
               </div>
             </div>
@@ -122,7 +123,7 @@ export const RenewContractModal: React.FC<RenewContractModalProps> = ({
               background: 'transparent',
               border: 'none',
               cursor: 'pointer',
-              color: '#ffffff',
+              color: 'var(--game-on-color)',
               padding: '4px',
               borderRadius: '6px',
               opacity: 0.85,
@@ -137,28 +138,28 @@ export const RenewContractModal: React.FC<RenewContractModalProps> = ({
           {/* Current vs New Contract Duration Preview */}
           <div
             style={{
-              background: '#f8fafc',
-              border: '1px solid #e2e8f0',
+              background: 'var(--game-input)',
+              border: '1px solid var(--game-line)',
               borderRadius: '12px',
               padding: '1rem',
             }}
           >
-            <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', marginBottom: '0.75rem', letterSpacing: '0.5px' }}>
+            <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--game-muted)', textTransform: 'uppercase', marginBottom: '0.75rem', letterSpacing: '0.5px' }}>
               {t('contract.duration_preview', 'Thời Gian Hợp Đồng')}
             </div>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
-              <div style={{ textAlign: 'center', flex: 1, background: '#ffffff', padding: '0.6rem', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
-                <div style={{ fontSize: '0.75rem', color: '#64748b' }}>{t('contract.current_end', 'Hết hạn hiện tại')}</div>
-                <div style={{ fontSize: '1rem', fontWeight: 800, color: '#334155', marginTop: '2px' }}>
+              <div style={{ textAlign: 'center', flex: 1, background: 'var(--game-surface)', padding: '0.6rem', borderRadius: '8px', border: '1px solid var(--game-line)' }}>
+                <div style={{ fontSize: '0.75rem', color: 'var(--game-muted)' }}>{t('contract.current_end', 'Hết hạn hiện tại')}</div>
+                <div style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--game-text)', marginTop: '2px' }}>
                   {t('contract.season_num', 'Mùa {num}').replace('{num}', String(currentEndSeason))}
                 </div>
               </div>
 
-              <ArrowRight size={18} color="#94a3b8" />
+              <ArrowRight size={18} color="var(--game-dim)" />
 
-              <div style={{ textAlign: 'center', flex: 1, background: '#ecfdf5', padding: '0.6rem', borderRadius: '8px', border: '1px solid #a7f3d0' }}>
-                <div style={{ fontSize: '0.75rem', color: '#047857' }}>{t('contract.new_end', 'Hết hạn mới')}</div>
-                <div style={{ fontSize: '1rem', fontWeight: 800, color: '#065f46', marginTop: '2px' }}>
+              <div style={{ textAlign: 'center', flex: 1, background: 'var(--game-accent-soft)', padding: '0.6rem', borderRadius: '8px', border: '1px solid var(--game-green-line)' }}>
+                <div style={{ fontSize: '0.75rem', color: 'var(--game-success)' }}>{t('contract.new_end', 'Hết hạn mới')}</div>
+                <div style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--game-success)', marginTop: '2px' }}>
                   {t('contract.season_num', 'Mùa {num}').replace('{num}', String(newEndSeason))}
                 </div>
               </div>
@@ -167,8 +168,8 @@ export const RenewContractModal: React.FC<RenewContractModalProps> = ({
 
           {/* Section 1: Additional Seasons Selector */}
           <div>
-            <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.88rem', fontWeight: 700, color: '#1e293b', marginBottom: '0.5rem' }}>
-              <Calendar size={16} color="#059669" />
+            <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.88rem', fontWeight: 700, color: 'var(--game-ink)', marginBottom: '0.5rem' }}>
+              <Calendar size={16} color="var(--game-success)" />
               {t('contract.select_additional_seasons', 'Số mùa gia hạn thêm:')}
             </label>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '0.4rem' }}>
@@ -186,9 +187,9 @@ export const RenewContractModal: React.FC<RenewContractModalProps> = ({
                       fontWeight: 700,
                       cursor: 'pointer',
                       transition: 'all 0.15s ease',
-                      border: isSelected ? '2px solid #059669' : '1px solid #cbd5e1',
-                      background: isSelected ? '#dcfce7' : '#ffffff',
-                      color: isSelected ? '#065f46' : '#475569',
+                      border: isSelected ? '2px solid var(--game-success)' : '1px solid var(--game-line-strong)',
+                      background: isSelected ? 'var(--game-accent-soft)' : 'var(--game-surface)',
+                      color: isSelected ? 'var(--game-success)' : 'var(--game-text)',
                     }}
                   >
                     +{s} {t('contract.season_unit', 'mùa')}
@@ -201,38 +202,24 @@ export const RenewContractModal: React.FC<RenewContractModalProps> = ({
           {/* Section 2: Proposed Weekly Wage */}
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-              <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.88rem', fontWeight: 700, color: '#1e293b' }}>
-                <DollarSign size={16} color="#d97706" />
+              <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.88rem', fontWeight: 700, color: 'var(--game-ink)' }}>
+                <DollarSign size={16} color="var(--game-gold)" />
                 {t('contract.proposed_weekly_wage', 'Mức lương tuần mới đề xuất:')}
               </label>
-              <span style={{ fontSize: '0.8rem', color: '#64748b' }}>
+              <span style={{ fontSize: '0.8rem', color: 'var(--game-muted)' }}>
                 {t('contract.current_wage_prefix', 'Hiện tại:')} <strong>{formatCurrency(currentWage)} / {t('common.week', 'tuần')}</strong>
               </span>
             </div>
 
-            <div style={{ position: 'relative' }}>
-              <input
-                type="number"
-                min={100}
-                step={500}
-                value={proposedWage || ''}
-                onChange={(e) => setProposedWage(Math.max(100, Number(e.target.value)))}
-                className="input-text"
-                style={{
-                  width: '100%',
-                  padding: '0.75rem 1rem',
-                  fontSize: '1.15rem',
-                  fontWeight: 800,
-                  color: '#d97706',
-                  borderRadius: '10px',
-                  border: '1.5px solid #cbd5e1',
-                }}
-                required
-              />
-              <span style={{ position: 'absolute', right: 12, top: 12, fontSize: '0.88rem', color: '#94a3b8', fontWeight: 700 }}>
-                € / {t('common.week', 'tuần')}
-              </span>
-            </div>
+            <NumberInput
+              min={100}
+              step={500}
+              value={proposedWage || ''}
+              onChange={(e) => setProposedWage(Math.max(100, Number(e.target.value)))}
+              aria-label={t('contract.proposed_weekly_wage', 'Mức lương tuần mới đề xuất:')}
+              suffix={<>€ / {t('common.week', 'tuần')}</>}
+              required
+            />
 
             {/* Quick Adjustment Buttons */}
             <div style={{ display: 'flex', gap: '0.35rem', marginTop: '0.5rem', flexWrap: 'wrap' }}>
@@ -296,8 +283,6 @@ export const RenewContractModal: React.FC<RenewContractModalProps> = ({
               disabled={isLoading || proposedWage <= 0}
               style={{
                 minWidth: '160px',
-                background: '#059669',
-                borderColor: '#059669',
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',

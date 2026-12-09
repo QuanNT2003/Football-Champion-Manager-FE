@@ -173,6 +173,44 @@ export interface StaffOfferItem {
   photo_url?: string;
 }
 
+export interface TransferStaffSummary {
+  id: string;
+  name: string;
+  staff_type: string;
+  coaching_license: string;
+  age: number;
+  ovr: number;
+  photo_url: string | null;
+}
+
+export interface ClubStaffTransferOffer {
+  id: string;
+  staff: TransferStaffSummary;
+  club: { id: string; name: string } | null;
+  role: string;
+  wage: number;
+  years: number;
+  bonus: number;
+  compensation: number;
+  season_number?: number | null;
+  season_day?: number | null;
+}
+
+export interface ClubStaffTransferHistory {
+  id: string;
+  staff: TransferStaffSummary;
+  role: string;
+  wage: number;
+  season_number?: number | null;
+  season_day?: number | null;
+  status: string;
+}
+
+interface StaffTransferDirection {
+  offers: ClubStaffTransferOffer[];
+  history: ClubStaffTransferHistory[];
+}
+
 export const transfersApi = {
   getMarket: (params?: MarketFilterParams) => {
     const page = params?.page ?? 1;
@@ -325,6 +363,11 @@ export const transfersApi = {
 
   getStaffOffers: (clubId: string) =>
     request<StaffOfferItem[]>(`/transfers/staff-offers/club/${clubId}`),
+
+  getClubStaffTransfers: (clubId: string) =>
+    request<{ arrivals: StaffTransferDirection; departures: StaffTransferDirection }>(
+      `/transfers/club/${clubId}/staff-transfers`,
+    ),
 
   cancelStaffOffer: (offerId: string, clubId?: string) =>
     request(`/transfers/staff-offers/${offerId}/cancel`, {

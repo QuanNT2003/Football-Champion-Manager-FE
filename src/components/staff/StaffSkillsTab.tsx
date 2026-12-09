@@ -48,7 +48,7 @@ export const StaffSkillsTab: React.FC<Props> = ({ detail }) => {
             );
           })
         ) : (
-          <div style={{ fontSize: '0.82rem', color: '#94a3b8', padding: '12px 8px', textAlign: 'center' }}>
+          <div style={{ fontSize: '0.82rem', color: 'var(--game-dim)', padding: '12px 8px', textAlign: 'center' }}>
             {emptyText}
           </div>
         )}
@@ -76,7 +76,7 @@ export const StaffSkillsTab: React.FC<Props> = ({ detail }) => {
         {renderAttributeColumn(
           t('staff.skills_coaching', 'Huấn Luyện'),
           <Dumbbell size={16} />,
-          '#16a34a',
+          'var(--game-accent)',
           detail?.groupedAttributes?.coaching,
           t('staff.no_coaching_skills', 'Chưa có dữ liệu chỉ số huấn luyện')
         )}
@@ -85,7 +85,7 @@ export const StaffSkillsTab: React.FC<Props> = ({ detail }) => {
         {renderAttributeColumn(
           t('staff.skills_mental', 'Tác Phong & Tinh Thần'),
           <Brain size={16} />,
-          '#0284c7',
+          'var(--game-info)',
           detail?.groupedAttributes?.mental,
           t('staff.no_mental_skills', 'Chưa có dữ liệu chỉ số tinh thần')
         )}
@@ -94,7 +94,7 @@ export const StaffSkillsTab: React.FC<Props> = ({ detail }) => {
         {renderAttributeColumn(
           t('staff.skills_scouting', 'Tuyển Trạch & Đánh Giá'),
           <Compass size={16} />,
-          '#7c3aed',
+          'var(--game-violet)',
           detail?.groupedAttributes?.scouting,
           t('staff.no_scouting_skills', 'Chưa có dữ liệu chỉ số tuyển trạch')
         )}
@@ -103,7 +103,7 @@ export const StaffSkillsTab: React.FC<Props> = ({ detail }) => {
         {renderAttributeColumn(
           t('staff.skills_medical', 'Y Tế & Thể Lực'),
           <HeartPulse size={16} />,
-          '#db2777',
+          'var(--game-pink)',
           detail?.groupedAttributes?.medical,
           t('staff.no_medical_skills', 'Chưa có dữ liệu chỉ số y tế')
         )}

@@ -25,6 +25,18 @@ import { StaffContractTab } from './StaffContractTab';
 import { RenewContractModal } from '../common/RenewContractModal';
 import { getFacepackUrl, formatCurrency } from '../../utils/formatters';
 
+function defaultOfferRole(staffType: string) {
+  switch (staffType) {
+    case 'SCOUT':
+    case 'PHYSIO':
+      return staffType;
+    case 'DIRECTOR':
+      return 'YOUTH_DIRECTOR';
+    default:
+      return 'HEAD_COACH';
+  }
+}
+
 export interface Props {
   staff: StaffMarketItem;
   staffList?: StaffMarketItem[];
@@ -54,7 +66,7 @@ export const StaffDetailModal: React.FC<Props> = ({
   const [proposedWage, setProposedWage] = useState<number>(staff.wage || 5000);
   const [contractYears, setContractYears] = useState<number>(2);
   const [signingBonus, setSigningBonus] = useState<number>(staff.signingFee || 0);
-  const [roleOffered, setRoleOffered] = useState<string>(staff.staffType || 'HEAD_COACH');
+  const [roleOffered, setRoleOffered] = useState(() => defaultOfferRole(staff.staffType));
   const [submittingOffer, setSubmittingOffer] = useState<boolean>(false);
   const [offerSuccess, setOfferSuccess] = useState<string>('');
   const [offerError, setOfferError] = useState<string>('');
@@ -114,7 +126,7 @@ export const StaffDetailModal: React.FC<Props> = ({
         setProposedWage(data.existingOffer?.proposed_wage || data.estimatedWage || 5000);
         setContractYears(data.existingOffer?.contract_years || 2);
         setSigningBonus(data.existingOffer?.signing_bonus || 0);
-        setRoleOffered(data.existingOffer?.role_offered || data.staffType || 'HEAD_COACH');
+        setRoleOffered(data.existingOffer?.role_offered || defaultOfferRole(data.staffType));
       }
     } catch (err: any) {
       console.error('Failed to load staff detail:', err);
@@ -182,8 +194,8 @@ export const StaffDetailModal: React.FC<Props> = ({
             key={i}
             size={13}
             style={{
-              color: i <= starCount ? '#f59e0b' : '#cbd5e1',
-              fill: i <= starCount ? '#f59e0b' : 'none',
+              color: i <= starCount ? 'var(--game-gold)' : 'var(--game-dim)',
+              fill: i <= starCount ? 'var(--game-gold)' : 'none',
             }}
           />
         ))}
@@ -236,7 +248,7 @@ export const StaffDetailModal: React.FC<Props> = ({
 
   const fullPhotoUrl = getFacepackUrl(staff.photoUrl);
   const staffOvr = detail?.ovr || detail?.overall_rating || staff.ovr || staff.overall_rating || 60;
-  const ovrColor = staffOvr >= 65 ? '#10b981' : staffOvr >= 55 ? '#0284c7' : '#64748b';
+  const ovrColor = staffOvr >= 65 ? 'var(--game-success)' : staffOvr >= 55 ? 'var(--game-info)' : 'var(--game-muted)';
   const ovrBg = staffOvr >= 65 ? 'rgba(16, 185, 129, 0.15)' : staffOvr >= 55 ? 'rgba(2, 132, 199, 0.15)' : 'rgba(100, 116, 139, 0.15)';
 
   return (
@@ -314,7 +326,7 @@ export const StaffDetailModal: React.FC<Props> = ({
               </div>
 
               <div style={{ marginTop: '4px' }}>
-                <h3 style={{ margin: '0 0 6px 0', fontSize: '1.12rem', fontWeight: 800, color: '#0f172a' }}>
+                <h3 style={{ margin: '0 0 6px 0', fontSize: '1.12rem', fontWeight: 800, color: 'var(--game-ink)' }}>
                   {staff.name}
                 </h3>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', flexWrap: 'wrap' }}>
@@ -325,13 +337,13 @@ export const StaffDetailModal: React.FC<Props> = ({
             </div>
 
             {/* OVR & Reputation Card */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', background: '#ffffff', padding: '10px 12px', borderRadius: '10px', border: '1px solid #e2e8f0', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.03)' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', background: 'var(--game-surface)', padding: '10px 12px', borderRadius: '10px', border: '1px solid var(--game-line)', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.03)' }}>
               <div style={{ textAlign: 'center' }}>
-                <span style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>OVR</span>
+                <span style={{ fontSize: '0.72rem', color: 'var(--game-muted)', fontWeight: 700, textTransform: 'uppercase' }}>OVR</span>
                 <div style={{ fontSize: '1.25rem', fontWeight: 900, color: ovrColor, fontFamily: 'var(--font-game)' }}>{staffOvr}</div>
               </div>
               <div style={{ textAlign: 'center' }}>
-                <span style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>{t('staff.reputation_label', 'Danh tiếng')}</span>
+                <span style={{ fontSize: '0.72rem', color: 'var(--game-muted)', fontWeight: 700, textTransform: 'uppercase' }}>{t('staff.reputation_label', 'Danh tiếng')}</span>
                 <div className="pm-stars-wrap" style={{ marginTop: '4px', justifyContent: 'center', display: 'flex' }}>
                   {renderStars(staff.reputation)}
                 </div>
@@ -354,16 +366,16 @@ export const StaffDetailModal: React.FC<Props> = ({
               </div>
               <div className="pm-info-row">
                 <span className="pm-label">{t('staff.age_label', 'Tuổi & Ngày sinh:')}</span>
-                <span className="pm-value pm-val-bold" style={{ color: '#0f172a' }}>
+                <span className="pm-value pm-val-bold" style={{ color: 'var(--game-ink)' }}>
                   {t('staff.age_format', '{age} tuổi').replace('{age}', String(detail?.age || staff.age || 40))}
-                  <span style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 500, marginLeft: '6px' }}>
+                  <span style={{ fontSize: '0.78rem', color: 'var(--game-muted)', fontWeight: 500, marginLeft: '6px' }}>
                     ({t('common.date', 'Ngày')} {detail?.birth_season_day || staff.birth_season_day || 1})
                   </span>
                 </span>
               </div>
               <div className="pm-info-row">
                 <span className="pm-label">{t('staff.philosophy_label', 'Triết lý:')}</span>
-                <span className="pm-value pm-val-bold" style={{ color: '#16a34a' }}>
+                <span className="pm-value pm-val-bold" style={{ color: 'var(--game-accent)' }}>
                   {staff.tacticalStyle ? t(`staff.style_${staff.tacticalStyle.toLowerCase()}`, staff.tacticalStyle) : t('staff.style_balanced', 'Cân bằng')}
                 </span>
               </div>
@@ -388,7 +400,7 @@ export const StaffDetailModal: React.FC<Props> = ({
               </div>
               <div className="pm-info-row">
                 <span className="pm-label">{t('staff.current_wage_label', 'Lương hiện tại:')}</span>
-                <span className="pm-value pm-val-bold" style={{ color: '#047857' }}>
+                <span className="pm-value pm-val-bold" style={{ color: 'var(--game-success)' }}>
                   {formatMoney(staff.wage)} {t('staff.per_week', '/ tuần')}
                 </span>
               </div>
@@ -438,7 +450,7 @@ export const StaffDetailModal: React.FC<Props> = ({
             {/* Modal Body Content */}
             <div className="pm-body pm-tab-content">
               {loading ? (
-                <div style={{ textAlign: 'center', padding: '3.5rem', color: '#64748b' }}>
+                <div style={{ textAlign: 'center', padding: '3.5rem', color: 'var(--game-muted)' }}>
                   <div className="spinner" style={{ width: 28, height: 28, margin: '0 auto 0.75rem' }} />
                   <div>{t('staff.loading_profile', 'Đang tải hồ sơ nhân sự...')}</div>
                 </div>

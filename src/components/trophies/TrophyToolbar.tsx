@@ -42,7 +42,7 @@ export const TrophyToolbar: React.FC<TrophyToolbarProps> = ({
           className={`filter-pill-btn ${filterType === 'RUNNER_UP' ? 'active' : ''}`}
           onClick={() => setFilterType('RUNNER_UP')}
         >
-          <Medal size={13} className="text-slate-400" />
+          <Medal size={13} className="text-game-muted" />
           <span>{t('trophies.filter_runners_up')}</span>
           <span className="pill-count-tag">{runnerUpsCount}</span>
         </button>

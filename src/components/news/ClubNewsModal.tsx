@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ClubNews } from '../../types';
+import { ClubNews, ClubNewsReadStatus } from '../../types';
+import { useClubNews } from './useClubNews';
+import './ClubNewsModal.css';
 import { getFacepackUrl } from '../../utils/formatters';
 import { clubNewsCategory } from '../../utils/clubNewsCategory';
 import {
@@ -17,37 +19,45 @@ import { useTranslation } from '../../i18n';
 
 interface ClubNewsModalProps {
   isOpen: boolean;
-  newsList: ClubNews[];
+  clubId: string;
+  onUnreadCountChange: (count: number) => void;
   onClose: () => void;
 }
 
 export const ClubNewsModal: React.FC<ClubNewsModalProps> = ({
   isOpen,
-  newsList = [],
+  clubId,
+  onUnreadCountChange,
   onClose,
 }) => {
   const { t, language } = useTranslation();
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [activeTab, setActiveTab] = useState<'content' | 'list'>('content');
+  const [activeTab, setActiveTab] = useState<'content' | 'list'>('list');
+  const { data, selectedNews, loading, error, marking, readStatus, showNews, retry, changePage, changeReadStatus } = useClubNews(clubId, onUnreadCountChange);
+  const newsList = data?.items ?? [];
+  const total = data?.total ?? 0;
+  const page = data?.page ?? 1;
+  const totalPages = data?.totalPages ?? 0;
+  const activeIndex = newsList.findIndex(item => item.id === selectedNews?.id);
+  const currentNews = selectedNews;
+  const hasPrev = activeIndex > 0 && !loading && !marking;
+  const hasNext = activeIndex < newsList.length - 1 && !loading && !marking;
+
+  const openNews = (item: ClubNews) => {
+    setActiveTab('content');
+    void showNews(item);
+  };
 
   if (!isOpen) return null;
 
-  const total = newsList.length;
-  const currentNews = total > 0 ? newsList[Math.min(activeIndex, total - 1)] : null;
-  const hasPrev = activeIndex > 0;
-  const hasNext = activeIndex < total - 1;
-
   const handlePrev = () => {
     if (hasPrev) {
-      setActiveIndex((prev) => prev - 1);
-      setActiveTab('content');
+      openNews(newsList[activeIndex - 1]);
     }
   };
 
   const handleNext = () => {
     if (hasNext) {
-      setActiveIndex((prev) => prev + 1);
-      setActiveTab('content');
+      openNews(newsList[activeIndex + 1]);
     }
   };
 
@@ -118,9 +128,9 @@ export const ClubNewsModal: React.FC<ClubNewsModalProps> = ({
                   fontWeight: 800,
                   padding: '3px 9px',
                   borderRadius: '6px',
-                  background: isLoan ? '#fef3c7' : isTransfer ? '#ecfdf5' : '#eff6ff',
-                  border: `1.5px solid ${isLoan ? '#fde68a' : isTransfer ? '#86efac' : '#bfdbfe'}`,
-                  color: isLoan ? '#b45309' : isTransfer ? '#047857' : '#1d4ed8',
+                  background: isLoan ? 'var(--game-gold-soft)' : isTransfer ? 'var(--game-accent-soft)' : 'var(--game-info-soft)',
+                  border: `1.5px solid ${isLoan ? 'var(--game-gold-line)' : isTransfer ? 'var(--game-green-line)' : 'var(--game-info-line)'}`,
+                  color: isLoan ? 'var(--game-gold)' : isTransfer ? 'var(--game-success)' : 'var(--game-info)',
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '4px',
@@ -134,9 +144,9 @@ export const ClubNewsModal: React.FC<ClubNewsModalProps> = ({
               </span>
             )}
 
-            {total > 1 && (
-              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b' }}>
-                ({activeIndex + 1} / {total})
+            {currentNews && activeIndex >= 0 && total > 1 && (
+              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--game-muted)' }}>
+                ({(page - 1) * (data?.limit ?? 15) + activeIndex + 1} / {total})
               </span>
             )}
           </div>
@@ -187,7 +197,7 @@ export const ClubNewsModal: React.FC<ClubNewsModalProps> = ({
           <div className="pm-info-col">
             <div className="pm-info-row">
               <span className="pm-label">{t('club_news.col_category', 'Chuyên mục:')}</span>
-              <span className="pm-value pm-val-bold" style={{ color: '#16a34a' }}>
+              <span className="pm-value pm-val-bold" style={{ color: 'var(--game-accent)' }}>
                 {category?.label || (currentNews
                   ? isLoan
                     ? t('club_news.category_loan', 'Hợp đồng cho mượn cầu thủ')
@@ -219,23 +229,23 @@ export const ClubNewsModal: React.FC<ClubNewsModalProps> = ({
               <span className="pm-label">{t('club_news.col_verification', 'Xác thực:')}</span>
               <span
                 className="pm-value pm-val-bold"
-                style={{ color: '#16a34a', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                style={{ color: 'var(--game-accent)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
               >
-                <CheckCircle2 size={15} style={{ color: '#16a34a' }} />
+                <CheckCircle2 size={15} style={{ color: 'var(--game-accent)' }} />
                 <span>{t('club_news.verified_val', 'Ban Tổ Chức & CLB')}</span>
               </span>
             </div>
             <div className="pm-info-row">
               <span className="pm-label">{t('club_news.col_status', 'Tình trạng:')}</span>
-              <span className="pm-value pm-val-bold" style={{ color: '#0f172a' }}>
+              <span className="pm-value pm-val-bold" style={{ color: 'var(--game-ink)' }}>
                 {currentNews
-                  ? t('club_news.status_published', 'Đã công bố & lưu hồ sơ')
+                  ? t(currentNews.is_read ? 'club_news.read' : 'club_news.unread')
                   : t('club_news.status_ready', 'Sẵn sàng')}
               </span>
             </div>
             <div className="pm-info-row">
               <span className="pm-label">{t('club_news.col_inbox', 'Hộp thư:')}</span>
-              <span className="pm-value pm-val-bold" style={{ color: '#334155' }}>
+              <span className="pm-value pm-val-bold" style={{ color: 'var(--game-text)' }}>
                 {t('club_news.total_alerts', { total })}
               </span>
             </div>
@@ -247,6 +257,7 @@ export const ClubNewsModal: React.FC<ClubNewsModalProps> = ({
           <button
             type="button"
             className={`pm-tab-btn ${activeTab === 'content' ? 'active' : ''}`}
+            disabled={!currentNews}
             onClick={() => setActiveTab('content')}
           >
             <FileText size={15} />
@@ -262,6 +273,31 @@ export const ClubNewsModal: React.FC<ClubNewsModalProps> = ({
           </button>
         </div>
 
+        <div className="news-inbox-toolbar">
+          <label>
+            {t('club_news.filter_status')}
+            <select value={readStatus} disabled={marking} onChange={event => {
+              setActiveTab('list');
+              changeReadStatus(event.target.value as ClubNewsReadStatus);
+            }}>
+              <option value="all">{t('club_news.filter_all')}</option>
+              <option value="unread">{t('club_news.unread')}</option>
+              <option value="read">{t('club_news.read')}</option>
+            </select>
+          </label>
+          <span>{t('club_news.unread_count', { count: data?.unreadTotal ?? 0 })}</span>
+          {currentNews && !currentNews.is_read && activeTab === 'content' && (
+            <button type="button" className="pm-nav-btn" disabled={marking} onClick={() => void showNews(currentNews)}>
+              {t('club_news.mark_read')}
+            </button>
+          )}
+        </div>
+        {loading && <p className="news-inbox-message" role="status">{t('club_news.loading')}</p>}
+        {error && <div className="news-inbox-message" role="alert">
+          {t(error === 'read' ? 'club_news.read_error' : 'club_news.load_error')}
+          {error === 'load' && <button type="button" onClick={retry}>{t('club_news.retry')}</button>}
+        </div>}
+
         {/* Modal Body Content */}
         {activeTab === 'content' ? (
           <div className="pm-body">
@@ -270,12 +306,12 @@ export const ClubNewsModal: React.FC<ClubNewsModalProps> = ({
                 <div
                   style={{
                     padding: '20px 24px',
-                    background: '#f8fafc',
-                    border: '1px solid #e2e8f0',
+                    background: 'var(--game-input)',
+                    border: '1px solid var(--game-line)',
                     borderRadius: '10px',
                     fontSize: '0.95rem',
                     lineHeight: '1.8',
-                    color: '#1e293b',
+                    color: 'var(--game-ink)',
                     fontWeight: 500,
                   }}
                 >
@@ -290,15 +326,15 @@ export const ClubNewsModal: React.FC<ClubNewsModalProps> = ({
                     alignItems: 'center',
                     gap: '10px',
                     padding: '12px 18px',
-                    background: '#f0fdf4',
-                    border: '1px solid #bbf7d0',
+                    background: 'var(--game-accent-soft)',
+                    border: '1px solid var(--game-green-line)',
                     borderRadius: '8px',
                     fontSize: '0.84rem',
-                    color: '#166534',
+                    color: 'var(--game-accent)',
                     fontWeight: 600,
                   }}
                 >
-                  <CheckCircle2 size={18} style={{ color: '#16a34a', flexShrink: 0 }} />
+                  <CheckCircle2 size={18} style={{ color: 'var(--game-accent)', flexShrink: 0 }} />
                   <span>
                     {t(
                       'club_news.official_notice',
@@ -308,12 +344,12 @@ export const ClubNewsModal: React.FC<ClubNewsModalProps> = ({
                 </div>
               </div>
             ) : (
-              <div style={{ padding: '56px 16px', textAlign: 'center', color: '#64748b' }}>
-                <Bell size={48} style={{ margin: '0 auto 14px auto', color: '#94a3b8' }} />
-                <p style={{ margin: 0, fontWeight: 700, fontSize: '1.05rem', color: '#0f172a' }}>
+              <div style={{ padding: '56px 16px', textAlign: 'center', color: 'var(--game-muted)' }}>
+                <Bell size={48} style={{ margin: '0 auto 14px auto', color: 'var(--game-dim)' }} />
+                <p style={{ margin: 0, fontWeight: 700, fontSize: '1.05rem', color: 'var(--game-ink)' }}>
                   {t('club_news.no_news_title', 'Chưa có thông báo mới nào')}
                 </p>
-                <p style={{ margin: '6px 0 0 0', fontSize: '0.85rem', color: '#64748b' }}>
+                <p style={{ margin: '6px 0 0 0', fontSize: '0.85rem', color: 'var(--game-muted)' }}>
                   {t(
                     'club_news.no_news_desc',
                     'Mọi sự kiện chuyển nhượng, mượn cầu thủ và cập nhật hợp đồng của đội bóng sẽ được gửi về đây.'
@@ -325,9 +361,9 @@ export const ClubNewsModal: React.FC<ClubNewsModalProps> = ({
         ) : (
           <div className="pm-body" style={{ padding: 0 }}>
             {newsList.length === 0 ? (
-              <div style={{ padding: '56px 16px', textAlign: 'center', color: '#64748b' }}>
-                <p style={{ margin: 0, fontWeight: 600, color: '#64748b' }}>
-                  {t('club_news.empty_list', 'Chưa có thông báo nào trong danh sách.')}
+              <div style={{ padding: '56px 16px', textAlign: 'center', color: 'var(--game-muted)' }}>
+                <p style={{ margin: 0, fontWeight: 600, color: 'var(--game-muted)' }}>
+                  {!loading && !error ? t('club_news.empty_list', 'Chưa có thông báo nào trong danh sách.') : '—'}
                 </p>
               </div>
             ) : (
@@ -337,6 +373,7 @@ export const ClubNewsModal: React.FC<ClubNewsModalProps> = ({
                     <th style={{ width: '55px', textAlign: 'center' }}>{t('club_news.th_no', 'STT')}</th>
                     <th style={{ width: '140px' }}>{t('club_news.th_category', 'Phân Loại')}</th>
                     <th>{t('club_news.th_title', 'Tiêu Đề Bản Tin')}</th>
+                    <th>{t('club_news.filter_status')}</th>
                     <th style={{ width: '160px', textAlign: 'center' }}>{t('club_news.th_time', 'Thời Gian')}</th>
                     <th style={{ width: '100px', textAlign: 'center' }}>{t('club_news.th_action', 'Thao Tác')}</th>
                   </tr>
@@ -359,16 +396,15 @@ export const ClubNewsModal: React.FC<ClubNewsModalProps> = ({
                       <tr
                         key={item.id}
                         style={{
-                          cursor: 'pointer',
-                          background: isSelected ? '#f0fdf4' : undefined,
+                          cursor: loading || marking ? 'wait' : 'pointer',
+                          background: isSelected ? 'var(--game-accent-soft)' : undefined,
                         }}
                         onClick={() => {
-                          setActiveIndex(idx);
-                          setActiveTab('content');
+                          if (!loading && !marking) openNews(item);
                         }}
                       >
-                        <td style={{ textAlign: 'center', color: '#64748b', fontWeight: isSelected ? 700 : undefined }}>
-                          {idx + 1}
+                        <td style={{ textAlign: 'center', color: 'var(--game-muted)', fontWeight: isSelected ? 700 : undefined }}>
+                          {(page - 1) * (data?.limit ?? 15) + idx + 1}
                         </td>
                         <td>
                           <span
@@ -377,8 +413,8 @@ export const ClubNewsModal: React.FC<ClubNewsModalProps> = ({
                               fontWeight: 800,
                               padding: '2px 8px',
                               borderRadius: '4px',
-                              background: isItemLoan ? '#fef3c7' : isItemTransfer ? '#ecfdf5' : '#eff6ff',
-                              color: isItemLoan ? '#b45309' : isItemTransfer ? '#047857' : '#1d4ed8',
+                              background: isItemLoan ? 'var(--game-gold-soft)' : isItemTransfer ? 'var(--game-accent-soft)' : 'var(--game-info-soft)',
+                              color: isItemLoan ? 'var(--game-gold)' : isItemTransfer ? 'var(--game-success)' : 'var(--game-info)',
                             }}
                           >
                             {itemCategory?.label || (isItemLoan
@@ -388,22 +424,24 @@ export const ClubNewsModal: React.FC<ClubNewsModalProps> = ({
                               : t('club_news.table_badge_contract', 'Hợp Đồng'))}
                           </span>
                         </td>
-                        <td style={{ color: '#0f172a', fontWeight: isSelected ? 700 : 500 }}>
+                        <td style={{ color: 'var(--game-ink)', fontWeight: !item.is_read ? 700 : 500 }}>
                           {item.title}
                         </td>
-                        <td style={{ textAlign: 'center', color: '#64748b', fontSize: '0.78rem' }}>
+                        <td><span className={`news-read-status ${item.is_read ? 'is-read' : ''}`}>{t(item.is_read ? 'club_news.read' : 'club_news.unread')}</span></td>
+                        <td style={{ textAlign: 'center', color: 'var(--game-muted)', fontSize: '0.78rem' }}>
                           {formatDate(item.published_at)}
                         </td>
                         <td style={{ textAlign: 'center' }}>
                           <button
                             type="button"
+                            disabled={loading || marking}
                             style={{
                               padding: '4px 10px',
                               fontSize: '0.75rem',
                               fontWeight: 700,
-                              color: '#16a34a',
-                              background: '#f0fdf4',
-                              border: '1px solid #bbf7d0',
+                              color: 'var(--game-accent)',
+                              background: 'var(--game-accent-soft)',
+                              border: '1px solid var(--game-green-line)',
                               borderRadius: '4px',
                               cursor: 'pointer',
                               display: 'inline-flex',
@@ -412,8 +450,7 @@ export const ClubNewsModal: React.FC<ClubNewsModalProps> = ({
                             }}
                             onClick={(e) => {
                               e.stopPropagation();
-                              setActiveIndex(idx);
-                              setActiveTab('content');
+                              openNews(item);
                             }}
                           >
                             <span>{t('club_news.btn_view', 'Xem')}</span>
@@ -428,6 +465,15 @@ export const ClubNewsModal: React.FC<ClubNewsModalProps> = ({
             )}
           </div>
         )}
+        {activeTab === 'list' && <nav className="news-inbox-pagination" aria-label={t('club_news.pagination')}>
+          <button type="button" className="pm-nav-btn" disabled={loading || marking || page <= 1} onClick={() => changePage(page - 1)} aria-label={t('club_news.prev_page')}>
+            <ChevronLeft size={18} />
+          </button>
+          <span>{t('club_news.page_info', { page, totalPages: Math.max(1, totalPages), total })}</span>
+          <button type="button" className="pm-nav-btn" disabled={loading || marking || page >= totalPages} onClick={() => changePage(page + 1)} aria-label={t('club_news.next_page')}>
+            <ChevronRight size={18} />
+          </button>
+        </nav>}
       </div>
     </div>
   );

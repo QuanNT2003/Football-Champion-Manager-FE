@@ -38,23 +38,23 @@ export const StaffAvatar: React.FC<StaffAvatarProps> = ({
     switch (r) {
       case 'HEAD_COACH':
       case 'HEAD_COACH_YOUTH':
-        return 'linear-gradient(135deg, #10b981 0%, #047857 100%)';
+        return 'linear-gradient(135deg, var(--game-green-strong) 0%, var(--game-green-deep) 100%)';
       case 'ASSISTANT_COACH':
       case 'ASSISTANT_COACH_YOUTH':
       case 'YOUTH_COACH':
-        return 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)';
+        return 'var(--game-info-strong)';
       case 'FITNESS_COACH':
-        return 'linear-gradient(135deg, #f97316 0%, #c2410c 100%)';
+        return 'var(--game-orange-strong)';
       case 'GOALKEEPING_COACH':
-        return 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%)';
+        return 'var(--game-violet-strong)';
       case 'SCOUT':
-        return 'linear-gradient(135deg, #6366f1 0%, #4338ca 100%)';
+        return 'var(--game-violet-strong)';
       case 'PHYSIO':
-        return 'linear-gradient(135deg, #ec4899 0%, #be185d 100%)';
+        return 'var(--game-pink-strong)';
       case 'YOUTH_DIRECTOR':
-        return 'linear-gradient(135deg, #14b8a6 0%, #0f766e 100%)';
+        return 'var(--game-teal-strong)';
       default:
-        return 'linear-gradient(135deg, #334155 0%, #0f172a 100%)';
+        return 'linear-gradient(135deg, var(--game-hover) 0%, var(--game-rail) 100%)';
     }
   };
 
@@ -73,7 +73,7 @@ export const StaffAvatar: React.FC<StaffAvatarProps> = ({
           display: 'inline-flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#0f172a',
+          background: 'var(--game-rail)',
           border: '2px solid rgba(255, 255, 255, 0.25)',
           boxShadow: '0 2px 6px rgba(0,0,0,0.15)',
           flexShrink: 0,
@@ -103,7 +103,7 @@ export const StaffAvatar: React.FC<StaffAvatarProps> = ({
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
-        color: '#ffffff',
+        color: 'var(--game-on-color)',
         fontWeight: 800,
         fontSize: typeof size === 'number' ? `${Math.max(11, Math.round(size * 0.34))}px` : '0.85rem',
         boxShadow: '0 2px 6px rgba(0,0,0,0.15)',

@@ -91,15 +91,15 @@ export const LeagueStatsView: React.FC<LeagueStatsViewProps> = ({
             gap: '8px',
             fontSize: '1.05rem',
             fontWeight: 700,
-            color: '#0f172a',
+            color: 'var(--game-ink)',
             margin: '0 0 1rem 0',
           }}
         >
-          <Target size={20} color="#059669" />
+          <Target size={20} color="var(--game-success)" />
           <span>{t('standings.top_scorers')}</span>
         </h3>
         {topScorers.length === 0 ? (
-          <p style={{ color: '#64748b', fontSize: '0.88rem' }}>{t('standings.no_goals')}</p>
+          <p style={{ color: 'var(--game-muted)', fontSize: '0.88rem' }}>{t('standings.no_goals')}</p>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {topScorers.slice(0, 10).map((ps, idx) => {
@@ -124,15 +124,15 @@ export const LeagueStatsView: React.FC<LeagueStatsViewProps> = ({
                     justifyContent: 'space-between',
                     padding: '8px 12px',
                     borderRadius: '8px',
-                    background: idx === 0 ? '#f0fdf4' : '#f8fafc',
-                    border: idx === 0 ? '1px solid #bbf7d0' : '1px solid #f1f5f9',
+                    background: idx === 0 ? 'var(--game-accent-soft)' : 'var(--game-input)',
+                    border: idx === 0 ? '1px solid var(--game-green-line)' : '1px solid var(--game-line)',
                     cursor: pId ? 'pointer' : 'default',
                     transition: 'all 0.15s ease',
                   }}
                   title={pId ? t('standings.view_player_detail', 'Nhấp để xem hồ sơ chi tiết cầu thủ') : undefined}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <span style={{ fontWeight: 800, width: '20px', color: idx === 0 ? '#15803d' : '#64748b' }}>
+                    <span style={{ fontWeight: 800, width: '20px', color: idx === 0 ? 'var(--game-accent)' : 'var(--game-muted)' }}>
                       {idx + 1}
                     </span>
                     <div>
@@ -140,23 +140,23 @@ export const LeagueStatsView: React.FC<LeagueStatsViewProps> = ({
                         style={{
                           fontWeight: 700,
                           fontSize: '0.9rem',
-                          color: '#0f172a',
+                          color: 'var(--game-ink)',
                           display: 'flex',
                           alignItems: 'center',
                           gap: '6px',
                         }}
                       >
                         <span className="player-name-link">{pName}</span>
-                        {isLoadingThis && <Loader2 size={13} className="animate-spin text-emerald-600" />}
+                        {isLoadingThis && <Loader2 size={13} className="animate-spin text-game-accent" />}
                       </div>
-                      <div style={{ fontSize: '0.78rem', color: '#64748b' }}>{cName}</div>
+                      <div style={{ fontSize: '0.78rem', color: 'var(--game-muted)' }}>{cName}</div>
                     </div>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <div style={{ fontWeight: 800, fontSize: '1.1rem', color: '#059669' }}>
-                      {ps.goals || 0} <span style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 600 }}>{t('stats.goals_unit', 'BÀN')}</span>
+                    <div style={{ fontWeight: 800, fontSize: '1.1rem', color: 'var(--game-success)' }}>
+                      {ps.goals || 0} <span style={{ fontSize: '0.72rem', color: 'var(--game-muted)', fontWeight: 600 }}>{t('stats.goals_unit', 'BÀN')}</span>
                     </div>
-                    {pId && <ChevronRight size={14} color="#94a3b8" />}
+                    {pId && <ChevronRight size={14} color="var(--game-dim)" />}
                   </div>
                 </div>
               );
@@ -174,15 +174,15 @@ export const LeagueStatsView: React.FC<LeagueStatsViewProps> = ({
             gap: '8px',
             fontSize: '1.05rem',
             fontWeight: 700,
-            color: '#0f172a',
+            color: 'var(--game-ink)',
             margin: '0 0 1rem 0',
           }}
         >
-          <TrendingUp size={20} color="#15803d" />
+          <TrendingUp size={20} color="var(--game-accent)" />
           <span>{t('standings.top_assists')}</span>
         </h3>
         {topAssists.length === 0 ? (
-          <p style={{ color: '#64748b', fontSize: '0.88rem' }}>{t('stats.no_assists', 'Chưa có đường kiến tạo nào được ghi nhận.')}</p>
+          <p style={{ color: 'var(--game-muted)', fontSize: '0.88rem' }}>{t('stats.no_assists', 'Chưa có đường kiến tạo nào được ghi nhận.')}</p>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {topAssists.slice(0, 10).map((ps, idx) => {
@@ -207,15 +207,15 @@ export const LeagueStatsView: React.FC<LeagueStatsViewProps> = ({
                     justifyContent: 'space-between',
                     padding: '8px 12px',
                     borderRadius: '8px',
-                    background: idx === 0 ? '#f0fdf4' : '#f8fafc',
-                    border: idx === 0 ? '1px solid #bbf7d0' : '1px solid #f1f5f9',
+                    background: idx === 0 ? 'var(--game-accent-soft)' : 'var(--game-input)',
+                    border: idx === 0 ? '1px solid var(--game-green-line)' : '1px solid var(--game-line)',
                     cursor: pId ? 'pointer' : 'default',
                     transition: 'all 0.15s ease',
                   }}
                   title={pId ? t('standings.view_player_detail', 'Nhấp để xem hồ sơ chi tiết cầu thủ') : undefined}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <span style={{ fontWeight: 800, width: '20px', color: idx === 0 ? '#15803d' : '#64748b' }}>
+                    <span style={{ fontWeight: 800, width: '20px', color: idx === 0 ? 'var(--game-accent)' : 'var(--game-muted)' }}>
                       {idx + 1}
                     </span>
                     <div>
@@ -223,23 +223,23 @@ export const LeagueStatsView: React.FC<LeagueStatsViewProps> = ({
                         style={{
                           fontWeight: 700,
                           fontSize: '0.9rem',
-                          color: '#0f172a',
+                          color: 'var(--game-ink)',
                           display: 'flex',
                           alignItems: 'center',
                           gap: '6px',
                         }}
                       >
                         <span className="player-name-link">{pName}</span>
-                        {isLoadingThis && <Loader2 size={13} className="animate-spin text-emerald-600" />}
+                        {isLoadingThis && <Loader2 size={13} className="animate-spin text-game-accent" />}
                       </div>
-                      <div style={{ fontSize: '0.78rem', color: '#64748b' }}>{cName}</div>
+                      <div style={{ fontSize: '0.78rem', color: 'var(--game-muted)' }}>{cName}</div>
                     </div>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <div style={{ fontWeight: 800, fontSize: '1.1rem', color: '#15803d' }}>
-                      {ps.assists || 0} <span style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 600 }}>{t('stats.assists_unit', 'KIẾN TẠO')}</span>
+                    <div style={{ fontWeight: 800, fontSize: '1.1rem', color: 'var(--game-accent)' }}>
+                      {ps.assists || 0} <span style={{ fontSize: '0.72rem', color: 'var(--game-muted)', fontWeight: 600 }}>{t('stats.assists_unit', 'KIẾN TẠO')}</span>
                     </div>
-                    {pId && <ChevronRight size={14} color="#94a3b8" />}
+                    {pId && <ChevronRight size={14} color="var(--game-dim)" />}
                   </div>
                 </div>
               );
@@ -257,16 +257,16 @@ export const LeagueStatsView: React.FC<LeagueStatsViewProps> = ({
             gap: '8px',
             fontSize: '1.05rem',
             fontWeight: 700,
-            color: '#0f172a',
+            color: 'var(--game-ink)',
             margin: '0 0 1rem 0',
           }}
         >
-          <Award size={20} color="#15803d" />
+          <Award size={20} color="var(--game-accent)" />
           <span>{t('standings.top_players')}</span>
         </h3>
-        <p style={{ color: '#64748b', fontSize: '0.78rem', margin: '-0.5rem 0 1rem' }}>{t('stats.best_players_criteria')}</p>
+        <p style={{ color: 'var(--game-muted)', fontSize: '0.78rem', margin: '-0.5rem 0 1rem' }}>{t('stats.best_players_criteria')}</p>
         {topPlayers.length === 0 ? (
-          <p style={{ color: '#64748b', fontSize: '0.88rem' }}>{t('stats.no_ratings')}</p>
+          <p style={{ color: 'var(--game-muted)', fontSize: '0.88rem' }}>{t('stats.no_ratings')}</p>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {topPlayers.slice(0, 10).map((ps, idx) => {
@@ -291,15 +291,15 @@ export const LeagueStatsView: React.FC<LeagueStatsViewProps> = ({
                     justifyContent: 'space-between',
                     padding: '8px 12px',
                     borderRadius: '8px',
-                    background: idx === 0 ? '#f0fdf4' : '#f8fafc',
-                    border: idx === 0 ? '1px solid #bbf7d0' : '1px solid #f1f5f9',
+                    background: idx === 0 ? 'var(--game-accent-soft)' : 'var(--game-input)',
+                    border: idx === 0 ? '1px solid var(--game-green-line)' : '1px solid var(--game-line)',
                     cursor: pId ? 'pointer' : 'default',
                     transition: 'all 0.15s ease',
                   }}
                   title={pId ? t('standings.view_player_detail', 'Nhấp để xem hồ sơ chi tiết cầu thủ') : undefined}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <span style={{ fontWeight: 800, width: '20px', color: idx === 0 ? '#15803d' : '#64748b' }}>
+                    <span style={{ fontWeight: 800, width: '20px', color: idx === 0 ? 'var(--game-accent)' : 'var(--game-muted)' }}>
                       {idx + 1}
                     </span>
                     <div>
@@ -307,26 +307,26 @@ export const LeagueStatsView: React.FC<LeagueStatsViewProps> = ({
                         style={{
                           fontWeight: 700,
                           fontSize: '0.9rem',
-                          color: '#0f172a',
+                          color: 'var(--game-ink)',
                           display: 'flex',
                           alignItems: 'center',
                           gap: '6px',
                         }}
                       >
                         <span className="player-name-link">{pName}</span>
-                        {isLoadingThis && <Loader2 size={13} className="animate-spin text-emerald-600" />}
+                        {isLoadingThis && <Loader2 size={13} className="animate-spin text-game-accent" />}
                       </div>
-                      <div style={{ fontSize: '0.78rem', color: '#64748b' }}>{cName}</div>
-                      <div style={{ fontSize: '0.72rem', color: '#64748b' }}>
+                      <div style={{ fontSize: '0.78rem', color: 'var(--game-muted)' }}>{cName}</div>
+                      <div style={{ fontSize: '0.72rem', color: 'var(--game-muted)' }}>
                         {ps.appearances || 0} {t('stats.appearances_unit')} · {ps.motm || 0} {t('stats.motm_unit')}
                       </div>
                     </div>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <div style={{ fontWeight: 800, fontSize: '1.1rem', color: '#15803d' }}>
-                      {Number(ps.rating || 0).toFixed(2)} <span style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 600 }}>{t('stats.rating_unit')}</span>
+                    <div style={{ fontWeight: 800, fontSize: '1.1rem', color: 'var(--game-accent)' }}>
+                      {Number(ps.rating || 0).toFixed(2)} <span style={{ fontSize: '0.72rem', color: 'var(--game-muted)', fontWeight: 600 }}>{t('stats.rating_unit')}</span>
                     </div>
-                    {pId && <ChevronRight size={14} color="#94a3b8" />}
+                    {pId && <ChevronRight size={14} color="var(--game-dim)" />}
                   </div>
                 </div>
               );

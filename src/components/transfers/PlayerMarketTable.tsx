@@ -110,7 +110,7 @@ export const PlayerMarketTable: React.FC<PlayerMarketTableProps> = ({
             style={{
               gap: '0.5rem',
               padding: '0.5rem 1.1rem',
-              borderColor: activeFilterCount > 0 ? '#16a34a' : '#cbd5e1',
+              borderColor: activeFilterCount > 0 ? 'var(--game-success)' : 'var(--game-line-strong)',
               fontWeight: 700,
             }}
           >
@@ -119,8 +119,8 @@ export const PlayerMarketTable: React.FC<PlayerMarketTableProps> = ({
             {activeFilterCount > 0 && (
               <span
                 style={{
-                  background: '#f59e0b',
-                  color: '#ffffff',
+                  background: 'var(--game-gold-strong)',
+                  color: 'var(--game-on-color)',
                   fontSize: '0.72rem',
                   fontWeight: 800,
                   borderRadius: '10px',
@@ -142,8 +142,8 @@ export const PlayerMarketTable: React.FC<PlayerMarketTableProps> = ({
               style={{
                 gap: '0.35rem',
                 padding: '0.5rem 0.85rem',
-                color: '#64748b',
-                borderColor: '#e2e8f0',
+                color: 'var(--game-muted)',
+                borderColor: 'var(--game-line)',
               }}
               title={t('common.reset_filters', 'Xóa tất cả bộ lọc về mặc định')}
             >
@@ -155,19 +155,19 @@ export const PlayerMarketTable: React.FC<PlayerMarketTableProps> = ({
 
         {/* Active Filter Chips Preview */}
         {activeFilterCount > 0 && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.75rem', paddingTop: '0.75rem', borderTop: '1px solid #f1f5f9' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#94a3b8' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.75rem', paddingTop: '0.75rem', borderTop: '1px solid var(--game-line)' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--game-dim)' }}>
               {t('common.filtering_by', 'Đang lọc:')}:
             </span>
 
             {statusFilter && statusFilter !== 'ALL' && (
-              <span style={{ fontSize: '0.75rem', background: '#f0fdf4', color: '#15803d', border: '1px solid #bbf7d0', padding: '2px 8px', borderRadius: '6px', fontWeight: 700 }}>
+              <span style={{ fontSize: '0.75rem', background: 'var(--game-accent-soft)', color: 'var(--game-accent)', border: '1px solid var(--game-green-line)', padding: '2px 8px', borderRadius: '6px', fontWeight: 700 }}>
                 {statusFilter === 'FREE' ? '🟢 Tự do' : statusFilter === 'LOAN' ? '🟡 Cho mượn' : '🔵 Rao bán'}
               </span>
             )}
 
             {positionFilter && (
-              <span style={{ fontSize: '0.75rem', background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe', padding: '2px 8px', borderRadius: '6px', fontWeight: 700 }}>
+              <span style={{ fontSize: '0.75rem', background: 'var(--game-info-soft)', color: 'var(--game-info)', border: '1px solid var(--game-info-line)', padding: '2px 8px', borderRadius: '6px', fontWeight: 700 }}>
                 Vị trí: {positionFilter}
               </span>
             )}
@@ -178,7 +178,7 @@ export const PlayerMarketTable: React.FC<PlayerMarketTableProps> = ({
               style={{
                 background: 'transparent',
                 border: 'none',
-                color: '#2563eb',
+                color: 'var(--game-info)',
                 fontSize: '0.75rem',
                 fontWeight: 700,
                 cursor: 'pointer',
@@ -283,7 +283,7 @@ export const PlayerMarketTable: React.FC<PlayerMarketTableProps> = ({
                     </td>
 
                     {/* Cột 3: Tuổi */}
-                    <td className="td-center" style={{ fontWeight: 600, color: '#334155' }}>
+                    <td className="td-center" style={{ fontWeight: 600, color: 'var(--game-text)' }}>
                       {p.age || 24}
                     </td>
 
@@ -293,7 +293,7 @@ export const PlayerMarketTable: React.FC<PlayerMarketTableProps> = ({
                     </td>
 
                     {/* Cột 5: POT */}
-                    <td className="td-center" style={{ color: '#d97706', fontWeight: 800, fontSize: '0.95rem' }}>
+                    <td className="td-center" style={{ color: 'var(--game-gold)', fontWeight: 800, fontSize: '0.95rem' }}>
                       {pot}
                     </td>
 
@@ -323,7 +323,7 @@ export const PlayerMarketTable: React.FC<PlayerMarketTableProps> = ({
                     </td>
 
                     {/* Cột 7: Giá Thị Trường */}
-                    <td className="td-right" style={{ fontWeight: 800, color: '#059669', fontSize: '0.95rem' }}>
+                    <td className="td-right" style={{ fontWeight: 800, color: 'var(--game-success)', fontSize: '0.95rem' }}>
                       {formatMoney(value)}
                     </td>
 
@@ -355,21 +355,21 @@ export const PlayerMarketTable: React.FC<PlayerMarketTableProps> = ({
             style={{
               justifyContent: 'space-between',
               padding: '0.85rem 1.5rem',
-              borderTop: '1px solid #e2e8f0',
-              background: '#ffffff',
+              borderTop: '1px solid var(--game-line)',
+              background: 'var(--game-surface)',
               flexWrap: 'wrap',
               gap: '0.75rem',
             }}
           >
             {/* Hiển thị số lượng cầu thủ và trang */}
-            <div style={{ fontSize: '0.82rem', color: '#64748b', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+            <div style={{ fontSize: '0.82rem', color: 'var(--game-muted)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
               <span>
                 {t('common.page_info', 'Trang {page} / {totalPages}')
                   .replace('{page}', String(page))
                   .replace('{totalPages}', String(totalPages))}
               </span>
               {totalItems !== undefined && totalItems > 0 && (
-                <span style={{ color: '#94a3b8' }}>
+                <span style={{ color: 'var(--game-dim)' }}>
                   ({t('common.total_players', 'Tổng cộng {total} cầu thủ').replace('{total}', Number(totalItems).toLocaleString())})
                 </span>
               )}
@@ -392,8 +392,8 @@ export const PlayerMarketTable: React.FC<PlayerMarketTableProps> = ({
                   alignItems: 'center',
                   justifyContent: 'center',
                   borderRadius: '6px',
-                  borderColor: '#cbd5e1',
-                  color: page <= 1 ? '#cbd5e1' : '#475569',
+                  borderColor: 'var(--game-line-strong)',
+                  color: page <= 1 ? 'var(--game-dim)' : 'var(--game-text)',
                 }}
               >
                 <ChevronsLeft size={15} />
@@ -414,8 +414,8 @@ export const PlayerMarketTable: React.FC<PlayerMarketTableProps> = ({
                   alignItems: 'center',
                   justifyContent: 'center',
                   borderRadius: '6px',
-                  borderColor: '#cbd5e1',
-                  color: page <= 1 ? '#cbd5e1' : '#475569',
+                  borderColor: 'var(--game-line-strong)',
+                  color: page <= 1 ? 'var(--game-dim)' : 'var(--game-text)',
                 }}
               >
                 <ChevronLeft size={15} />
@@ -429,7 +429,7 @@ export const PlayerMarketTable: React.FC<PlayerMarketTableProps> = ({
                       key={`ellipsis-${idx}`}
                       style={{
                         padding: '0 6px',
-                        color: '#94a3b8',
+                        color: 'var(--game-dim)',
                         fontSize: '0.85rem',
                         fontWeight: 700,
                         userSelect: 'none',
@@ -455,9 +455,9 @@ export const PlayerMarketTable: React.FC<PlayerMarketTableProps> = ({
                       borderRadius: '6px',
                       fontSize: '0.82rem',
                       fontWeight: isActive ? 800 : 600,
-                      border: isActive ? '1px solid #16a34a' : '1px solid #cbd5e1',
-                      background: isActive ? '#16a34a' : '#ffffff',
-                      color: isActive ? '#ffffff' : '#334155',
+                      border: isActive ? '1px solid var(--game-success)' : '1px solid var(--game-line-strong)',
+                      background: isActive ? 'var(--game-green-strong)' : 'var(--game-surface)',
+                      color: isActive ? 'var(--game-on-color)' : 'var(--game-text)',
                       cursor: 'pointer',
                       display: 'flex',
                       alignItems: 'center',
@@ -486,8 +486,8 @@ export const PlayerMarketTable: React.FC<PlayerMarketTableProps> = ({
                   alignItems: 'center',
                   justifyContent: 'center',
                   borderRadius: '6px',
-                  borderColor: '#cbd5e1',
-                  color: page >= totalPages ? '#cbd5e1' : '#475569',
+                  borderColor: 'var(--game-line-strong)',
+                  color: page >= totalPages ? 'var(--game-dim)' : 'var(--game-text)',
                 }}
               >
                 <ChevronRight size={15} />
@@ -508,8 +508,8 @@ export const PlayerMarketTable: React.FC<PlayerMarketTableProps> = ({
                   alignItems: 'center',
                   justifyContent: 'center',
                   borderRadius: '6px',
-                  borderColor: '#cbd5e1',
-                  color: page >= totalPages ? '#cbd5e1' : '#475569',
+                  borderColor: 'var(--game-line-strong)',
+                  color: page >= totalPages ? 'var(--game-dim)' : 'var(--game-text)',
                 }}
               >
                 <ChevronsRight size={15} />

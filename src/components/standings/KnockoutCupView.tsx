@@ -115,15 +115,15 @@ export const KnockoutCupView: React.FC = () => {
           justifyContent: 'space-between',
           marginBottom: '1rem',
           padding: '0.75rem 1.25rem',
-          backgroundColor: '#f8fafc',
-          border: '1px solid #e2e8f0',
+          backgroundColor: 'var(--game-input)',
+          border: '1px solid var(--game-line)',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <Globe size={18} color="#15803d" />
-          <span style={{ fontSize: '0.9rem', color: '#475569' }}>
+          <Globe size={18} color="var(--game-accent)" />
+          <span style={{ fontSize: '0.9rem', color: 'var(--game-text)' }}>
             {t('standings.viewing_country', 'Quốc gia:')}{' '}
-            <strong style={{ color: '#0f172a' }}>{viewingCountryName}</strong>
+            <strong style={{ color: 'var(--game-ink)' }}>{viewingCountryName}</strong>
           </span>
           {viewingCountryId !== userClubCountryId && (
             <span
@@ -131,7 +131,7 @@ export const KnockoutCupView: React.FC = () => {
                 fontSize: '0.75rem',
                 padding: '2px 8px',
                 borderRadius: '12px',
-                backgroundColor: '#dcfce7', color: '#166534',
+                backgroundColor: 'var(--game-accent-soft)', color: 'var(--game-accent)',
                 fontWeight: 600,
               }}
             >
@@ -169,8 +169,8 @@ export const KnockoutCupView: React.FC = () => {
               gap: '6px',
               fontSize: '0.82rem',
               padding: '5px 12px',
-              backgroundColor: '#16a34a',
-              borderColor: '#16a34a',
+              backgroundColor: 'var(--game-green-strong)',
+              borderColor: 'var(--game-success)',
             }}
           >
             <Globe size={14} />
@@ -184,8 +184,8 @@ export const KnockoutCupView: React.FC = () => {
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
           
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-            <h2 style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.35rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-              <Trophy size={24} color="#d97706" />
+            <h2 style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.35rem', fontWeight: 800, color: 'var(--game-ink)', margin: 0 }}>
+              <Trophy size={24} color="var(--game-gold)" />
               <span>{comp(currentComp?.displayName || currentComp?.name || `${viewingCountryName} Cup`)}</span>
             </h2>
 
@@ -199,9 +199,9 @@ export const KnockoutCupView: React.FC = () => {
                 borderRadius: '20px',
                 fontSize: '0.78rem',
                 fontWeight: 700,
-                backgroundColor: '#fef3c7',
-                color: '#92400e',
-                border: '1px solid #fde68a',
+                backgroundColor: 'var(--game-gold-soft)',
+                color: 'var(--game-gold)',
+                border: '1px solid var(--game-gold-line)',
               }}
             >
               <Swords size={14} />
@@ -210,7 +210,7 @@ export const KnockoutCupView: React.FC = () => {
           </div>
 
           {/* Bộ 3 Tabs */}
-          <div style={{ display: 'flex', background: '#f1f5f9', padding: '4px', borderRadius: '10px', gap: '4px' }}>
+          <div style={{ display: 'flex', background: 'var(--game-raised)', padding: '4px', borderRadius: '10px', gap: '4px' }}>
             <button
               type="button"
               style={{
@@ -220,8 +220,8 @@ export const KnockoutCupView: React.FC = () => {
                 fontWeight: 700,
                 border: 'none',
                 cursor: 'pointer',
-                backgroundColor: activeTab === 'bracket' ? '#d97706' : 'transparent',
-                color: activeTab === 'bracket' ? '#ffffff' : '#64748b',
+                backgroundColor: activeTab === 'bracket' ? 'var(--game-gold-strong)' : 'transparent',
+                color: activeTab === 'bracket' ? 'var(--game-on-color)' : 'var(--game-muted)',
                 transition: 'all 0.2s',
               }}
               onClick={() => setActiveTab('bracket')}
@@ -238,8 +238,8 @@ export const KnockoutCupView: React.FC = () => {
                 fontWeight: 700,
                 border: 'none',
                 cursor: 'pointer',
-                backgroundColor: activeTab === 'teams' ? '#d97706' : 'transparent',
-                color: activeTab === 'teams' ? '#ffffff' : '#64748b',
+                backgroundColor: activeTab === 'teams' ? 'var(--game-gold-strong)' : 'transparent',
+                color: activeTab === 'teams' ? 'var(--game-on-color)' : 'var(--game-muted)',
                 transition: 'all 0.2s',
               }}
               onClick={() => setActiveTab('teams')}
@@ -256,8 +256,8 @@ export const KnockoutCupView: React.FC = () => {
                 fontWeight: 700,
                 border: 'none',
                 cursor: 'pointer',
-                backgroundColor: activeTab === 'stats' ? '#d97706' : 'transparent',
-                color: activeTab === 'stats' ? '#ffffff' : '#64748b',
+                backgroundColor: activeTab === 'stats' ? 'var(--game-gold-strong)' : 'transparent',
+                color: activeTab === 'stats' ? 'var(--game-on-color)' : 'var(--game-muted)',
                 transition: 'all 0.2s',
               }}
               onClick={() => setActiveTab('stats')}
@@ -271,7 +271,7 @@ export const KnockoutCupView: React.FC = () => {
       {/* Main Content */}
       {loading ? (
         <div className="card text-center" style={{ padding: '3rem' }}>
-          <p style={{ color: '#64748b', fontWeight: 600 }}>{t('standings.loading_comp', 'Đang tải dữ liệu giải cúp...')}</p>
+          <p style={{ color: 'var(--game-muted)', fontWeight: 600 }}>{t('standings.loading_comp', 'Đang tải dữ liệu giải cúp...')}</p>
         </div>
       ) : activeTab === 'bracket' ? (
         <KnockoutBracketSection

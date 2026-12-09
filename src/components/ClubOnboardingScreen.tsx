@@ -118,7 +118,7 @@ export const ClubOnboardingScreen: React.FC<Props> = ({
         return {
           title: t('onboarding.tier2_title', 'Giải Hạng Nhì (Tier 3)'),
           badge: t('onboarding.tier2_badge', 'Thử Thách Nâng Cao'),
-          badgeColor: '#00e5ff',
+          badgeColor: 'var(--game-info)',
           desc: t('onboarding.tier2_desc', 'Các câu lạc bộ có truyền thống, đội hình khá dày dặn, cơ sở vật chất ổn định. Mục tiêu cạnh tranh suất lên hạng Nhất!'),
           stars: '⭐⭐⭐',
         };
@@ -126,7 +126,7 @@ export const ClubOnboardingScreen: React.FC<Props> = ({
         return {
           title: t('onboarding.tier3_title', 'Giải Hạng Ba (Tier 4)'),
           badge: t('onboarding.tier3_badge', 'Thử Thách Tiêu Chuẩn'),
-          badgeColor: '#00ff87',
+          badgeColor: 'var(--game-success)',
           desc: t('onboarding.tier3_desc', 'Môi trường cân bằng cho các HLV xây dựng lối chơi từ cơ bản, tìm kiếm nhân tài và bứt phá tiềm năng.'),
           stars: '⭐⭐',
         };
@@ -135,7 +135,7 @@ export const ClubOnboardingScreen: React.FC<Props> = ({
         return {
           title: t('onboarding.tier_generic_title', 'Giải Hạng {tier}').replace('{tier}', String(tierNum)),
           badge: t('onboarding.tier_generic_badge', 'Khởi Nghiệp'),
-          badgeColor: '#00e5ff',
+          badgeColor: 'var(--game-info)',
           desc: t('onboarding.tier_generic_desc', 'Câu lạc bộ giàu tiềm năng đang chờ đón bạn dẫn dắt.'),
           stars: '⭐',
         };

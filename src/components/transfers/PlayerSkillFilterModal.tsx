@@ -324,7 +324,7 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
         inset: 0,
         width: '100vw',
         height: '100vh',
-        backgroundColor: 'rgba(15, 23, 42, 0.65)',
+        backgroundColor: 'var(--game-scrim)',
         backdropFilter: 'blur(5px)',
         WebkitBackdropFilter: 'blur(5px)',
         display: 'flex',
@@ -349,8 +349,8 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
           overflow: 'hidden',
           borderRadius: '16px',
           boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-          border: '1px solid #cbd5e1',
-          background: '#ffffff',
+          border: '1px solid var(--game-line-strong)',
+          background: 'var(--game-surface)',
           fontFamily: 'var(--font-body, -apple-system, sans-serif)',
           animation: 'scaleUp 0.18s cubic-bezier(0.16, 1, 0.3, 1)',
         }}
@@ -359,8 +359,8 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
         <div
           style={{
             padding: '1.15rem 1.75rem',
-            background: '#ffffff',
-            borderBottom: '1.5px solid #e2e8f0',
+            background: 'var(--game-surface)',
+            borderBottom: '1.5px solid var(--game-line)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -372,27 +372,27 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
                 width: 42,
                 height: 42,
                 borderRadius: '12px',
-                background: '#dcfce7',
-                border: '1px solid #bbf7d0',
+                background: 'var(--game-accent-soft)',
+                border: '1px solid var(--game-green-line)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#16a34a',
+                color: 'var(--game-accent)',
                 boxShadow: '0 2px 6px rgba(22, 163, 74, 0.15)',
               }}
             >
               <SlidersHorizontal size={20} />
             </div>
             <div>
-              <div style={{ fontSize: '1.2rem', fontWeight: 800, fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)', color: '#0f172a', letterSpacing: '-0.02em', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+              <div style={{ fontSize: '1.2rem', fontWeight: 800, fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)', color: 'var(--game-ink)', letterSpacing: '-0.02em', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                 <span>{t('skill_modal.title', 'Bộ Lọc Nâng Cao & Kỹ Năng')}</span>
                 {activeCount > 0 && (
                   <span
                     style={{
                       fontSize: '0.75rem',
-                      background: '#fef3c7',
-                      border: '1px solid #fde68a',
-                      color: '#b45309',
+                      background: 'var(--game-gold-soft)',
+                      border: '1px solid var(--game-gold-line)',
+                      color: 'var(--game-gold)',
                       padding: '2px 8px',
                       borderRadius: '12px',
                       fontWeight: 800,
@@ -403,7 +403,7 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
                   </span>
                 )}
               </div>
-              <div style={{ fontSize: '0.8rem', color: '#64748b', marginTop: '2px' }}>
+              <div style={{ fontSize: '0.8rem', color: 'var(--game-muted)', marginTop: '2px' }}>
                 {t('skill_modal.subtitle', 'Thiết lập tiêu chuẩn tuyển trạch chi tiết theo 40 chỉ số FM, tuổi, giá và quốc tịch')}
               </div>
             </div>
@@ -413,26 +413,26 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
             onClick={onClose}
             className="cursor-pointer"
             style={{
-              background: '#f1f5f9',
-              border: '1px solid #e2e8f0',
+              background: 'var(--game-raised)',
+              border: '1px solid var(--game-line)',
               borderRadius: '8px',
               width: 32,
               height: 32,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#64748b',
+              color: 'var(--game-muted)',
               transition: 'all 0.15s ease',
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.background = '#fee2e2';
-              e.currentTarget.style.borderColor = '#fca5a5';
-              e.currentTarget.style.color = '#dc2626';
+              e.currentTarget.style.background = 'var(--game-danger-soft)';
+              e.currentTarget.style.borderColor = 'var(--game-danger-line)';
+              e.currentTarget.style.color = 'var(--game-danger)';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.background = '#f1f5f9';
-              e.currentTarget.style.borderColor = '#e2e8f0';
-              e.currentTarget.style.color = '#64748b';
+              e.currentTarget.style.background = 'var(--game-raised)';
+              e.currentTarget.style.borderColor = 'var(--game-line)';
+              e.currentTarget.style.color = 'var(--game-muted)';
             }}
           >
             <X size={17} />
@@ -448,21 +448,21 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
             display: 'flex',
             flexDirection: 'column',
             gap: '1.25rem',
-            background: '#f8fafc',
+            background: 'var(--game-input)',
           }}
         >
           {/* SECTION 1: TÌNH TRẠNG & VỊ TRÍ THI ĐẤU */}
           <div
             style={{
-              background: '#ffffff',
+              background: 'var(--game-surface)',
               borderRadius: '12px',
               padding: '1.2rem',
-              border: '1px solid #e2e8f0',
+              border: '1px solid var(--game-line)',
               boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
             }}
           >
-            <div style={{ fontSize: '0.88rem', fontWeight: 800, fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)', color: '#0f172a', marginBottom: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <div style={{ width: 26, height: 26, borderRadius: '6px', background: '#dcfce7', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#16a34a' }}>
+            <div style={{ fontSize: '0.88rem', fontWeight: 800, fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)', color: 'var(--game-ink)', marginBottom: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <div style={{ width: 26, height: 26, borderRadius: '6px', background: 'var(--game-accent-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--game-accent)' }}>
                 <UserCheck size={16} />
               </div>
               <span>{t('skill_modal.section_status_position', '1. Tình Trạng & Vị Trí Thi Đấu')}</span>
@@ -470,15 +470,15 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
 
             {/* Status Pills */}
             <div style={{ marginBottom: '1.1rem' }}>
-              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', display: 'block', marginBottom: '0.45rem' }}>
+              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--game-muted)', display: 'block', marginBottom: '0.45rem' }}>
                 {t('skill_modal.status_label', 'Tình trạng chuyển nhượng')}:
               </label>
               <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                 {[
-                  { value: 'ALL', label: t('common.all_statuses', 'Tất cả trạng thái'), activeBg: '#f1f5f9', activeBorder: '#94a3b8', activeColor: '#0f172a' },
-                  { value: 'FREE', label: `🟢 ${t('transfers.status_free', 'Tự do (Free Agent)')}`, activeBg: '#dcfce7', activeBorder: '#16a34a', activeColor: '#15803d' },
-                  { value: 'LOAN', label: `🟡 ${t('transfers.status_loan', 'Cho mượn (Loan)')}`, activeBg: '#fef3c7', activeBorder: '#d97706', activeColor: '#b45309' },
-                  { value: 'TRANSFER', label: `🔵 ${t('market.status_transfer', 'Niêm yết bán (Transfer)')}`, activeBg: '#dbeafe', activeBorder: '#2563eb', activeColor: '#1d4ed8' },
+                  { value: 'ALL', label: t('common.all_statuses', 'Tất cả trạng thái'), activeBg: 'var(--game-raised)', activeBorder: 'var(--game-line-active)', activeColor: 'var(--game-ink)' },
+                  { value: 'FREE', label: `🟢 ${t('transfers.status_free', 'Tự do (Free Agent)')}`, activeBg: 'var(--game-accent-soft)', activeBorder: 'var(--game-success)', activeColor: 'var(--game-accent)' },
+                  { value: 'LOAN', label: `🟡 ${t('transfers.status_loan', 'Cho mượn (Loan)')}`, activeBg: 'var(--game-gold-soft)', activeBorder: 'var(--game-gold)', activeColor: 'var(--game-gold)' },
+                  { value: 'TRANSFER', label: `🔵 ${t('market.status_transfer', 'Niêm yết bán (Transfer)')}`, activeBg: 'var(--game-info-soft)', activeBorder: 'var(--game-info)', activeColor: 'var(--game-info)' },
                 ].map((st) => {
                   const isSelected = status === st.value;
                   return (
@@ -491,9 +491,9 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
                         borderRadius: '8px',
                         fontSize: '0.82rem',
                         fontWeight: 700,
-                        border: isSelected ? `2px solid ${st.activeBorder}` : '1px solid #cbd5e1',
-                        background: isSelected ? st.activeBg : '#ffffff',
-                        color: isSelected ? st.activeColor : '#475569',
+                        border: isSelected ? `2px solid ${st.activeBorder}` : '1px solid var(--game-line-strong)',
+                        background: isSelected ? st.activeBg : 'var(--game-surface)',
+                        color: isSelected ? st.activeColor : 'var(--game-text)',
                         cursor: 'pointer',
                         transition: 'all 0.15s ease',
                         boxShadow: isSelected ? '0 2px 4px rgba(0, 0, 0, 0.06)' : 'none',
@@ -508,18 +508,18 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
 
             {/* Position Selector */}
             <div>
-              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', display: 'block', marginBottom: '0.45rem' }}>
+              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--game-muted)', display: 'block', marginBottom: '0.45rem' }}>
                 {t('skill_modal.position_label', 'Vị trí thi đấu')}:
               </label>
 
               {/* Tuyến chính (Lines) */}
               <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', marginBottom: '0.6rem' }}>
                 {[
-                  { code: '', label: t('common.all_positions', 'Tất cả vị trí'), color: '#475569', bg: '#f1f5f9', border: '#cbd5e1' },
-                  { code: 'GK', label: t('pos.gk', 'Thủ môn (GK)'), color: '#d97706', bg: '#fef3c7', border: '#fde68a' },
-                  { code: 'DEF', label: t('pos.def', 'Hậu vệ (DEF)'), color: '#2563eb', bg: '#eff6ff', border: '#bfdbfe' },
-                  { code: 'MID', label: t('pos.mid', 'Tiền vệ (MID)'), color: '#059669', bg: '#ecfdf5', border: '#a7f3d0' },
-                  { code: 'ATT', label: t('pos.att', 'Tiền đạo (ATT)'), color: '#dc2626', bg: '#fef2f2', border: '#fecaca' },
+                  { code: '', label: t('common.all_positions', 'Tất cả vị trí'), color: 'var(--game-text)', bg: 'var(--game-raised)', border: 'var(--game-line-strong)' },
+                  { code: 'GK', label: t('pos.gk', 'Thủ môn (GK)'), color: 'var(--game-gold)', bg: 'var(--game-gold-soft)', border: 'var(--game-gold-line)' },
+                  { code: 'DEF', label: t('pos.def', 'Hậu vệ (DEF)'), color: 'var(--game-info)', bg: 'var(--game-info-soft)', border: 'var(--game-info-line)' },
+                  { code: 'MID', label: t('pos.mid', 'Tiền vệ (MID)'), color: 'var(--game-success)', bg: 'var(--game-accent-soft)', border: 'var(--game-green-line)' },
+                  { code: 'ATT', label: t('pos.att', 'Tiền đạo (ATT)'), color: 'var(--game-danger)', bg: 'var(--game-danger-soft)', border: 'var(--game-danger-line)' },
                 ].map((p) => {
                   const isSelected = position === p.code;
                   return (
@@ -532,9 +532,9 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
                         borderRadius: '7px',
                         fontSize: '0.8rem',
                         fontWeight: 700,
-                        border: isSelected ? `2px solid ${p.color}` : `1px solid ${p.border || '#e2e8f0'}`,
-                        background: isSelected ? p.bg : '#ffffff',
-                        color: isSelected ? p.color : '#475569',
+                        border: isSelected ? `2px solid ${p.color}` : `1px solid ${p.border || 'var(--game-line)'}`,
+                        background: isSelected ? p.bg : 'var(--game-surface)',
+                        color: isSelected ? p.color : 'var(--game-text)',
                         cursor: 'pointer',
                         transition: 'all 0.15s ease',
                       }}
@@ -560,9 +560,9 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
                         fontSize: '0.78rem',
                         fontWeight: 800,
                         fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)',
-                        border: isSelected ? '1px solid #16a34a' : '1px solid #cbd5e1',
-                        background: isSelected ? '#16a34a' : '#ffffff',
-                        color: isSelected ? '#ffffff' : '#64748b',
+                        border: isSelected ? '1px solid var(--game-success)' : '1px solid var(--game-line-strong)',
+                        background: isSelected ? 'var(--game-green-strong)' : 'var(--game-surface)',
+                        color: isSelected ? 'var(--game-on-color)' : 'var(--game-muted)',
                         cursor: 'pointer',
                         transition: 'all 0.12s ease',
                         boxShadow: isSelected ? '0 2px 4px rgba(22, 163, 74, 0.25)' : 'none',
@@ -579,15 +579,15 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
           {/* SECTION 2: QUỐC GIA & THÔNG SỐ CƠ BẢN (TUỔI, OVR, GIÁ) */}
           <div
             style={{
-              background: '#ffffff',
+              background: 'var(--game-surface)',
               borderRadius: '12px',
               padding: '1.2rem',
-              border: '1px solid #e2e8f0',
+              border: '1px solid var(--game-line)',
               boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
             }}
           >
-            <div style={{ fontSize: '0.88rem', fontWeight: 800, fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)', color: '#0f172a', marginBottom: '0.95rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <div style={{ width: 26, height: 26, borderRadius: '6px', background: '#e0f2fe', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0284c7' }}>
+            <div style={{ fontSize: '0.88rem', fontWeight: 800, fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)', color: 'var(--game-ink)', marginBottom: '0.95rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <div style={{ width: 26, height: 26, borderRadius: '6px', background: 'var(--game-info-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--game-info)' }}>
                 <Globe size={16} />
               </div>
               <span>{t('skill_modal.section_general', '2. Quốc Gia & Thông Số Cơ Bản')}</span>
@@ -596,7 +596,7 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '1rem' }}>
               {/* Quốc Gia (Searchable Input) */}
               <div style={{ position: 'relative' }}>
-                <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', display: 'block', marginBottom: '0.4rem' }}>
+                <label style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--game-muted)', display: 'block', marginBottom: '0.4rem' }}>
                   {t('skill_modal.nationality_label', 'Quốc tịch / Quốc gia')}:
                 </label>
 
@@ -606,8 +606,8 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
-                      background: '#f8fafc',
-                      border: '1.5px solid #cbd5e1',
+                      background: 'var(--game-input)',
+                      border: '1.5px solid var(--game-line-strong)',
                       borderRadius: '8px',
                       padding: '0.45rem 0.75rem',
                     }}
@@ -620,7 +620,7 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
                           style={{ width: 22, height: 16, objectFit: 'cover', borderRadius: '3px', boxShadow: '0 1px 2px rgba(0,0,0,0.1)' }}
                         />
                       )}
-                      <span style={{ fontWeight: 700, fontSize: '0.85rem', color: '#0f172a' }}>
+                      <span style={{ fontWeight: 700, fontSize: '0.85rem', color: 'var(--game-ink)' }}>
                         {selectedCountry.name} ({selectedCountry.code})
                       </span>
                     </div>
@@ -633,7 +633,7 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
                       style={{
                         background: 'transparent',
                         border: 'none',
-                        color: '#ef4444',
+                        color: 'var(--game-danger)',
                         cursor: 'pointer',
                         padding: '2px',
                         display: 'flex',
@@ -647,7 +647,7 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
                 ) : (
                   <div style={{ position: 'relative' }}>
                     <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                      <Search size={15} style={{ position: 'absolute', left: '10px', color: '#94a3b8' }} />
+                      <Search size={15} style={{ position: 'absolute', left: '10px', color: 'var(--game-dim)' }} />
                       <input
                         ref={countryInputRef}
                         type="text"
@@ -662,11 +662,11 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
                           width: '100%',
                           padding: '0.5rem 0.75rem 0.5rem 2.1rem',
                           borderRadius: '8px',
-                          border: '1.5px solid #cbd5e1',
+                          border: '1.5px solid var(--game-line-strong)',
                           fontSize: '0.85rem',
-                          background: '#fff',
+                          background: 'var(--game-surface)',
                           outline: 'none',
-                          color: '#0f172a',
+                          color: 'var(--game-ink)',
                         }}
                       />
                     </div>
@@ -681,15 +681,15 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
                           right: 0,
                           maxHeight: '210px',
                           overflowY: 'auto',
-                          background: '#ffffff',
-                          border: '1px solid #cbd5e1',
+                          background: 'var(--game-surface)',
+                          border: '1px solid var(--game-line-strong)',
                           borderRadius: '8px',
                           boxShadow: '0 10px 25px rgba(0,0,0,0.15)',
                           zIndex: 100,
                         }}
                       >
                         {filteredCountries.length === 0 ? (
-                          <div style={{ padding: '0.75rem', fontSize: '0.82rem', color: '#94a3b8', textAlign: 'center' }}>
+                          <div style={{ padding: '0.75rem', fontSize: '0.82rem', color: 'var(--game-dim)', textAlign: 'center' }}>
                             {t('skill_modal.no_countries_found', 'Không tìm thấy quốc gia phù hợp')}
                           </div>
                         ) : (
@@ -708,11 +708,11 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
                                 gap: '0.6rem',
                                 cursor: 'pointer',
                                 fontSize: '0.83rem',
-                                borderBottom: '1px solid #f1f5f9',
+                                borderBottom: '1px solid var(--game-line)',
                                 transition: 'background 0.15s',
                               }}
-                              onMouseEnter={(e) => (e.currentTarget.style.background = '#f8fafc')}
-                              onMouseLeave={(e) => (e.currentTarget.style.background = '#ffffff')}
+                              onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--game-input)')}
+                              onMouseLeave={(e) => (e.currentTarget.style.background = 'var(--game-surface)')}
                             >
                               {c.flag_url && (
                                 <img
@@ -721,8 +721,8 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
                                   style={{ width: 20, height: 14, objectFit: 'cover', borderRadius: '2px' }}
                                 />
                               )}
-                              <span style={{ fontWeight: 600, color: '#1e293b' }}>{c.name}</span>
-                              <span style={{ fontSize: '0.72rem', color: '#94a3b8', marginLeft: 'auto' }}>{c.code}</span>
+                              <span style={{ fontWeight: 600, color: 'var(--game-ink)' }}>{c.name}</span>
+                              <span style={{ fontSize: '0.72rem', color: 'var(--game-dim)', marginLeft: 'auto' }}>{c.code}</span>
                             </div>
                           ))
                         )}
@@ -734,7 +734,7 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
 
               {/* Chỉ số OVR (Min - Max) */}
               <div>
-                <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', display: 'block', marginBottom: '0.4rem' }}>
+                <label style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--game-muted)', display: 'block', marginBottom: '0.4rem' }}>
                   {t('skill_modal.ovr_range_label', 'Chỉ số OVR (Tổng thể)')}:
                 </label>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -749,13 +749,13 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
                       width: '100%',
                       padding: '0.45rem 0.6rem',
                       borderRadius: '8px',
-                      border: '1.5px solid #cbd5e1',
+                      border: '1.5px solid var(--game-line-strong)',
                       fontSize: '0.85rem',
                       fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)',
                       fontWeight: 700,
                     }}
                   />
-                  <span style={{ color: '#94a3b8', fontWeight: 600 }}>-</span>
+                  <span style={{ color: 'var(--game-dim)', fontWeight: 600 }}>-</span>
                   <input
                     type="number"
                     min={40}
@@ -767,7 +767,7 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
                       width: '100%',
                       padding: '0.45rem 0.6rem',
                       borderRadius: '8px',
-                      border: '1.5px solid #cbd5e1',
+                      border: '1.5px solid var(--game-line-strong)',
                       fontSize: '0.85rem',
                       fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)',
                       fontWeight: 700,
@@ -778,7 +778,7 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
 
               {/* Tuổi (Min - Max) */}
               <div>
-                <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', display: 'block', marginBottom: '0.4rem' }}>
+                <label style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--game-muted)', display: 'block', marginBottom: '0.4rem' }}>
                   {t('skill_modal.age_range_label', 'Độ tuổi (Năm)')}:
                 </label>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -793,13 +793,13 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
                       width: '100%',
                       padding: '0.45rem 0.6rem',
                       borderRadius: '8px',
-                      border: '1.5px solid #cbd5e1',
+                      border: '1.5px solid var(--game-line-strong)',
                       fontSize: '0.85rem',
                       fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)',
                       fontWeight: 700,
                     }}
                   />
-                  <span style={{ color: '#94a3b8', fontWeight: 600 }}>-</span>
+                  <span style={{ color: 'var(--game-dim)', fontWeight: 600 }}>-</span>
                   <input
                     type="number"
                     min={15}
@@ -811,7 +811,7 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
                       width: '100%',
                       padding: '0.45rem 0.6rem',
                       borderRadius: '8px',
-                      border: '1.5px solid #cbd5e1',
+                      border: '1.5px solid var(--game-line-strong)',
                       fontSize: '0.85rem',
                       fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)',
                       fontWeight: 700,
@@ -822,7 +822,7 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
 
               {/* Mức giá (Min - Max) */}
               <div>
-                <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', display: 'block', marginBottom: '0.4rem' }}>
+                <label style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--game-muted)', display: 'block', marginBottom: '0.4rem' }}>
                   {t('skill_modal.price_range_label', 'Giá chuyển nhượng (€)')}:
                 </label>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -836,13 +836,13 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
                       width: '100%',
                       padding: '0.45rem 0.6rem',
                       borderRadius: '8px',
-                      border: '1.5px solid #cbd5e1',
+                      border: '1.5px solid var(--game-line-strong)',
                       fontSize: '0.85rem',
                       fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)',
                       fontWeight: 700,
                     }}
                   />
-                  <span style={{ color: '#94a3b8', fontWeight: 600 }}>-</span>
+                  <span style={{ color: 'var(--game-dim)', fontWeight: 600 }}>-</span>
                   <input
                     type="number"
                     step={500000}
@@ -853,7 +853,7 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
                       width: '100%',
                       padding: '0.45rem 0.6rem',
                       borderRadius: '8px',
-                      border: '1.5px solid #cbd5e1',
+                      border: '1.5px solid var(--game-line-strong)',
                       fontSize: '0.85rem',
                       fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)',
                       fontWeight: 700,
@@ -867,21 +867,21 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
           {/* SECTION 3: YÊU CẦU CHỈ SỐ KỸ NĂNG */}
           <div
             style={{
-              background: '#ffffff',
+              background: 'var(--game-surface)',
               borderRadius: '12px',
               padding: '1.2rem',
-              border: '1px solid #e2e8f0',
+              border: '1px solid var(--game-line)',
               boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.85rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-              <div style={{ fontSize: '0.88rem', fontWeight: 800, fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <div style={{ width: 26, height: 26, borderRadius: '6px', background: '#fef3c7', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#b45309' }}>
+              <div style={{ fontSize: '0.88rem', fontWeight: 800, fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)', color: 'var(--game-ink)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <div style={{ width: 26, height: 26, borderRadius: '6px', background: 'var(--game-gold-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--game-gold)' }}>
                   <Zap size={16} />
                 </div>
                 <span>{t('skill_modal.section_attributes', '3. Lọc Chỉ Số Kỹ Năng Chi Tiết (Attributes)')}</span>
                 {selectedAttrIds.length > 0 && (
-                  <span style={{ fontSize: '0.75rem', background: '#e0f2fe', color: '#0369a1', padding: '2px 8px', borderRadius: '10px', fontWeight: 800, fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)' }}>
+                  <span style={{ fontSize: '0.75rem', background: 'var(--game-info-soft)', color: 'var(--game-info)', padding: '2px 8px', borderRadius: '10px', fontWeight: 800, fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)' }}>
                     {t('skill_modal.selected_skills_count', '{count} kỹ năng').replace('{count}', String(selectedAttrIds.length))}
                   </span>
                 )}
@@ -896,9 +896,9 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
                     width: '100%',
                     padding: '0.45rem 0.75rem',
                     borderRadius: '8px',
-                    border: '1.5px dashed #16a34a',
-                    background: '#f0fdf4',
-                    color: '#15803d',
+                    border: '1.5px dashed var(--game-success)',
+                    background: 'var(--game-accent-soft)',
+                    color: 'var(--game-accent)',
                     fontSize: '0.84rem',
                     fontWeight: 700,
                     cursor: 'pointer',
@@ -950,10 +950,10 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
                 style={{
                   padding: '1.5rem',
                   borderRadius: '10px',
-                  background: '#f8fafc',
-                  border: '1.5px dashed #cbd5e1',
+                  background: 'var(--game-input)',
+                  border: '1.5px dashed var(--game-line-strong)',
                   textAlign: 'center',
-                  color: '#64748b',
+                  color: 'var(--game-muted)',
                   fontSize: '0.83rem',
                 }}
               >
@@ -970,21 +970,21 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
 
                   const categoryColor =
                     category === 'PHYSICAL'
-                      ? '#ea580c'
+                      ? 'var(--game-orange)'
                       : category === 'TECHNICAL'
-                      ? '#0284c7'
+                      ? 'var(--game-info)'
                       : category === 'MENTAL'
-                      ? '#7c3aed'
-                      : '#d97706';
+                      ? 'var(--game-violet)'
+                      : 'var(--game-gold)';
 
                   const categoryBg =
                     category === 'PHYSICAL'
-                      ? '#fff7ed'
+                      ? 'var(--game-orange-soft)'
                       : category === 'TECHNICAL'
-                      ? '#f0f9ff'
+                      ? 'var(--game-info-soft)'
                       : category === 'MENTAL'
-                      ? '#f5f3ff'
-                      : '#fffbeb';
+                      ? 'var(--game-violet-soft)'
+                      : 'var(--game-gold-soft)';
 
                   return (
                     <div
@@ -992,8 +992,8 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
                       style={{
                         padding: '0.75rem 1rem',
                         borderRadius: '10px',
-                        background: '#ffffff',
-                        border: '1.5px solid #e2e8f0',
+                        background: 'var(--game-surface)',
+                        border: '1.5px solid var(--game-line)',
                         display: 'flex',
                         flexDirection: 'column',
                         gap: '0.45rem',
@@ -1009,14 +1009,14 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
                               fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)',
                               color: categoryColor,
                               background: categoryBg,
-                              border: `1px solid ${categoryColor}44`,
+                              border: `1px solid color-mix(in srgb, ${categoryColor} 32%, transparent)`,
                               padding: '2px 6px',
                               borderRadius: '4px',
                             }}
                           >
                             {code}
                           </span>
-                          <span style={{ fontWeight: 700, fontSize: '0.88rem', color: '#0f172a' }}>{name}</span>
+                          <span style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--game-ink)' }}>{name}</span>
                         </div>
 
                         <button
@@ -1025,7 +1025,7 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
                           style={{
                             background: 'transparent',
                             border: 'none',
-                            color: '#94a3b8',
+                            color: 'var(--game-dim)',
                             cursor: 'pointer',
                             padding: '3px',
                             borderRadius: '4px',
@@ -1034,11 +1034,11 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
                             transition: 'all 0.15s ease',
                           }}
                           onMouseEnter={(e) => {
-                            e.currentTarget.style.color = '#ef4444';
-                            e.currentTarget.style.background = '#fee2e2';
+                            e.currentTarget.style.color = 'var(--game-danger)';
+                            e.currentTarget.style.background = 'var(--game-danger-soft)';
                           }}
                           onMouseLeave={(e) => {
-                            e.currentTarget.style.color = '#94a3b8';
+                            e.currentTarget.style.color = 'var(--game-dim)';
                             e.currentTarget.style.background = 'transparent';
                           }}
                           title={t('skill_modal.remove_skill_tooltip', 'Xóa chỉ số này')}
@@ -1072,7 +1072,7 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
                             width: '56px',
                             padding: '0.25rem 0.35rem',
                             borderRadius: '6px',
-                            border: `1.5px solid ${categoryColor}66`,
+                            border: `1.5px solid color-mix(in srgb, ${categoryColor} 45%, transparent)`,
                             fontWeight: 800,
                             fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)',
                             fontSize: '0.9rem',
@@ -1095,8 +1095,8 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
         <div
           style={{
             padding: '1rem 1.75rem',
-            background: '#ffffff',
-            borderTop: '1.5px solid #e2e8f0',
+            background: 'var(--game-surface)',
+            borderTop: '1.5px solid var(--game-line)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -1109,9 +1109,9 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
             style={{
               padding: '0.55rem 1rem',
               borderRadius: '8px',
-              border: '1px solid #cbd5e1',
-              background: '#f8fafc',
-              color: '#64748b',
+              border: '1px solid var(--game-line-strong)',
+              background: 'var(--game-input)',
+              color: 'var(--game-muted)',
               fontWeight: 700,
               fontSize: '0.85rem',
               cursor: 'pointer',
@@ -1121,12 +1121,12 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
               transition: 'all 0.15s ease',
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.background = '#f1f5f9';
-              e.currentTarget.style.color = '#0f172a';
+              e.currentTarget.style.background = 'var(--game-raised)';
+              e.currentTarget.style.color = 'var(--game-ink)';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.background = '#f8fafc';
-              e.currentTarget.style.color = '#64748b';
+              e.currentTarget.style.background = 'var(--game-input)';
+              e.currentTarget.style.color = 'var(--game-muted)';
             }}
           >
             <RotateCcw size={15} />
@@ -1140,19 +1140,19 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
               style={{
                 padding: '0.55rem 1.15rem',
                 borderRadius: '8px',
-                border: '1px solid #cbd5e1',
-                background: '#ffffff',
-                color: '#334155',
+                border: '1px solid var(--game-line-strong)',
+                background: 'var(--game-surface)',
+                color: 'var(--game-text)',
                 fontWeight: 700,
                 fontSize: '0.85rem',
                 cursor: 'pointer',
                 transition: 'all 0.15s ease',
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.background = '#f1f5f9';
+                e.currentTarget.style.background = 'var(--game-raised)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.background = '#ffffff';
+                e.currentTarget.style.background = 'var(--game-surface)';
               }}
             >
               {t('common.cancel', 'Hủy')}
@@ -1161,30 +1161,7 @@ export const PlayerSkillFilterModal: React.FC<PlayerSkillFilterModalProps> = ({
             <button
               type="button"
               onClick={handleApply}
-              style={{
-                padding: '0.55rem 1.35rem',
-                borderRadius: '8px',
-                border: 'none',
-                background: 'linear-gradient(135deg, #16a34a 0%, #15803d 100%)',
-                color: '#ffffff',
-                fontWeight: 800,
-                fontFamily: 'var(--font-game, "Chakra Petch", sans-serif)',
-                fontSize: '0.88rem',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                boxShadow: '0 4px 12px rgba(22, 163, 74, 0.3)',
-                transition: 'all 0.15s ease',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-1px)';
-                e.currentTarget.style.boxShadow = '0 6px 16px rgba(22, 163, 74, 0.4)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'none';
-                e.currentTarget.style.boxShadow = '0 4px 12px rgba(22, 163, 74, 0.3)';
-              }}
+              className="game-action game-action-primary"
             >
               <Check size={16} />
               <span>{t('skill_modal.apply_filters_btn', 'Áp Dụng Bộ Lọc')}</span>

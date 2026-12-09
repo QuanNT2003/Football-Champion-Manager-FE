@@ -1,5 +1,5 @@
 import React from 'react';
-import { useTranslation } from '../../i18n/I18nContext';
+import { useTranslation } from '../../i18n';
 
 
 interface Props {
@@ -12,15 +12,15 @@ export const LicenseBadge: React.FC<Props> = ({ license, size = 'md' }) => {
   const getBadgeStyle = (lic: string) => {
     switch (lic) {
       case 'PRO':
-        return { text: 'UEFA PRO', bg: 'linear-gradient(135deg, #f59e0b, #d97706)' };
+        return { text: 'UEFA PRO', bg: 'var(--game-gold-strong)' };
       case 'A':
-        return { text: t('license.a', 'BẰNG A'), bg: 'linear-gradient(135deg, #10b981, #059669)' };
+        return { text: t('license.a', 'BẰNG A'), bg: 'var(--game-green-strong)' };
       case 'B':
-        return { text: t('license.b', 'BẰNG B'), bg: 'linear-gradient(135deg, #3b82f6, #2563eb)' };
+        return { text: t('license.b', 'BẰNG B'), bg: 'var(--game-info-strong)' };
       case 'C':
-        return { text: t('license.c', 'BẰNG C'), bg: 'linear-gradient(135deg, #8b5cf6, #7c3aed)' };
+        return { text: t('license.c', 'BẰNG C'), bg: 'var(--game-violet-strong)' };
       default:
-        return { text: lic, bg: '#94a3b8' };
+        return { text: lic, bg: 'var(--game-line-active)' };
     }
   };
 
@@ -31,7 +31,7 @@ export const LicenseBadge: React.FC<Props> = ({ license, size = 'md' }) => {
       style={{
         display: 'inline-block',
         background: bg,
-        color: '#ffffff',
+        color: 'var(--game-on-color)',
         fontSize: size === 'sm' ? '0.62rem' : '0.7rem',
         fontWeight: 900,
         padding: size === 'sm' ? '0.1rem 0.35rem' : '0.15rem 0.45rem',

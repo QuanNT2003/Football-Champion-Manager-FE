@@ -7,7 +7,7 @@ import {
   HelpCircle,
   X,
 } from 'lucide-react';
-import { useTranslation } from '../../i18n/I18nContext';
+import { useTranslation } from '../../i18n';
 
 export interface ConfirmModalProps {
   isOpen: boolean;
@@ -42,40 +42,40 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
     switch (variant) {
       case 'danger':
         return {
-          iconBg: '#fee2e2',
-          iconColor: '#dc2626',
-          confirmBtnBg: '#dc2626',
-          confirmBtnBorder: '#dc2626',
-          confirmBtnColor: '#ffffff',
-          defaultIcon: <AlertTriangle size={24} color="#dc2626" />,
+          iconBg: 'var(--game-danger-soft)',
+          iconColor: 'var(--game-danger)',
+          confirmBtnBg: 'var(--game-danger-strong)',
+          confirmBtnBorder: 'var(--game-danger)',
+          confirmBtnColor: 'var(--game-on-color)',
+          defaultIcon: <AlertTriangle size={24} color="var(--game-danger)" />,
         };
       case 'success':
         return {
-          iconBg: '#dcfce7',
-          iconColor: '#16a34a',
-          confirmBtnBg: '#16a34a',
-          confirmBtnBorder: '#16a34a',
-          confirmBtnColor: '#ffffff',
-          defaultIcon: <CheckCircle2 size={24} color="#16a34a" />,
+          iconBg: 'var(--game-accent-soft)',
+          iconColor: 'var(--game-accent)',
+          confirmBtnBg: 'var(--game-accent)',
+          confirmBtnBorder: 'var(--game-success)',
+          confirmBtnColor: 'var(--game-on-accent)',
+          defaultIcon: <CheckCircle2 size={24} color="var(--game-accent)" />,
         };
       case 'warning':
         return {
-          iconBg: '#fef3c7',
-          iconColor: '#d97706',
-          confirmBtnBg: '#d97706',
-          confirmBtnBorder: '#d97706',
-          confirmBtnColor: '#ffffff',
-          defaultIcon: <AlertCircle size={24} color="#d97706" />,
+          iconBg: 'var(--game-gold-soft)',
+          iconColor: 'var(--game-gold)',
+          confirmBtnBg: 'var(--game-gold-strong)',
+          confirmBtnBorder: 'var(--game-gold)',
+          confirmBtnColor: 'var(--game-on-color)',
+          defaultIcon: <AlertCircle size={24} color="var(--game-gold)" />,
         };
       case 'primary':
       default:
         return {
-          iconBg: '#dcfce7',
-          iconColor: '#15803d',
-          confirmBtnBg: '#16a34a',
-          confirmBtnBorder: '#16a34a',
-          confirmBtnColor: '#ffffff',
-          defaultIcon: <HelpCircle size={24} color="#15803d" />,
+          iconBg: 'var(--game-accent-soft)',
+          iconColor: 'var(--game-accent)',
+          confirmBtnBg: 'var(--game-accent)',
+          confirmBtnBorder: 'var(--game-success)',
+          confirmBtnColor: 'var(--game-on-accent)',
+          defaultIcon: <HelpCircle size={24} color="var(--game-accent)" />,
         };
     }
   };
@@ -91,7 +91,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'rgba(15, 23, 42, 0.72)',
+        background: 'var(--game-scrim)',
         backdropFilter: 'blur(6px)',
         padding: '1rem',
         animation: 'fadeIn 0.15s ease-out',
@@ -106,10 +106,10 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
         style={{
           width: '100%',
           maxWidth: '460px',
-          background: '#ffffff',
+          background: 'var(--game-surface)',
           borderRadius: '18px',
           boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.35)',
-          border: '1px solid rgba(226, 232, 240, 0.9)',
+          border: '1px solid var(--game-line)',
           overflow: 'hidden',
           display: 'flex',
           flexDirection: 'column',
@@ -147,7 +147,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
                   margin: 0,
                   fontSize: '1.12rem',
                   fontWeight: 800,
-                  color: '#0f172a',
+                  color: 'var(--game-ink)',
                   lineHeight: 1.3,
                 }}
               >
@@ -161,7 +161,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
             disabled={isLoading}
             onClick={onClose}
             style={{
-              background: '#f1f5f9',
+              background: 'var(--game-raised)',
               border: 'none',
               borderRadius: '8px',
               width: 30,
@@ -170,7 +170,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
               alignItems: 'center',
               justifyContent: 'center',
               cursor: 'pointer',
-              color: '#64748b',
+              color: 'var(--game-muted)',
               transition: 'all 0.15s',
             }}
             title={t('common.close', 'Đóng')}
@@ -184,7 +184,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
           style={{
             padding: '0.75rem 1.25rem 1.25rem',
             fontSize: '0.9rem',
-            color: '#475569',
+            color: 'var(--game-text)',
             lineHeight: 1.55,
           }}
         >
@@ -195,8 +195,8 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
         <div
           style={{
             padding: '0.85rem 1.25rem',
-            background: '#f8fafc',
-            borderTop: '1px solid #f1f5f9',
+            background: 'var(--game-input)',
+            borderTop: '1px solid var(--game-line)',
             display: 'flex',
             justifyContent: 'flex-end',
             gap: '0.75rem',
@@ -212,9 +212,9 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
               fontWeight: 700,
               borderRadius: '8px',
               fontSize: '0.88rem',
-              background: '#ffffff',
-              borderColor: '#cbd5e1',
-              color: '#475569',
+              background: 'var(--game-surface)',
+              borderColor: 'var(--game-line-strong)',
+              color: 'var(--game-text)',
             }}
           >
             {cancelText || t('common.cancel', 'Hủy Bỏ')}

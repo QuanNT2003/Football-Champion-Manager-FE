@@ -146,8 +146,8 @@ export const GroupKnockoutView: React.FC = () => {
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
           
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-            <h2 style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.35rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-              <Trophy size={24} color="#15803d" />
+            <h2 style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.35rem', fontWeight: 800, color: 'var(--game-ink)', margin: 0 }}>
+              <Trophy size={24} color="var(--game-accent)" />
               <span>{comp(currentComp?.displayName || currentComp?.name || (isYouth ? `${viewingCountryName} U21 Cup` : 'Continental Champions League'))}</span>
             </h2>
 
@@ -161,7 +161,7 @@ export const GroupKnockoutView: React.FC = () => {
                 borderRadius: '20px',
                 fontSize: '0.78rem',
                 fontWeight: 700,
-                backgroundColor: '#dcfce7', color: '#166534', border: '1px solid #bbf7d0',
+                backgroundColor: 'var(--game-accent-soft)', color: 'var(--game-accent)', border: '1px solid var(--game-green-line)',
               }}
             >
               <LayoutGrid size={14} />
@@ -179,9 +179,9 @@ export const GroupKnockoutView: React.FC = () => {
                   gap: '6px',
                   padding: '5px 12px',
                   borderRadius: '10px',
-                  backgroundColor: '#ffffff',
-                  color: '#15803d',
-                  border: '1.5px solid #bbf7d0',
+                  backgroundColor: 'var(--game-surface)',
+                  color: 'var(--game-accent)',
+                  border: '1.5px solid var(--game-green-line)',
                   fontWeight: 700,
                   fontSize: '0.82rem',
                   cursor: 'pointer',
@@ -196,7 +196,7 @@ export const GroupKnockoutView: React.FC = () => {
           </div>
 
           {/* 4 Tabs */}
-          <div style={{ display: 'flex', background: '#f1f5f9', padding: '4px', borderRadius: '10px', gap: '4px' }}>
+          <div style={{ display: 'flex', background: 'var(--game-raised)', padding: '4px', borderRadius: '10px', gap: '4px' }}>
             <button
               type="button"
               style={{
@@ -206,8 +206,8 @@ export const GroupKnockoutView: React.FC = () => {
                 fontWeight: 700,
                 border: 'none',
                 cursor: 'pointer',
-                backgroundColor: activeTab === 'groups' ? '#15803d' : 'transparent',
-                color: activeTab === 'groups' ? '#ffffff' : '#64748b',
+                backgroundColor: activeTab === 'groups' ? 'var(--game-green-strong)' : 'transparent',
+                color: activeTab === 'groups' ? 'var(--game-on-color)' : 'var(--game-muted)',
                 transition: 'all 0.2s',
               }}
               onClick={() => setActiveTab('groups')}
@@ -224,8 +224,8 @@ export const GroupKnockoutView: React.FC = () => {
                 fontWeight: 700,
                 border: 'none',
                 cursor: 'pointer',
-                backgroundColor: activeTab === 'bracket' ? '#15803d' : 'transparent',
-                color: activeTab === 'bracket' ? '#ffffff' : '#64748b',
+                backgroundColor: activeTab === 'bracket' ? 'var(--game-green-strong)' : 'transparent',
+                color: activeTab === 'bracket' ? 'var(--game-on-color)' : 'var(--game-muted)',
                 transition: 'all 0.2s',
               }}
               onClick={() => setActiveTab('bracket')}
@@ -242,8 +242,8 @@ export const GroupKnockoutView: React.FC = () => {
                 fontWeight: 700,
                 border: 'none',
                 cursor: 'pointer',
-                backgroundColor: activeTab === 'teams' ? '#15803d' : 'transparent',
-                color: activeTab === 'teams' ? '#ffffff' : '#64748b',
+                backgroundColor: activeTab === 'teams' ? 'var(--game-green-strong)' : 'transparent',
+                color: activeTab === 'teams' ? 'var(--game-on-color)' : 'var(--game-muted)',
                 transition: 'all 0.2s',
               }}
               onClick={() => setActiveTab('teams')}
@@ -260,8 +260,8 @@ export const GroupKnockoutView: React.FC = () => {
                 fontWeight: 700,
                 border: 'none',
                 cursor: 'pointer',
-                backgroundColor: activeTab === 'stats' ? '#15803d' : 'transparent',
-                color: activeTab === 'stats' ? '#ffffff' : '#64748b',
+                backgroundColor: activeTab === 'stats' ? 'var(--game-green-strong)' : 'transparent',
+                color: activeTab === 'stats' ? 'var(--game-on-color)' : 'var(--game-muted)',
                 transition: 'all 0.2s',
               }}
               onClick={() => setActiveTab('stats')}
@@ -275,7 +275,7 @@ export const GroupKnockoutView: React.FC = () => {
       {/* Main Content */}
       {loading ? (
         <div className="card text-center" style={{ padding: '3rem' }}>
-          <p style={{ color: '#64748b', fontWeight: 600 }}>{t('standings.loading_comp', 'Đang tải dữ liệu giải đấu...')}</p>
+          <p style={{ color: 'var(--game-muted)', fontWeight: 600 }}>{t('standings.loading_comp', 'Đang tải dữ liệu giải đấu...')}</p>
         </div>
       ) : activeTab === 'groups' ? (
         <div>
@@ -287,9 +287,9 @@ export const GroupKnockoutView: React.FC = () => {
               gap: '10px',
               padding: '12px 16px',
               borderRadius: '12px',
-              backgroundColor: '#f0fdf4',
-              border: '1px solid #bbf7d0',
-              color: '#166534',
+              backgroundColor: 'var(--game-accent-soft)',
+              border: '1px solid var(--game-green-line)',
+              color: 'var(--game-accent)',
               fontSize: '0.88rem',
               marginBottom: '1.25rem',
               fontWeight: 600,
@@ -318,14 +318,14 @@ export const GroupKnockoutView: React.FC = () => {
                   style={{
                     padding: '1rem',
                     borderRadius: '14px',
-                    border: hasMyClub ? '2px solid #16a34a' : '1px solid #e2e8f0',
+                    border: hasMyClub ? '2px solid var(--game-success)' : '1px solid var(--game-line)',
                     boxShadow: hasMyClub ? '0 6px 20px rgba(22, 163, 74, 0.16)' : '0 1px 3px rgba(0,0,0,0.05)',
                     position: 'relative',
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.5rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem', borderBottom: '1px solid var(--game-line)', paddingBottom: '0.5rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: 800, color: hasMyClub ? '#15803d' : '#1e293b' }}>
+                      <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: 800, color: hasMyClub ? 'var(--game-accent)' : 'var(--game-ink)' }}>
                         {group(grp.name)}
                       </h4>
                       {hasMyClub && (
@@ -335,8 +335,8 @@ export const GroupKnockoutView: React.FC = () => {
                             fontWeight: 800,
                             padding: '2px 8px',
                             borderRadius: '12px',
-                            background: '#16a34a',
-                            color: '#fef08a',
+                            background: 'var(--game-green-strong)',
+                            color: 'var(--game-gold)',
                             display: 'inline-flex',
                             alignItems: 'center',
                             gap: '4px',
@@ -347,12 +347,12 @@ export const GroupKnockoutView: React.FC = () => {
                         </span>
                       )}
                     </div>
-                    <span style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: 600 }}>4 Đội</span>
+                    <span style={{ fontSize: '0.75rem', color: 'var(--game-muted)', fontWeight: 600 }}>4 Đội</span>
                   </div>
 
                   <table style={{ width: '100%', fontSize: '0.82rem', borderCollapse: 'collapse' }}>
                     <thead>
-                      <tr style={{ color: '#64748b', textAlign: 'left', borderBottom: '1px solid #f1f5f9' }}>
+                      <tr style={{ color: 'var(--game-muted)', textAlign: 'left', borderBottom: '1px solid var(--game-line)' }}>
                         <th style={{ padding: '4px' }}>#</th>
                         <th style={{ padding: '4px' }}>CLB</th>
                         <th style={{ padding: '4px', textAlign: 'center' }}>Tr</th>
@@ -367,26 +367,26 @@ export const GroupKnockoutView: React.FC = () => {
                           <tr
                             key={st.id}
                             style={{
-                              borderBottom: '1px solid #f8fafc',
+                              borderBottom: '1px solid var(--game-line)',
                               backgroundColor: isMyTeam
                                 ? 'rgba(34, 197, 94, 0.14)'
                                 : idx < 2
                                 ? 'rgba(22, 163, 74, 0.06)'
                                 : 'transparent',
-                              borderLeft: isMyTeam ? '4px solid #16a34a' : '4px solid transparent',
+                              borderLeft: isMyTeam ? '4px solid var(--game-success)' : '4px solid transparent',
                               fontWeight: isMyTeam ? 800 : 500,
                             }}
                           >
-                            <td style={{ padding: '6px 4px', color: isMyTeam ? '#15803d' : idx < 2 ? '#16a34a' : '#64748b', fontWeight: 700 }}>
+                            <td style={{ padding: '6px 4px', color: isMyTeam ? 'var(--game-accent)' : idx < 2 ? 'var(--game-accent)' : 'var(--game-muted)', fontWeight: 700 }}>
                               {idx + 1}
                             </td>
                             <td style={{ padding: '6px 4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                               {st.club?.logo_url ? (
                                 <img src={st.club.logo_url} alt="" style={{ width: 16, height: 16, borderRadius: '50%' }} />
                               ) : (
-                                <span style={{ width: 16, height: 16, borderRadius: '50%', background: '#cbd5e1', display: 'inline-block' }} />
+                                <span style={{ width: 16, height: 16, borderRadius: '50%', background: 'var(--game-line-strong)', display: 'inline-block' }} />
                               )}
-                              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '120px', color: isMyTeam ? '#15803d' : '#0f172a' }}>
+                              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '120px', color: isMyTeam ? 'var(--game-accent)' : 'var(--game-ink)' }}>
                                 {st.club?.short_name || st.club?.name}
                               </span>
                               {isMyTeam && (
@@ -396,19 +396,19 @@ export const GroupKnockoutView: React.FC = () => {
                                     fontWeight: 800,
                                     padding: '1px 5px',
                                     borderRadius: '4px',
-                                    backgroundColor: '#15803d',
-                                    color: '#ffffff',
+                                    backgroundColor: 'var(--game-green-strong)',
+                                    color: 'var(--game-on-color)',
                                   }}
                                 >
                                   BẠN
                                 </span>
                               )}
                             </td>
-                            <td style={{ padding: '6px 4px', textAlign: 'center', color: '#64748b' }}>{st.played}</td>
-                            <td style={{ padding: '6px 4px', textAlign: 'center', color: st.goal_difference > 0 ? '#16a34a' : st.goal_difference < 0 ? '#dc2626' : '#64748b' }}>
+                            <td style={{ padding: '6px 4px', textAlign: 'center', color: 'var(--game-muted)' }}>{st.played}</td>
+                            <td style={{ padding: '6px 4px', textAlign: 'center', color: st.goal_difference > 0 ? 'var(--game-accent)' : st.goal_difference < 0 ? 'var(--game-danger)' : 'var(--game-muted)' }}>
                               {st.goal_difference > 0 ? `+${st.goal_difference}` : st.goal_difference}
                             </td>
-                            <td style={{ padding: '6px 4px', textAlign: 'center', fontWeight: 800, color: isMyTeam ? '#15803d' : '#0f172a' }}>
+                            <td style={{ padding: '6px 4px', textAlign: 'center', fontWeight: 800, color: isMyTeam ? 'var(--game-accent)' : 'var(--game-ink)' }}>
                               {st.points}
                             </td>
                           </tr>
@@ -418,9 +418,9 @@ export const GroupKnockoutView: React.FC = () => {
                   </table>
 
                   {/* Footer Chú thích Bảng */}
-                  <div style={{ marginTop: '8px', paddingTop: '6px', borderTop: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.72rem', color: '#16a34a', fontWeight: 700 }}>
+                  <div style={{ marginTop: '8px', paddingTop: '6px', borderTop: '1px solid var(--game-line)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.72rem', color: 'var(--game-accent)', fontWeight: 700 }}>
                     <span>🟢 Top 1 - 2: Vào Vòng 1/8</span>
-                    <span style={{ color: hasMyClub ? '#15803d' : '#94a3b8', fontWeight: hasMyClub ? 800 : 500 }}>
+                    <span style={{ color: hasMyClub ? 'var(--game-accent)' : 'var(--game-dim)', fontWeight: hasMyClub ? 800 : 500 }}>
                       {hasMyClub ? '⭐ Bảng của bạn' : 'Đá vòng tròn 1 lượt'}
                     </span>
                   </div>

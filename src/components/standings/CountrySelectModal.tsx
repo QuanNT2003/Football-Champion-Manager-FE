@@ -51,7 +51,7 @@ export const CountrySelectModal: React.FC<CountrySelectModalProps> = ({
         left: 0,
         right: 0,
         bottom: 0,
-        backgroundColor: 'rgba(15, 23, 42, 0.65)',
+        backgroundColor: 'var(--game-scrim)',
         backdropFilter: 'blur(4px)',
         zIndex: 9999,
         display: 'flex',
@@ -63,7 +63,7 @@ export const CountrySelectModal: React.FC<CountrySelectModalProps> = ({
     >
       <div
         style={{
-          background: '#ffffff',
+          background: 'var(--game-surface)',
           borderRadius: '20px',
           width: '100%',
           maxWidth: '750px',
@@ -80,8 +80,8 @@ export const CountrySelectModal: React.FC<CountrySelectModalProps> = ({
         <div
           style={{
             padding: '18px 24px',
-            background: 'linear-gradient(135deg, #15803d 0%, #166534 100%)',
-            color: '#ffffff',
+            background: 'linear-gradient(135deg, var(--game-green-strong) 0%, var(--game-green-deep) 100%)',
+            color: 'var(--game-on-color)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -110,7 +110,7 @@ export const CountrySelectModal: React.FC<CountrySelectModalProps> = ({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#fff',
+              color: 'var(--game-on-color)',
               cursor: 'pointer',
             }}
           >
@@ -119,12 +119,12 @@ export const CountrySelectModal: React.FC<CountrySelectModalProps> = ({
         </div>
 
         {/* Controls */}
-        <div style={{ padding: '16px 24px', borderBottom: '1px solid #e2e8f0', background: '#f8fafc' }}>
+        <div style={{ padding: '16px 24px', borderBottom: '1px solid var(--game-line)', background: 'var(--game-input)' }}>
           <div style={{ display: 'flex', gap: '10px', marginBottom: '10px' }}>
             <div style={{ position: 'relative', flex: 1 }}>
               <Search
                 size={16}
-                color="#64748b"
+                color="var(--game-muted)"
                 style={{ position: 'absolute', left: '12px', top: '12px' }}
               />
               <input
@@ -136,7 +136,7 @@ export const CountrySelectModal: React.FC<CountrySelectModalProps> = ({
                   width: '100%',
                   padding: '9px 12px 9px 38px',
                   borderRadius: '10px',
-                  border: '1.5px solid #cbd5e1',
+                  border: '1.5px solid var(--game-line-strong)',
                   fontSize: '0.9rem',
                   outline: 'none',
                 }}
@@ -163,8 +163,8 @@ export const CountrySelectModal: React.FC<CountrySelectModalProps> = ({
                   fontWeight: 700,
                   border: 'none',
                   cursor: 'pointer',
-                  backgroundColor: selectedContinent === tab.id ? '#15803d' : '#e2e8f0',
-                  color: selectedContinent === tab.id ? '#ffffff' : '#475569',
+                  backgroundColor: selectedContinent === tab.id ? 'var(--game-green-strong)' : 'var(--game-hover)',
+                  color: selectedContinent === tab.id ? 'var(--game-on-color)' : 'var(--game-text)',
                   whiteSpace: 'nowrap',
                   transition: 'all 0.15s ease',
                 }}
@@ -178,12 +178,12 @@ export const CountrySelectModal: React.FC<CountrySelectModalProps> = ({
         {/* Grid */}
         <div style={{ padding: '20px 24px', overflowY: 'auto', flex: 1 }}>
           {loading ? (
-            <div style={{ textAlign: 'center', padding: '3rem', color: '#64748b' }}>
+            <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--game-muted)' }}>
               <div className="spinner" style={{ margin: '0 auto 1rem auto' }}></div>
               <p>{t('country_select.loading', 'Đang tải danh sách quốc gia...')}</p>
             </div>
           ) : filteredCountries.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '3rem', color: '#94a3b8' }}>
+            <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--game-dim)' }}>
               <p>{t('country_select.not_found', 'Không tìm thấy quốc gia phù hợp với từ khóa.')}</p>
             </div>
           ) : (
@@ -207,17 +207,17 @@ export const CountrySelectModal: React.FC<CountrySelectModalProps> = ({
                       gap: '10px',
                       padding: '10px 14px',
                       borderRadius: '12px',
-                      border: isSelected ? '2px solid #15803d' : '1px solid #e2e8f0',
-                      backgroundColor: isSelected ? '#f0fdf4' : '#ffffff',
+                      border: isSelected ? '2px solid var(--game-success)' : '1px solid var(--game-line)',
+                      backgroundColor: isSelected ? 'var(--game-accent-soft)' : 'var(--game-surface)',
                       cursor: 'pointer',
                       textAlign: 'left',
                       transition: 'all 0.15s ease',
                     }}
                     onMouseEnter={(e) => {
-                      if (!isSelected) (e.currentTarget as HTMLElement).style.backgroundColor = '#f8fafc';
+                      if (!isSelected) (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--game-input)';
                     }}
                     onMouseLeave={(e) => {
-                      if (!isSelected) (e.currentTarget as HTMLElement).style.backgroundColor = '#ffffff';
+                      if (!isSelected) (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--game-surface)';
                     }}
                   >
                     {c.flag_url ? (
@@ -229,18 +229,18 @@ export const CountrySelectModal: React.FC<CountrySelectModalProps> = ({
                           height: '20px',
                           borderRadius: '4px',
                           objectFit: 'cover',
-                          border: '1px solid #cbd5e1',
+                          border: '1px solid var(--game-line-strong)',
                         }}
                       />
                     ) : (
-                      <Flag size={20} color="#64748b" />
+                      <Flag size={20} color="var(--game-muted)" />
                     )}
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div
                         style={{
                           fontSize: '0.88rem',
                           fontWeight: isSelected ? 800 : 600,
-                          color: isSelected ? '#15803d' : '#0f172a',
+                          color: isSelected ? 'var(--game-accent)' : 'var(--game-ink)',
                           whiteSpace: 'nowrap',
                           overflow: 'hidden',
                           textOverflow: 'ellipsis',
@@ -248,7 +248,7 @@ export const CountrySelectModal: React.FC<CountrySelectModalProps> = ({
                       >
                         {c.name}
                       </div>
-                      <div style={{ fontSize: '0.72rem', color: '#64748b' }}>
+                      <div style={{ fontSize: '0.72rem', color: 'var(--game-muted)' }}>
                         {c.confederation?.name || (c as any).continent || t('country_select.confed_fallback', 'Liên Đoàn')}
                       </div>
                     </div>
@@ -256,8 +256,8 @@ export const CountrySelectModal: React.FC<CountrySelectModalProps> = ({
                       <span
                         style={{
                           fontSize: '0.68rem',
-                          background: '#15803d',
-                          color: '#fff',
+                          background: 'var(--game-green-strong)',
+                          color: 'var(--game-on-color)',
                           padding: '2px 6px',
                           borderRadius: '6px',
                           fontWeight: 700,

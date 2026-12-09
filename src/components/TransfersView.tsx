@@ -1,13 +1,12 @@
 import { useTranslation } from '../i18n';
 import React, { useState, useEffect, useMemo } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { transfersApi, StaffMarketItem, FilterOptionsResponse } from '../services/transfers.service';
-import { Player, TransferOffer } from '../types';
-import { ShoppingCart, DollarSign, ArrowRightLeft, Users } from 'lucide-react';
+import { Player } from '../types';
+import { ShoppingCart, Users } from 'lucide-react';
 
 import { PlayerMarketTable } from './transfers/PlayerMarketTable';
 import { StaffMarketTable } from './transfers/StaffMarketTable';
-import { ClubStaffView } from './ClubStaffView';
-import { TransferBidsView } from './transfers/TransferBidsView';
 import { PlayerDetailModal } from './player';
 import { StaffDetailModal } from './staff';
 import { PlayerSkillFilterModal, SkillFilterValues } from './transfers/PlayerSkillFilterModal';
@@ -17,17 +16,16 @@ interface TransfersViewProps {
   currentClubId: string;
   cashBalance: number;
   onRefreshFinance: () => void;
-  onSelectPlayer: (player: Player) => void;
 }
 
 export const TransfersView: React.FC<TransfersViewProps> = ({
   currentClubId,
   cashBalance,
   onRefreshFinance,
-  onSelectPlayer
 }) => {
   const { t } = useTranslation();
-  const [activeTab, setActiveTab] = useState<'market' | 'staff' | 'offers'>('market');
+  const [searchParams] = useSearchParams();
+  const isStaffMarket = searchParams.get('tab') === 'staff';
 
   // Player Market States
   const [marketPlayers, setMarketPlayers] = useState<Player[]>([]);
@@ -65,17 +63,12 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
   const [staffMaxOvr, setStaffMaxOvr] = useState<number | undefined>();
   const [staffAttributeFilters, setStaffAttributeFilters] = useState<Record<string, number>>({});
   const [isStaffFilterModalOpen, setIsStaffFilterModalOpen] = useState(false);
-  const [staffSubTab, setStaffSubTab] = useState<'market' | 'my_club'>('market');
   const [staffSearch, setStaffSearch] = useState('');
   const [staffPage, setStaffPage] = useState(1);
   const [staffTotalPages, setStaffTotalPages] = useState(1);
   const [staffTotalItems, setStaffTotalItems] = useState(0);
   const [selectedStaffForHire, setSelectedStaffForHire] = useState<StaffMarketItem | null>(null);
   const [staffDetailInitialTab, setStaffDetailInitialTab] = useState<'skills' | 'history' | 'offer'>('skills');
-
-  // Transfer Offers States
-  const [incomingOffers, setIncomingOffers] = useState<TransferOffer[]>([]);
-  const [outgoingOffers, setOutgoingOffers] = useState<TransferOffer[]>([]);
 
   // Player Detail & Offer Modal
   const [selectedPlayerForDetail, setSelectedPlayerForDetail] = useState<Player | null>(null);
@@ -87,9 +80,7 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
       .then((res) => {
         setFilterOptions(res);
       })
-      .catch((err) => {
-        // console.error(err);
-      });
+      .catch(() => {});
   }, []);
 
   // Tính số lượng tiêu chí lọc nâng cao đang kích hoạt (Player)
@@ -136,15 +127,13 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
 
   // Load Market data khi các filter chính thay đổi
   useEffect(() => {
-    if (activeTab === 'market') {
-      loadMarket();
-    } else if (activeTab === 'staff') {
+    if (isStaffMarket) {
       loadStaff();
     } else {
-      loadOffers();
+      loadMarket();
     }
   }, [
-    activeTab,
+    isStaffMarket,
     page,
     statusFilter,
     positionFilter,
@@ -229,19 +218,6 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
     }
   };
 
-  const loadOffers = async () => {
-    try {
-      setLoading(true);
-      const data = await transfersApi.getClubOffers(currentClubId);
-      setIncomingOffers(data.incoming || []);
-      setOutgoingOffers(data.outgoing || []);
-    } catch (err) {
-      console.error('Failed to load offers:', err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setPage(1);
@@ -320,26 +296,6 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
     setDetailInitialTab('skills');
   };
 
-    const handleRespondOffer = async (offerId: string, response: 'ACCEPTED' | 'REJECTED') => {
-    try {
-      await transfersApi.respondOffer(offerId, { response, clubId: currentClubId });
-      loadOffers();
-      onRefreshFinance();
-    } catch (err: any) {
-      alert(err.response?.data?.message || 'Thao tác thất bại.');
-    }
-  };
-
-  const handleCancelOffer = async (offerId: string) => {
-    try {
-      await transfersApi.cancelOffer(offerId, currentClubId);
-      loadOffers();
-      onRefreshFinance();
-    } catch (err: any) {
-      alert(err.response?.data?.message || err.message || 'Hủy lời đề nghị thất bại.');
-    }
-  };
-
   const handleOpenStaffDetail = (staff: StaffMarketItem) => {
     setSelectedStaffForHire(staff);
     setStaffDetailInitialTab('skills');
@@ -351,55 +307,52 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
   };
 
 
-  const formatMoney = (val: number) => {
-    if (val >= 1000000) return `€${(val / 1000000).toFixed(1)}M`;
-    if (val >= 1000) return `€${(val / 1000).toFixed(0)}K`;
-    return `€${val.toLocaleString()}`;
-  };
-
   return (
     <div className="view-container">
-      {/* Header View */}
-      <div className='bg-white p-4! rounded-lg'>
-        <div>
-          <h1 className="view-title flex-center" style={{ gap: '0.75rem' }}>
-            <ShoppingCart className="text-primary" size={28} />
-            {t('transfers.title')}
-          </h1>
-          <p className="view-subtitle flex-center">
-            {t('transfers.subtitle', 'Tìm kiếm tài năng cầu thủ, đàm phán hợp đồng chuyển nhượng và chiêu mộ ban huấn luyện chất lượng cao')}
-          </p>
-        </div>
+      <nav className="btn-group flex-wrap" aria-label={t('v2.transferMarket')}>
+        <Link
+          to="/transfers"
+          className={`btn btn-sm ${isStaffMarket ? 'btn-outline' : 'btn-primary'}`}
+          aria-current={!isStaffMarket ? 'page' : undefined}
+        >
+          <ShoppingCart size={15} />
+          {t('transfers.tab_players')}
+        </Link>
+        <Link
+          to="/transfers?tab=staff"
+          className={`btn btn-sm ${isStaffMarket ? 'btn-primary' : 'btn-outline'}`}
+          aria-current={isStaffMarket ? 'page' : undefined}
+        >
+          <Users size={15} />
+          {t('transfers.tab_staff')}
+        </Link>
+      </nav>
 
-        <div className="flex-start mt-4!" style={{ gap: '1rem' }}>
-          <div className="btn-group">
-            <button
-              className={`btn btn-sm ${activeTab === 'market' ? 'btn-primary' : 'btn-outline'}`}
-              onClick={() => setActiveTab('market')}
-            >
-              <ShoppingCart size={15} style={{ marginRight: '0.35rem' }} />
-              {t('transfers.tab_players', 'Cầu Thủ')}
-            </button>
-            <button
-              className={`btn btn-sm ${activeTab === 'staff' ? 'btn-primary' : 'btn-outline'}`}
-              onClick={() => setActiveTab('staff')}
-            >
-              <Users size={15} style={{ marginRight: '0.35rem' }} />
-              {t('transfers.tab_staff', 'Nhân Viên ({count})').replace('{count}', String(staffTotalItems > 0 ? staffTotalItems : (staffList.length > 0 ? staffList.length : 'Staff')))}
-            </button>
-            <button
-              className={`btn btn-sm ${activeTab === 'offers' ? 'btn-primary' : 'btn-outline'}`}
-              onClick={() => setActiveTab('offers')}
-            >
-              <ArrowRightLeft size={15} style={{ marginRight: '0.35rem' }} />
-              {t('transfers.tab_bids', 'Đề Nghị ({count})').replace('{count}', String(incomingOffers.length + outgoingOffers.length))}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* TAB 1: CẦU THỦ */}
-      {activeTab === 'market' && (
+      {isStaffMarket ? (
+        <StaffMarketTable
+          staffList={staffList}
+          loading={staffLoading}
+          currentClubId={currentClubId}
+          search={staffSearch}
+          roleFilter={staffRoleFilter}
+          activeFilterCount={staffActiveFilterCount}
+          page={staffPage}
+          totalPages={staffTotalPages}
+          totalItems={staffTotalItems}
+          onSearchChange={setStaffSearch}
+          onSearchSubmit={handleStaffSearchSubmit}
+          onRoleFilterChange={(role) => {
+            setStaffRoleFilter(role);
+            setStaffPage(1);
+          }}
+          onOpenFilterModal={() => setIsStaffFilterModalOpen(true)}
+          onResetFilters={handleResetStaffFilters}
+          onPageChange={setStaffPage}
+          onSelectStaff={handleOpenStaffDetail}
+          onOpenOfferModal={handleOpenStaffOffer}
+          onOpenHireModal={handleOpenStaffOffer}
+        />
+      ) : (
         <PlayerMarketTable
           players={marketPlayers}
           loading={loading}
@@ -418,97 +371,6 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
           onPageChange={setPage}
           onSelectPlayer={handleOpenDetailModal}
           onOpenOfferModal={handleOpenOfferTab}
-        />
-      )}
-
-      {/* TAB 2: NHÂN VIÊN */}
-      {activeTab === 'staff' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          {/* Sub-tabs Switcher */}
-          <div style={{ display: 'flex', gap: '0.5rem', background: '#f1f5f9', padding: '0.35rem', borderRadius: '10px', width: 'fit-content' }}>
-            <button
-              type="button"
-              onClick={() => setStaffSubTab('market')}
-              style={{
-                padding: '0.45rem 1rem',
-                borderRadius: '8px',
-                border: 'none',
-                fontWeight: 700,
-                fontSize: '0.85rem',
-                cursor: 'pointer',
-                transition: 'all 0.15s ease',
-                background: staffSubTab === 'market' ? '#ffffff' : 'transparent',
-                color: staffSubTab === 'market' ? '#0f172a' : '#64748b',
-                boxShadow: staffSubTab === 'market' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
-              }}
-            >
-              {t('transfers.staff_market_subnav', '🌐 Thị Trường Tuyển Mộ')}
-            </button>
-            <button
-              type="button"
-              onClick={() => setStaffSubTab('my_club')}
-              style={{
-                padding: '0.45rem 1rem',
-                borderRadius: '8px',
-                border: 'none',
-                fontWeight: 700,
-                fontSize: '0.85rem',
-                cursor: 'pointer',
-                transition: 'all 0.15s ease',
-                background: staffSubTab === 'my_club' ? '#ffffff' : 'transparent',
-                color: staffSubTab === 'my_club' ? '#0f172a' : '#64748b',
-                boxShadow: staffSubTab === 'my_club' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
-              }}
-            >
-              {t('transfers.staff_club_subnav', '🏢 Ban Huấn Luyện Của Bạn')}
-            </button>
-          </div>
-
-          {staffSubTab === 'market' ? (
-            <StaffMarketTable
-              staffList={staffList}
-              loading={staffLoading}
-              currentClubId={currentClubId}
-              search={staffSearch}
-              roleFilter={staffRoleFilter}
-              activeFilterCount={staffActiveFilterCount}
-              page={staffPage}
-              totalPages={staffTotalPages}
-              totalItems={staffTotalItems}
-              onSearchChange={setStaffSearch}
-              onSearchSubmit={handleStaffSearchSubmit}
-              onRoleFilterChange={(role) => {
-                setStaffRoleFilter(role);
-                setStaffPage(1);
-              }}
-              onOpenFilterModal={() => setIsStaffFilterModalOpen(true)}
-              onResetFilters={handleResetStaffFilters}
-              onPageChange={setStaffPage}
-              onSelectStaff={handleOpenStaffDetail}
-              onOpenOfferModal={handleOpenStaffOffer}
-              onOpenHireModal={handleOpenStaffOffer}
-            />
-          ) : (
-            <ClubStaffView
-              clubId={currentClubId}
-              cashBalance={cashBalance}
-              onNavigateToMarket={() => setStaffSubTab('market')}
-            />
-          )}
-        </div>
-      )}
-
-      {/* TAB 3: ĐỀ NGHỊ CHUYỂN NHƯỢNG */}
-      {activeTab === 'offers' && (
-        <TransferBidsView
-          incomingOffers={incomingOffers}
-          outgoingOffers={outgoingOffers}
-          onRespondOffer={handleRespondOffer}
-          onCancelOffer={handleCancelOffer}
-          onSelectPlayer={(p) => {
-            setSelectedPlayerForDetail(p);
-            setDetailInitialTab('offer');
-          }}
         />
       )}
 
@@ -564,10 +426,7 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
           initialTab={detailInitialTab}
           onClose={() => setSelectedPlayerForDetail(null)}
           onSelectPlayer={(p) => setSelectedPlayerForDetail(p)}
-          onOfferSuccess={() => {
-            loadOffers();
-            onRefreshFinance();
-          }}
+          onOfferSuccess={onRefreshFinance}
         />
       )}
 
@@ -584,7 +443,6 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
           onSelectStaff={(st) => setSelectedStaffForHire(st)}
           onOfferSuccess={() => {
             loadStaff();
-            loadOffers();
             onRefreshFinance();
           }}
         />

@@ -26,7 +26,7 @@ export const PlayerTransfersTab: React.FC<Props> = ({ detail }) => {
           <tbody>
             {(!detail?.transfers?.history || detail.transfers.history.length === 0) ? (
               <tr>
-                <td colSpan={5} style={{ textAlign: 'center', padding: '24px', color: '#94a3b8' }}>
+                <td colSpan={5} style={{ textAlign: 'center', padding: '24px', color: 'var(--game-dim)' }}>
                   {t('player.no_transfers')}
                 </td>
               </tr>

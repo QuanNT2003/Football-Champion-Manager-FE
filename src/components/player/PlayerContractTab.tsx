@@ -1,3 +1,4 @@
+import { NumberInput } from '../common/NumberInput';
 import React, { useState, useEffect } from 'react';
 import {
   FileText,
@@ -190,9 +191,9 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
 
   if (!contract || contract.status === 'TERMINATED' || contract.status === 'EXPIRED') {
     return (
-      <div style={{ textAlign: 'center', padding: '3.5rem 1.5rem', color: '#64748b' }}>
-        <FileText size={44} color="#94a3b8" style={{ margin: '0 auto 1rem' }} />
-        <h4 style={{ margin: '0 0 0.5rem 0', fontWeight: 800, color: '#334155', fontSize: '1.1rem' }}>
+      <div style={{ textAlign: 'center', padding: '3.5rem 1.5rem', color: 'var(--game-muted)' }}>
+        <FileText size={44} color="var(--game-dim)" style={{ margin: '0 auto 1rem' }} />
+        <h4 style={{ margin: '0 0 0.5rem 0', fontWeight: 800, color: 'var(--game-text)', fontSize: '1.1rem' }}>
           {t('contract.no_active_contract', 'Cầu Thủ Hiện Chưa Có Hợp Đồng Có Hiệu Lực')}
         </h4>
         <p style={{ margin: 0, fontSize: '0.88rem' }}>
@@ -219,8 +220,8 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
       {contract.is_loan_contract && (
         <div
           style={{
-            background: '#eff6ff',
-            border: '1.5px solid #bfdbfe',
+            background: 'var(--game-info-soft)',
+            border: '1.5px solid var(--game-info-line)',
             borderRadius: '12px',
             padding: '1rem 1.25rem',
             display: 'flex',
@@ -235,20 +236,20 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
                 width: 36,
                 height: 36,
                 borderRadius: '50%',
-                background: '#dbeafe',
+                background: 'var(--game-info-soft)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 flexShrink: 0,
               }}
             >
-              <ArrowRightLeft size={20} color="#1d4ed8" />
+              <ArrowRightLeft size={20} color="var(--game-info)" />
             </div>
             <div>
-              <div style={{ fontWeight: 800, color: '#1e40af', fontSize: '0.92rem' }}>
+              <div style={{ fontWeight: 800, color: 'var(--game-info)', fontSize: '0.92rem' }}>
                 {t('contract.loan_banner_title', 'Hợp Đồng Cầu Thủ Cho Mượn')}
               </div>
-              <div style={{ fontSize: '0.82rem', color: '#1d4ed8', marginTop: '2px' }}>
+              <div style={{ fontSize: '0.82rem', color: 'var(--game-info)', marginTop: '2px' }}>
                 {t('contract.loan_banner_desc', 'Cầu thủ thuộc quyền sở hữu của {parentClub}, đang thi đấu cho CLB theo diện cho mượn đến hết Mùa {endSeason}.')
                   .replace('{parentClub}', contract.parent_club_name || t('player_modal.owning_club', 'CLB Chủ Quản'))
                   .replace('{endSeason}', String(endSeason))}
@@ -262,8 +263,8 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
       {isExpiringSoon && (
         <div
           style={{
-            background: '#fffbeb',
-            border: '1.5px solid #fde68a',
+            background: 'var(--game-gold-soft)',
+            border: '1.5px solid var(--game-gold-line)',
             borderRadius: '12px',
             padding: '1rem 1.25rem',
             display: 'flex',
@@ -278,22 +279,22 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
                 width: 36,
                 height: 36,
                 borderRadius: '50%',
-                background: '#fef3c7',
+                background: 'var(--game-gold-soft)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 flexShrink: 0,
               }}
             >
-              <AlertTriangle size={20} color="#d97706" />
+              <AlertTriangle size={20} color="var(--game-gold)" />
             </div>
             <div>
-              <div style={{ fontWeight: 800, color: '#92400e', fontSize: '0.92rem' }}>
+              <div style={{ fontWeight: 800, color: 'var(--game-gold)', fontSize: '0.92rem' }}>
                 {remainingSeasons === 0
                   ? t('contract.expires_this_season', 'Hợp đồng sẽ hết hạn vào cuối mùa giải này!')
                   : t('contract.expires_one_season', 'Hợp đồng chỉ còn 1 mùa giải nữa là hết hạn!')}
               </div>
-              <div style={{ fontSize: '0.8rem', color: '#b45309', marginTop: '2px' }}>
+              <div style={{ fontSize: '0.8rem', color: 'var(--game-gold)', marginTop: '2px' }}>
                 {isOwnClub
                   ? (contract.is_loan_contract
                       ? t('contract.loan_banner_desc', 'Cầu thủ thuộc quyền sở hữu của {parentClub}, đang thi đấu cho CLB theo diện cho mượn đến hết Mùa {endSeason}.')
@@ -311,8 +312,8 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
               className="btn btn-sm btn-primary"
               onClick={onOpenRenewModal}
               style={{
-                background: '#059669',
-                borderColor: '#059669',
+                background: 'var(--game-green-strong)',
+                borderColor: 'var(--game-success)',
                 fontWeight: 700,
                 whiteSpace: 'nowrap',
                 display: 'inline-flex',
@@ -333,26 +334,26 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
         {/* Card 1: Club & Squad Role */}
         <div
           style={{
-            background: '#ffffff',
-            border: '1px solid #e2e8f0',
+            background: 'var(--game-surface)',
+            border: '1px solid var(--game-line)',
             borderRadius: '12px',
             padding: '1.25rem',
             boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-            <Building size={18} color="#0284c7" />
-            <span style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.95rem' }}>
+            <Building size={18} color="var(--game-info)" />
+            <span style={{ fontWeight: 800, color: 'var(--game-ink)', fontSize: '0.95rem' }}>
               {t('contract.club_role_section', 'Đơn Vị Quản Lý & Vai Trò')}
             </span>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '0.85rem', color: '#64748b' }}>
+              <span style={{ fontSize: '0.85rem', color: 'var(--game-muted)' }}>
                 {contract.is_loan_contract ? t('contract.borrowing_club_label', 'CLB Mượn:') : t('contract.club_label', 'Câu Lạc Bộ:')}
               </span>
-              <span style={{ fontWeight: 700, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+              <span style={{ fontWeight: 700, color: 'var(--game-ink)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                 {clubLogo && <img src={clubLogo} alt="" style={{ width: 18, height: 18, objectFit: 'contain' }} />}
                 <span>{clubName}</span>
               </span>
@@ -360,8 +361,8 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
 
             {contract.is_loan_contract && contract.parent_club_name && (
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '0.85rem', color: '#64748b' }}>{t('contract.parent_club_label', 'CLB Chủ Quản (Gốc):')}</span>
-                <span style={{ fontWeight: 700, color: '#0369a1', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <span style={{ fontSize: '0.85rem', color: 'var(--game-muted)' }}>{t('contract.parent_club_label', 'CLB Chủ Quản (Gốc):')}</span>
+                <span style={{ fontWeight: 700, color: 'var(--game-info)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                   {contract.parent_club_logo && <img src={contract.parent_club_logo} alt="" style={{ width: 18, height: 18, objectFit: 'contain' }} />}
                   <span>{contract.parent_club_name}</span>
                 </span>
@@ -369,15 +370,15 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
             )}
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '0.85rem', color: '#64748b' }}>{t('contract.status_label', 'Trạng Thái:')}</span>
+              <span style={{ fontSize: '0.85rem', color: 'var(--game-muted)' }}>{t('contract.status_label', 'Trạng Thái:')}</span>
               <span
                 style={{
                   fontSize: '0.78rem',
                   fontWeight: 800,
                   padding: '2px 8px',
                   borderRadius: '6px',
-                  background: isExpiringSoon ? '#fef3c7' : '#dcfce7',
-                  color: isExpiringSoon ? '#92400e' : '#15803d',
+                  background: isExpiringSoon ? 'var(--game-gold-soft)' : 'var(--game-accent-soft)',
+                  color: isExpiringSoon ? 'var(--game-gold)' : 'var(--game-accent)',
                 }}
               >
                 {isExpiringSoon ? t('contract.expiring_soon_status', 'Sắp Hết Hạn') : t('contract.active_status', 'Đang Hiệu Lực')}
@@ -385,15 +386,15 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '0.85rem', color: '#64748b' }}>{t('contract.squad_role_label', 'Vai Trò Đội Hình:')}</span>
-              <span style={{ fontWeight: 700, color: '#0f172a', fontSize: '0.88rem' }}>
+              <span style={{ fontSize: '0.85rem', color: 'var(--game-muted)' }}>{t('contract.squad_role_label', 'Vai Trò Đội Hình:')}</span>
+              <span style={{ fontWeight: 700, color: 'var(--game-ink)', fontSize: '0.88rem' }}>
                 {contract.squad_role || 'FIRST_TEAM'}
               </span>
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '0.85rem', color: '#64748b' }}>{t('contract.loan_type_label', 'Hình Thức:')}</span>
-              <span style={{ fontWeight: 700, color: contract.is_loan_contract ? '#b45309' : '#334155', fontSize: '0.88rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <span style={{ fontSize: '0.85rem', color: 'var(--game-muted)' }}>{t('contract.loan_type_label', 'Hình Thức:')}</span>
+              <span style={{ fontWeight: 700, color: contract.is_loan_contract ? 'var(--game-gold)' : 'var(--game-text)', fontSize: '0.88rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
                 {contract.is_loan_contract ? `🤝 ${t('contract.loan_contract', 'Hợp Đồng Cho Mượn')}` : t('contract.official_contract', 'Hợp Đồng Chính Thức')}
               </span>
             </div>
@@ -403,38 +404,38 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
         {/* Card 2: Financial Terms */}
         <div
           style={{
-            background: '#ffffff',
-            border: '1px solid #e2e8f0',
+            background: 'var(--game-surface)',
+            border: '1px solid var(--game-line)',
             borderRadius: '12px',
             padding: '1.25rem',
             boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-            <DollarSign size={18} color="#d97706" />
-            <span style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.95rem' }}>
+            <DollarSign size={18} color="var(--game-gold)" />
+            <span style={{ fontWeight: 800, color: 'var(--game-ink)', fontSize: '0.95rem' }}>
               {t('contract.financial_terms_section', 'Đãi Ngộ & Điều Khoản')}
             </span>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '0.85rem', color: '#64748b' }}>{t('contract.weekly_wage_label', 'Mức Lương Tuần:')}</span>
-              <span style={{ fontWeight: 800, color: '#d97706', fontSize: '1.05rem' }}>
+              <span style={{ fontSize: '0.85rem', color: 'var(--game-muted)' }}>{t('contract.weekly_wage_label', 'Mức Lương Tuần:')}</span>
+              <span style={{ fontWeight: 800, color: 'var(--game-gold)', fontSize: '1.05rem' }}>
                 {formatCurrency(wage)} / {t('common.week', 'tuần')}
               </span>
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '0.85rem', color: '#64748b' }}>{t('contract.release_clause_label', 'Phí Phá Vỡ Hợp Đồng:')}</span>
-              <span style={{ fontWeight: 700, color: contract.release_clause && contract.release_clause > 0 ? '#059669' : '#64748b', fontSize: '0.88rem' }}>
+              <span style={{ fontSize: '0.85rem', color: 'var(--game-muted)' }}>{t('contract.release_clause_label', 'Phí Phá Vỡ Hợp Đồng:')}</span>
+              <span style={{ fontWeight: 700, color: contract.release_clause && contract.release_clause > 0 ? 'var(--game-success)' : 'var(--game-muted)', fontSize: '0.88rem' }}>
                 {contract.release_clause && contract.release_clause > 0 ? formatCurrency(contract.release_clause) : t('common.none', 'Không có')}
               </span>
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '0.85rem', color: '#64748b' }}>{t('contract.signing_bonus_label', 'Thưởng Ký HĐ:')}</span>
-              <span style={{ fontWeight: 700, color: contract.signing_bonus && contract.signing_bonus > 0 ? '#0284c7' : '#64748b', fontSize: '0.88rem' }}>
+              <span style={{ fontSize: '0.85rem', color: 'var(--game-muted)' }}>{t('contract.signing_bonus_label', 'Thưởng Ký HĐ:')}</span>
+              <span style={{ fontWeight: 700, color: contract.signing_bonus && contract.signing_bonus > 0 ? 'var(--game-info)' : 'var(--game-muted)', fontSize: '0.88rem' }}>
                 {contract.signing_bonus && contract.signing_bonus > 0 ? formatCurrency(contract.signing_bonus) : t('common.none', 'Không có')}
               </span>
             </div>
@@ -444,8 +445,8 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
         {/* Card 3: Timeline & Duration */}
         <div
           style={{
-            background: '#ffffff',
-            border: '1px solid #e2e8f0',
+            background: 'var(--game-surface)',
+            border: '1px solid var(--game-line)',
             borderRadius: '12px',
             padding: '1.25rem',
             boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
@@ -453,39 +454,39 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-            <Calendar size={18} color="#059669" />
-            <span style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.95rem' }}>
+            <Calendar size={18} color="var(--game-success)" />
+            <span style={{ fontWeight: 800, color: 'var(--game-ink)', fontSize: '0.95rem' }}>
               {t('contract.timeline_section', 'Thời Hạn & Lịch Trình Mùa Giải')}
             </span>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
-            <div style={{ background: '#f8fafc', padding: '0.85rem', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
-              <div style={{ fontSize: '0.75rem', color: '#64748b' }}>{t('contract.start_season_label', 'Mùa giải bắt đầu')}</div>
-              <div style={{ fontSize: '1rem', fontWeight: 800, color: '#334155', marginTop: '2px' }}>
+            <div style={{ background: 'var(--game-input)', padding: '0.85rem', borderRadius: '8px', border: '1px solid var(--game-line)' }}>
+              <div style={{ fontSize: '0.75rem', color: 'var(--game-muted)' }}>{t('contract.start_season_label', 'Mùa giải bắt đầu')}</div>
+              <div style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--game-text)', marginTop: '2px' }}>
                 {t('contract.season_num', 'Mùa {num}').replace('{num}', String(contract.start_season_id || 1))}
               </div>
-              <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '2px' }}>
+              <div style={{ fontSize: '0.75rem', color: 'var(--game-dim)', marginTop: '2px' }}>
                 {t('common.date', 'Ngày')} {contract.start_season_day || 1}
               </div>
             </div>
 
-            <div style={{ background: '#f8fafc', padding: '0.85rem', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
-              <div style={{ fontSize: '0.75rem', color: '#64748b' }}>{t('contract.end_season_label', 'Mùa giải hết hạn')}</div>
-              <div style={{ fontSize: '1rem', fontWeight: 800, color: isExpiringSoon ? '#b45309' : '#334155', marginTop: '2px' }}>
+            <div style={{ background: 'var(--game-input)', padding: '0.85rem', borderRadius: '8px', border: '1px solid var(--game-line)' }}>
+              <div style={{ fontSize: '0.75rem', color: 'var(--game-muted)' }}>{t('contract.end_season_label', 'Mùa giải hết hạn')}</div>
+              <div style={{ fontSize: '1rem', fontWeight: 800, color: isExpiringSoon ? 'var(--game-gold)' : 'var(--game-text)', marginTop: '2px' }}>
                 {t('contract.season_num', 'Mùa {num}').replace('{num}', String(endSeason))}
               </div>
-              <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '2px' }}>
+              <div style={{ fontSize: '0.75rem', color: 'var(--game-dim)', marginTop: '2px' }}>
                 {t('common.date', 'Ngày')} {contract.end_season_day || 36}
               </div>
             </div>
 
-            <div style={{ background: isExpiringSoon ? '#fef3c7' : '#ecfdf5', padding: '0.85rem', borderRadius: '8px', border: isExpiringSoon ? '1px solid #fde68a' : '1px solid #a7f3d0' }}>
-              <div style={{ fontSize: '0.75rem', color: isExpiringSoon ? '#92400e' : '#047857' }}>{t('contract.remaining_label', 'Thời gian còn lại')}</div>
-              <div style={{ fontSize: '1.25rem', fontWeight: 900, color: isExpiringSoon ? '#b45309' : '#065f46', marginTop: '2px' }}>
+            <div style={{ background: isExpiringSoon ? 'var(--game-gold-soft)' : 'var(--game-accent-soft)', padding: '0.85rem', borderRadius: '8px', border: isExpiringSoon ? '1px solid var(--game-gold-line)' : '1px solid var(--game-green-line)' }}>
+              <div style={{ fontSize: '0.75rem', color: isExpiringSoon ? 'var(--game-gold)' : 'var(--game-success)' }}>{t('contract.remaining_label', 'Thời gian còn lại')}</div>
+              <div style={{ fontSize: '1.25rem', fontWeight: 900, color: isExpiringSoon ? 'var(--game-gold)' : 'var(--game-success)', marginTop: '2px' }}>
                 {remainingSeasons} {t('contract.season_unit', 'mùa')}
               </div>
-              <div style={{ fontSize: '0.75rem', color: isExpiringSoon ? '#b45309' : '#047857', marginTop: '2px' }}>
+              <div style={{ fontSize: '0.75rem', color: isExpiringSoon ? 'var(--game-gold)' : 'var(--game-success)', marginTop: '2px' }}>
                 {remainingSeasons === 0
                   ? t('contract.expires_end_of_current', 'Đáo hạn cuối mùa này')
                   : t('contract.active_future', 'Có hiệu lực')}
@@ -499,8 +500,8 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
       {isOwnClub && (contract.is_loan_contract ? (
         <div
           style={{
-            background: '#f8fafc',
-            border: '1.5px dashed #cbd5e1',
+            background: 'var(--game-input)',
+            border: '1.5px dashed var(--game-line-strong)',
             borderRadius: '12px',
             padding: '1.25rem',
             display: 'flex',
@@ -514,22 +515,22 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
               width: 40,
               height: 40,
               borderRadius: '50%',
-              background: '#f1f5f9',
+              background: 'var(--game-raised)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               flexShrink: 0,
             }}
           >
-            <ShieldAlert size={22} color="#64748b" />
+            <ShieldAlert size={22} color="var(--game-muted)" />
           </div>
           <div>
-            <div style={{ fontWeight: 800, color: '#334155', fontSize: '0.92rem' }}>
+            <div style={{ fontWeight: 800, color: 'var(--game-text)', fontSize: '0.92rem' }}>
               {t('contract.loan_no_transfer_market', 'Cầu thủ đang thi đấu theo diện cho mượn. CLB mượn không có quyền niêm yết bán hoặc cho mượn tiếp.')}
             </div>
-            <div style={{ fontSize: '0.8rem', color: '#64748b', marginTop: '3px' }}>
+            <div style={{ fontSize: '0.8rem', color: 'var(--game-muted)', marginTop: '3px' }}>
               {t('contract.parent_club_label', 'CLB Chủ Quản (Gốc):')}{' '}
-              <strong style={{ color: '#0369a1' }}>
+              <strong style={{ color: 'var(--game-info)' }}>
                 {contract.parent_club_name || t('player_modal.owning_club', 'CLB Chủ Quản')}
               </strong>
             </div>
@@ -538,8 +539,8 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
       ) : (
         <div
           style={{
-            background: '#ffffff',
-            border: '1px solid #e2e8f0',
+            background: 'var(--game-surface)',
+            border: '1px solid var(--game-line)',
             borderRadius: '12px',
             padding: '1.25rem',
             display: 'flex',
@@ -550,12 +551,12 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <ShoppingCart size={18} color="#2563eb" />
+              <ShoppingCart size={18} color="var(--game-info)" />
               <div>
-                <span style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.95rem' }}>
+                <span style={{ fontWeight: 800, color: 'var(--game-ink)', fontSize: '0.95rem' }}>
                   {t('contract.market_listing_title', 'Trạng Thái Thị Trường Chuyển Nhượng')}
                 </span>
-                <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '1px' }}>
+                <div style={{ fontSize: '0.78rem', color: 'var(--game-muted)', marginTop: '1px' }}>
                   {t('contract.market_listing_desc', 'Quản lý việc niêm yết bán hoặc cho mượn cầu thủ trên Transfer Market')}
                 </div>
               </div>
@@ -571,9 +572,9 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
                     gap: '5px',
                     padding: '4px 10px',
                     borderRadius: '8px',
-                    background: '#eff6ff',
-                    border: '1px solid #bfdbfe',
-                    color: '#1d4ed8',
+                    background: 'var(--game-info-soft)',
+                    border: '1px solid var(--game-info-line)',
+                    color: 'var(--game-info)',
                     fontWeight: 800,
                     fontSize: '0.82rem',
                   }}
@@ -581,7 +582,7 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
                   <Tag size={13} />
                   <span>{t('contract.status_transfer_listed', 'Đang Rao Bán')}</span>
                   {currentAskingPrice > 0 && (
-                    <span style={{ color: '#059669', fontWeight: 900, marginLeft: '4px' }}>
+                    <span style={{ color: 'var(--game-success)', fontWeight: 900, marginLeft: '4px' }}>
                       (€{currentAskingPrice.toLocaleString()})
                     </span>
                   )}
@@ -594,9 +595,9 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
                     gap: '5px',
                     padding: '4px 10px',
                     borderRadius: '8px',
-                    background: '#fefce8',
-                    border: '1px solid #fef08a',
-                    color: '#a16207',
+                    background: 'var(--game-gold-soft)',
+                    border: '1px solid var(--game-gold-line)',
+                    color: 'var(--game-gold)',
                     fontWeight: 800,
                     fontSize: '0.82rem',
                   }}
@@ -612,9 +613,9 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
                     gap: '5px',
                     padding: '4px 10px',
                     borderRadius: '8px',
-                    background: '#f8fafc',
-                    border: '1px solid #e2e8f0',
-                    color: '#64748b',
+                    background: 'var(--game-input)',
+                    border: '1px solid var(--game-line)',
+                    color: 'var(--game-muted)',
                     fontWeight: 700,
                     fontSize: '0.82rem',
                   }}
@@ -631,23 +632,23 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              background: '#f8fafc',
+              background: 'var(--game-input)',
               padding: '0.75rem 1rem',
               borderRadius: '8px',
-              border: '1px solid #f1f5f9',
+              border: '1px solid var(--game-line)',
               fontSize: '0.85rem',
               flexWrap: 'wrap',
               gap: '0.5rem',
             }}
           >
             <div>
-              <span style={{ color: '#64748b' }}>{t('contract.market_val_label', 'Định giá thị trường:')}</span>{' '}
-              <strong style={{ color: '#0f172a' }}>€{marketVal.toLocaleString()}</strong>
+              <span style={{ color: 'var(--game-muted)' }}>{t('contract.market_val_label', 'Định giá thị trường:')}</span>{' '}
+              <strong style={{ color: 'var(--game-ink)' }}>€{marketVal.toLocaleString()}</strong>
             </div>
             {isTransferListed && currentAskingPrice > 0 && (
               <div>
-                <span style={{ color: '#64748b' }}>{t('contract.asking_price_label', 'Mức phí tối thiểu yêu cầu (Asking Price):')}</span>{' '}
-                <strong style={{ color: '#15803d' }}>€{currentAskingPrice.toLocaleString()}</strong>
+                <span style={{ color: 'var(--game-muted)' }}>{t('contract.asking_price_label', 'Mức phí tối thiểu yêu cầu (Asking Price):')}</span>{' '}
+                <strong style={{ color: 'var(--game-accent)' }}>€{currentAskingPrice.toLocaleString()}</strong>
               </div>
             )}
           </div>
@@ -659,8 +660,8 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
               className="btn btn-sm btn-primary"
               onClick={() => openListingModal('TRANSFER')}
               style={{
-                background: isTransferListed ? '#0284c7' : '#2563eb',
-                borderColor: isTransferListed ? '#0284c7' : '#2563eb',
+                background: isTransferListed ? 'var(--game-info-strong)' : 'var(--game-info-strong)',
+                borderColor: isTransferListed ? 'var(--game-info)' : 'var(--game-info)',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.4rem',
@@ -676,9 +677,9 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
               className="btn btn-sm btn-outline"
               onClick={() => openListingModal('LOAN')}
               style={{
-                borderColor: '#eab308',
-                color: isLoanListed ? '#854d0e' : '#a16207',
-                background: isLoanListed ? '#fef9c3' : 'transparent',
+                borderColor: 'var(--game-gold)',
+                color: isLoanListed ? 'var(--game-gold)' : 'var(--game-gold)',
+                background: isLoanListed ? 'var(--game-gold-soft)' : 'transparent',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.4rem',
@@ -696,8 +697,8 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
                 disabled={updatingListing}
                 onClick={handleRemoveListing}
                 style={{
-                  borderColor: '#cbd5e1',
-                  color: '#dc2626',
+                  borderColor: 'var(--game-line-strong)',
+                  color: 'var(--game-danger)',
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.4rem',
@@ -717,8 +718,8 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
       {isOwnClub && (
         <div
           style={{
-            background: '#ffffff',
-            border: '1px solid #e2e8f0',
+            background: 'var(--game-surface)',
+            border: '1px solid var(--game-line)',
             borderRadius: '12px',
             padding: '1.25rem',
             display: 'flex',
@@ -729,12 +730,12 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
           }}
         >
           <div>
-            <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.95rem' }}>
+            <div style={{ fontWeight: 800, color: 'var(--game-ink)', fontSize: '0.95rem' }}>
               {contract.is_loan_contract
                 ? t('contract.terminate_loan_title', 'Chấm Dứt Mượn / Trả Về CLB Gốc')
                 : t('contract.manage_actions_title', 'Thao Tác Hợp Đồng')}
             </div>
-            <div style={{ fontSize: '0.8rem', color: '#64748b', marginTop: '2px' }}>
+            <div style={{ fontSize: '0.8rem', color: 'var(--game-muted)', marginTop: '2px' }}>
               {contract.is_loan_contract
                 ? t('contract.terminate_loan_note', 'Chấm dứt mượn trước hạn sẽ hoàn trả cầu thủ về CLB chủ quản gốc.')
                 : isExpiringSoon
@@ -751,8 +752,6 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
                 className="btn btn-primary"
                 onClick={onOpenRenewModal}
                 style={{
-                  background: '#059669',
-                  borderColor: '#059669',
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.4rem',
@@ -770,9 +769,9 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
               className="btn btn-danger"
               onClick={onOpenTerminateModal}
               style={{
-                background: contract.is_loan_contract ? '#ea580c' : '#dc2626',
-                borderColor: contract.is_loan_contract ? '#ea580c' : '#dc2626',
-                color: '#ffffff',
+                background: contract.is_loan_contract ? 'var(--game-orange-strong)' : 'var(--game-danger-strong)',
+                borderColor: contract.is_loan_contract ? 'var(--game-orange)' : 'var(--game-danger)',
+                color: 'var(--game-on-color)',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.4rem',
@@ -798,7 +797,7 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(15, 23, 42, 0.65)',
+            background: 'var(--game-scrim)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -810,7 +809,7 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
             className="modal-content"
             onClick={(e) => e.stopPropagation()}
             style={{
-              background: '#ffffff',
+              background: 'var(--game-surface)',
               borderRadius: '16px',
               padding: '1.5rem',
               maxWidth: '480px',
@@ -822,14 +821,14 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <ShoppingCart size={22} className="text-primary" />
-                <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: '#0f172a' }}>
+                <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: 'var(--game-ink)' }}>
                   {t('contract.listing_modal_title', 'Niêm Yết Cầu Thủ Lên Thị Trường')}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => !updatingListing && setShowListingModal(false)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#94a3b8' }}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--game-dim)' }}
               >
                 <X size={20} />
               </button>
@@ -841,9 +840,9 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
                 style={{
                   padding: '0.75rem 1rem',
                   borderRadius: '8px',
-                  background: '#f0fdf4',
-                  border: '1px solid #86efac',
-                  color: '#15803d',
+                  background: 'var(--game-accent-soft)',
+                  border: '1px solid var(--game-green-line)',
+                  color: 'var(--game-accent)',
                   fontSize: '0.88rem',
                   fontWeight: 600,
                   marginBottom: '1rem',
@@ -857,9 +856,9 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
                 style={{
                   padding: '0.75rem 1rem',
                   borderRadius: '8px',
-                  background: '#fef2f2',
-                  border: '1px solid #fca5a5',
-                  color: '#b91c1c',
+                  background: 'var(--game-danger-soft)',
+                  border: '1px solid var(--game-danger-line)',
+                  color: 'var(--game-danger)',
                   fontSize: '0.88rem',
                   fontWeight: 600,
                   marginBottom: '1rem',
@@ -871,7 +870,7 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
 
             {/* Chọn Chế Độ Niêm Yết */}
             <div style={{ marginBottom: '1.25rem' }}>
-              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#334155', marginBottom: '0.5rem' }}>
+              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: 'var(--game-text)', marginBottom: '0.5rem' }}>
                 {t('contract.choose_listing_type', 'Chọn hình thức niêm yết:')}
               </label>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
@@ -881,9 +880,9 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
                   style={{
                     padding: '0.75rem',
                     borderRadius: '8px',
-                    border: listingMode === 'TRANSFER' ? '2px solid #2563eb' : '1px solid #cbd5e1',
-                    background: listingMode === 'TRANSFER' ? '#eff6ff' : '#ffffff',
-                    color: listingMode === 'TRANSFER' ? '#1d4ed8' : '#475569',
+                    border: listingMode === 'TRANSFER' ? '2px solid var(--game-info)' : '1px solid var(--game-line-strong)',
+                    background: listingMode === 'TRANSFER' ? 'var(--game-info-soft)' : 'var(--game-surface)',
+                    color: listingMode === 'TRANSFER' ? 'var(--game-info)' : 'var(--game-text)',
                     fontWeight: 800,
                     fontSize: '0.88rem',
                     cursor: 'pointer',
@@ -903,9 +902,9 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
                   style={{
                     padding: '0.75rem',
                     borderRadius: '8px',
-                    border: listingMode === 'LOAN' ? '2px solid #eab308' : '1px solid #cbd5e1',
-                    background: listingMode === 'LOAN' ? '#fefce8' : '#ffffff',
-                    color: listingMode === 'LOAN' ? '#a16207' : '#475569',
+                    border: listingMode === 'LOAN' ? '2px solid var(--game-gold)' : '1px solid var(--game-line-strong)',
+                    background: listingMode === 'LOAN' ? 'var(--game-gold-soft)' : 'var(--game-surface)',
+                    color: listingMode === 'LOAN' ? 'var(--game-gold)' : 'var(--game-text)',
                     fontWeight: 800,
                     fontSize: '0.88rem',
                     cursor: 'pointer',
@@ -925,34 +924,22 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
             {listingMode === 'TRANSFER' && (
               <div style={{ marginBottom: '1.5rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
-                  <label style={{ fontSize: '0.85rem', fontWeight: 700, color: '#334155' }}>
+                  <label style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--game-text)' }}>
                     {t('contract.asking_price_input_label', 'Mức phí chuyển nhượng tối thiểu (Asking Price €):')}
                   </label>
-                  <span style={{ fontSize: '0.78rem', color: '#64748b' }}>
+                  <span style={{ fontSize: '0.78rem', color: 'var(--game-muted)' }}>
                     {t('contract.valuation_label', 'Định giá:')} <strong>€{marketVal.toLocaleString()}</strong>
                   </span>
                 </div>
 
-                <div style={{ position: 'relative' }}>
-                  <input
-                    type="number"
-                    min={0}
-                    step={100000}
-                    value={inputAskingPrice || ''}
-                    onChange={(e) => setInputAskingPrice(Math.max(0, Number(e.target.value)))}
-                    className="input-text"
-                    style={{
-                      width: '100%',
-                      padding: '0.65rem 1rem',
-                      fontSize: '1.05rem',
-                      fontWeight: 800,
-                      color: '#059669',
-                    }}
-                  />
-                  <span style={{ position: 'absolute', right: 12, top: 10, fontSize: '0.85rem', color: '#94a3b8', fontWeight: 700 }}>
-                    €{(inputAskingPrice / 1000000).toFixed(2)}M
-                  </span>
-                </div>
+                <NumberInput
+                  min={0}
+                  step={100000}
+                  value={inputAskingPrice || ''}
+                  onChange={(e) => setInputAskingPrice(Math.max(0, Number(e.target.value)))}
+                  aria-label={t('contract.asking_price_input_label', 'Mức phí chuyển nhượng tối thiểu (Asking Price €):')}
+                  suffix={<>€{(inputAskingPrice / 1000000).toFixed(2)}M</>}
+                />
 
                 {/* Các nút chọn nhanh mức giá */}
                 <div style={{ display: 'flex', gap: '0.4rem', marginTop: '0.5rem', flexWrap: 'wrap' }}>
@@ -985,7 +972,7 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
                     +50%: €{Math.round(marketVal * 1.5 / 1000000 * 10) / 10}M
                   </button>
                 </div>
-                <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '0.4rem' }}>
+                <div style={{ fontSize: '0.75rem', color: 'var(--game-muted)', marginTop: '0.4rem' }}>
                   {t('contract.asking_price_hint', '💡 Các CLB khác trên thị trường sẽ không thể đưa ra lời đề nghị thấp hơn mức phí tối thiểu này.')}
                 </div>
               </div>
@@ -995,13 +982,13 @@ export const PlayerContractTab: React.FC<PlayerContractTabProps> = ({
             {listingMode === 'LOAN' && (
               <div
                 style={{
-                  background: '#fefce8',
-                  border: '1px solid #fef08a',
+                  background: 'var(--game-gold-soft)',
+                  border: '1px solid var(--game-gold-line)',
                   borderRadius: '8px',
                   padding: '1rem',
                   marginBottom: '1.5rem',
                   fontSize: '0.85rem',
-                  color: '#854d0e',
+                  color: 'var(--game-gold)',
                 }}
               >
                 {t('contract.loan_listing_note', 'Cầu thủ sẽ được gắn thẻ sẵn sàng cho mượn. CLB mượn sẽ chi trả toàn bộ hoặc một phần tiền lương thi đấu cho cầu thủ.')}

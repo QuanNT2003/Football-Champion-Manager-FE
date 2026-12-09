@@ -1,9 +1,11 @@
-import { MatchDetailView } from './components/MatchDetailView';
-import React, { useState, useEffect, useCallback } from 'react';
-import { Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
+const MatchDetailView = lazy(() => import('./components/MatchDetailView').then(module => ({ default: module.MatchDetailView })));
+import { useState, useEffect, useCallback, lazy } from 'react';
+import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import { Club, Player, TimelineData, User } from './types';
 import { clubsApi } from './services/clubs.service';
 import { playersApi } from './services/players.service';
+import { PLAYER_PROFILE_UPDATED, type PlayerEditResult } from './services/player-edit.service';
+import { CLUB_BALANCE_UPDATED, type ClubBalanceUpdate } from './utils/financeEvents';
 import { gameWorldApi } from './services/gameWorld.service';
 import { authApi } from './services/auth.service';
 
@@ -11,27 +13,30 @@ import { GameLayout } from './layouts/GameLayout';
 import { AuthScreen } from './components/AuthScreen';
 import { ClubOnboardingScreen } from './components/ClubOnboardingScreen';
 import { DashboardView } from './components/DashboardView';
-import { AcademyView } from './components/AcademyView';
-import { SquadView } from './components/SquadView';
-import { TacticsView } from './components/TacticsView';
-import { MatchCenterView } from './components/MatchCenterView';
-import { TransfersView } from './components/TransfersView';
-import { FacilitiesView } from './components/FacilitiesView';
-import { FinancesView } from './components/FinancesView';
-import { TrainingView } from './components/TrainingView';
-import { LeagueView } from './components/standings/LeagueView';
-import { KnockoutCupView } from './components/standings/KnockoutCupView';
-import { GroupKnockoutView } from './components/standings/GroupKnockoutView';
-import { TrophiesView } from './components/trophies';
-import { ClubStaffView } from './components/ClubStaffView';
-import { ClubDetailView } from './components/ClubDetailView';
 import { Loader2 } from 'lucide-react';
-import { useTranslation } from './i18n/I18nContext';
+import { useTranslation } from './i18n';
+
+const AcademyView = lazy(() => import('./components/AcademyView').then(module => ({ default: module.AcademyView })));
+const SquadView = lazy(() => import('./components/SquadView').then(module => ({ default: module.SquadView })));
+const TacticsView = lazy(() => import('./components/TacticsView').then(module => ({ default: module.TacticsView })));
+const MatchCenterView = lazy(() => import('./components/MatchCenterView').then(module => ({ default: module.MatchCenterView })));
+const TransfersView = lazy(() => import('./components/TransfersView').then(module => ({ default: module.TransfersView })));
+const ClubTransfersView = lazy(() => import('./components/transfers/ClubTransfersView').then(module => ({ default: module.ClubTransfersView })));
+const FacilitiesView = lazy(() => import('./components/FacilitiesView').then(module => ({ default: module.FacilitiesView })));
+const FinancesView = lazy(() => import('./components/FinancesView').then(module => ({ default: module.FinancesView })));
+const WalletView = lazy(() => import('./components/WalletView').then(module => ({ default: module.WalletView })));
+const TrainingView = lazy(() => import('./components/TrainingView').then(module => ({ default: module.TrainingView })));
+const LeagueView = lazy(() => import('./components/standings/LeagueView').then(module => ({ default: module.LeagueView })));
+const KnockoutCupView = lazy(() => import('./components/standings/KnockoutCupView').then(module => ({ default: module.KnockoutCupView })));
+const GroupKnockoutView = lazy(() => import('./components/standings/GroupKnockoutView').then(module => ({ default: module.GroupKnockoutView })));
+const TrophiesView = lazy(() => import('./components/trophies').then(module => ({ default: module.TrophiesView })));
+const ClubStaffView = lazy(() => import('./components/ClubStaffView').then(module => ({ default: module.ClubStaffView })));
+const ClubDetailView = lazy(() => import('./components/ClubDetailView').then(module => ({ default: module.ClubDetailView })));
 
 export function App() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const location = useLocation();
+
 
   const [isLoading, setIsLoading] = useState(true);
   const [user, setUser] = useState<User | null>(() => authApi.getCurrentUser());
@@ -40,6 +45,28 @@ export function App() {
   const [players, setPlayers] = useState<Player[]>([]);
   const [selectedPlayer, setSelectedPlayer] = useState<Player | null>(null);
   const [globalNotification, setGlobalNotification] = useState<string | null>(null);
+
+  useEffect(() => {
+    const updateBalances = (event: Event) => {
+      const balance = (event as CustomEvent<ClubBalanceUpdate>).detail;
+      setClub(current => current?.id === balance.clubId ? {
+        ...current,
+        finances: current.finances ? { cash: balance.cash, gold: balance.gold } : current.finances,
+        financial_accounts: current.financial_accounts?.map(account => ({ ...account, cash_balance: balance.cash, gold_balance: balance.gold })),
+      } : current);
+    };
+    const updateGold = (event: Event) => {
+      const result = (event as CustomEvent<PlayerEditResult>).detail;
+      setClub(current => current?.id === result.player.club_id ? {
+        ...current,
+        finances: current.finances ? { ...current.finances, gold: result.gold } : current.finances,
+        financial_accounts: current.financial_accounts?.map(account => ({ ...account, gold_balance: result.gold })),
+      } : current);
+    };
+    window.addEventListener(PLAYER_PROFILE_UPDATED, updateGold);
+    window.addEventListener(CLUB_BALANCE_UPDATED, updateBalances);
+    return () => { window.removeEventListener(PLAYER_PROFILE_UPDATED, updateGold); window.removeEventListener(CLUB_BALANCE_UPDATED, updateBalances); };
+  }, []);
 
   const loadClubSquad = async (clubId: string) => {
     try {
@@ -110,6 +137,8 @@ export function App() {
     setUser(null);
     setClub(null);
     setPlayers([]);
+    setSelectedPlayer(null);
+    setTimeline(null);
     navigate('/login');
   };
 
@@ -125,6 +154,7 @@ export function App() {
     try {
       const updated = await clubsApi.getClubById(club.id);
       setClub(updated);
+      localStorage.setItem('fc_club', JSON.stringify(updated));
       loadClubSquad(club.id);
     } catch (err) {
       console.error('Failed to refresh club:', err);
@@ -133,14 +163,18 @@ export function App() {
 
   const handleUpgradeFacility = async (facilityId: string) => {
     if (!club) return;
-    try {
-      await clubsApi.upgradeFacility(club.id, facilityId);
-      setGlobalNotification(t('app.upgrade_success', 'Cơ sở vật chất đã bắt đầu nâng cấp thành công!'));
-      refreshClubData();
-      setTimeout(() => setGlobalNotification(null), 3500);
-    } catch (err: any) {
-      alert(err.response?.data?.message || t('app.upgrade_failed', 'Nâng cấp thất bại, kiểm tra số dư'));
-    }
+    await clubsApi.upgradeFacility(club.id, facilityId);
+    setGlobalNotification(t('app.upgrade_success', 'Cơ sở vật chất đã bắt đầu nâng cấp thành công!'));
+    await refreshClubData();
+    setTimeout(() => setGlobalNotification(null), 3500);
+  };
+
+  const handleUpgradeStadium = async () => {
+    if (!club) return;
+    await clubsApi.upgradeStadium(club.id);
+    setGlobalNotification(t('facilities.stadium_started'));
+    await refreshClubData();
+    setTimeout(() => setGlobalNotification(null), 3500);
   };
 
   const handleUpdateTransferListing = async (
@@ -159,7 +193,6 @@ export function App() {
     }
   };
 
-  // Sleek Gaming HUD Loading Screen
   if (isLoading) {
     return (
       <div className="app-loading-screen-hud">
@@ -239,9 +272,6 @@ export function App() {
               selectedPlayer={selectedPlayer}
               globalNotification={globalNotification}
               onLogout={handleLogout}
-              onUpgradeFacility={handleUpgradeFacility}
-              onUpdateTransferListing={handleUpdateTransferListing}
-              refreshClubData={refreshClubData}
               loadClubSquad={loadClubSquad}
               setSelectedPlayer={setSelectedPlayer}
             />
@@ -252,21 +282,16 @@ export function App() {
         <Route
           path="/dashboard"
           element={
-            <DashboardView
-              club={club}
-              timeline={timeline}
-              onMatchSimulated={refreshClubData}
-              onUpgradeFacility={handleUpgradeFacility}
-            />
+            club && <DashboardView club={club} squadCount={players.length} onMatchSimulated={refreshClubData} />
           }
         />
         <Route
           path="/squad"
           element={
             <SquadView
+              onUpdateTransferListing={handleUpdateTransferListing}
               players={players}
               onSelectPlayer={setSelectedPlayer}
-              onUpdateTransferListing={handleUpdateTransferListing}
               onRefreshSquad={() => club && loadClubSquad(club.id)}
             />
           }
@@ -281,7 +306,7 @@ export function App() {
             <ClubStaffView
               clubId={club?.id || '1'}
               cashBalance={cashBalance}
-              onNavigateToMarket={() => navigate('/transfers')}
+              onNavigateToMarket={() => navigate('/transfers?tab=staff')}
             />
           }
         />
@@ -312,7 +337,18 @@ export function App() {
               currentClubId={club?.id || '1'}
               cashBalance={cashBalance}
               onRefreshFinance={refreshClubData}
-              onSelectPlayer={setSelectedPlayer}
+            />
+          }
+        />
+        <Route
+          path="/club/transfers"
+          element={
+            <ClubTransfersView
+              currentClubId={club?.id || '1'}
+              cashBalance={cashBalance}
+              players={players}
+              season={timeline?.season}
+              onRefreshFinance={refreshClubData}
             />
           }
         />
@@ -320,25 +356,29 @@ export function App() {
           path="/facilities"
           element={
             <FacilitiesView
-              club={club}
               onUpgradeFacility={handleUpgradeFacility}
+              onUpgradeStadium={handleUpgradeStadium}
+              onRefresh={refreshClubData}
+              club={club}
             />
           }
         />
         <Route
           path="/finances"
           element={
-            <FinancesView
+            <FinancesView key={club?.id}
               currentClubId={club?.id || '1'}
               onRefreshBalance={refreshClubData}
             />
           }
         />
+        <Route path="/wallet" element={club && <WalletView key={club.id} currentClubId={club.id} onRefreshBalance={refreshClubData} />} />
         <Route
           path="/training"
           element={
             <TrainingView
               currentClubId={club?.id || '1'}
+              onSquadChanged={refreshClubData}
             />
           }
         />

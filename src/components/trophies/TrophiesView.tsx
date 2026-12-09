@@ -115,7 +115,7 @@ export const TrophiesView: React.FC<TrophiesViewProps> = ({ currentClubId, club 
       {loading ? (
         <div className="trophy-loading-container">
           <Loader2 size={36} className="animate-spin text-amber-500" />
-          <span className="text-sm text-slate-500 mt-3 font-semibold">
+          <span className="text-sm text-game-muted mt-3 font-semibold">
             {t('trophies.loading_cabinet')}
           </span>
         </div>

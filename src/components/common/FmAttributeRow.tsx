@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from '../../i18n';
 
 export interface FmAttributeRowProps {
   name: string;
@@ -20,17 +21,17 @@ export interface FmAttributeRowProps {
  */
 export const getAttributeValueColor = (val: number, max: number = 100): string => {
   if (max <= 20 || val <= 20) {
-    if (val >= 16) return '#15803d'; // Elite: deep emerald green
-    if (val >= 13) return '#0284c7'; // Good: sky blue
-    if (val >= 10) return '#334155'; // Average: slate
-    return '#94a3b8'; // Low: muted gray
+    if (val >= 16) return 'var(--game-accent)'; // Elite: deep emerald green
+    if (val >= 13) return 'var(--game-info)'; // Good: sky blue
+    if (val >= 10) return 'var(--game-text)'; // Average: slate
+    return 'var(--game-dim)'; // Low: muted gray
   }
 
   // 1-100 Scale
-  if (val >= 80) return '#15803d'; // Elite: green
-  if (val >= 68) return '#0284c7'; // Great: blue
-  if (val >= 55) return '#334155'; // Average: slate
-  return '#94a3b8'; // Below average: muted gray
+  if (val >= 80) return 'var(--game-accent)'; // Elite: green
+  if (val >= 68) return 'var(--game-info)'; // Great: blue
+  if (val >= 55) return 'var(--game-text)'; // Average: slate
+  return 'var(--game-dim)'; // Below average: muted gray
 };
 
 export const FmAttributeRow: React.FC<FmAttributeRowProps> = ({
@@ -46,6 +47,7 @@ export const FmAttributeRow: React.FC<FmAttributeRowProps> = ({
   maxValue = 100,
   compact = false,
 }) => {
+  const { t } = useTranslation();
   // Determine highlight type: primary (green) vs secondary (blue) vs none
   const computedHighlight: 'primary' | 'secondary' | 'none' =
     highlightType !== undefined
@@ -88,8 +90,9 @@ export const FmAttributeRow: React.FC<FmAttributeRowProps> = ({
         {growthText && (
           <span
             className="fm-attr-growth"
-            style={{ color: isPositiveGrowth ? '#16a34a' : '#ef4444' }}
-            title={`Tăng trưởng trong mùa: ${growthText}`}
+            style={{ color: isPositiveGrowth ? 'var(--game-accent)' : 'var(--game-danger)' }}
+            title={t('skills.season_growth_value', { growth: growthText })}
+            aria-label={t('skills.season_growth_value', { growth: growthText })}
           >
             ({growthText})
           </span>

@@ -6,6 +6,13 @@ export interface User {
   roles?: string[];
 }
 
+export interface UpgradeTiming {
+  started_at?: string;
+  completes_at?: string;
+  server_time?: string;
+  remaining_seconds?: number;
+}
+
 export interface Stadium {
   id: string;
   name: string;
@@ -13,6 +20,22 @@ export interface Stadium {
   city?: string;
   country?: string | { id: string; name: string; code?: string; flag_url?: string } | null;
   pitch_type?: string;
+  upgrade_cost?: number;
+  upgrade_days?: number;
+  capacity_increment?: number;
+  next_capacity?: number;
+  completed_expansions?: number;
+  active_upgrade?: {
+    id: string;
+    cost: number;
+    from_capacity: number;
+    to_capacity: number;
+    upgrade_days: number;
+    days_remaining: number;
+    start_season_id: string;
+    start_season_day: number;
+    completion_season_day: number | null;
+  } & UpgradeTiming | null;
 }
 
 export interface Facility {
@@ -21,7 +44,19 @@ export interface Facility {
   code: string;
   current_level: number;
   status: string;
-  upgrade_cost?: number;
+  upgrade_cost?: number | null;
+  max_level?: number;
+  upgrade_days?: number;
+  active_upgrade?: {
+    id: string;
+    target_level: number;
+    cost: number;
+    upgrade_days: number;
+    days_remaining: number;
+    start_season_id: string | null;
+    start_season_day: number;
+    completion_season_day: number | null;
+  } & UpgradeTiming | null;
 }
 
 export interface Club {
@@ -126,9 +161,14 @@ export interface PlayerStatus {
   active_injuries?: { id: string; name: string | null; days_remaining: number }[];
   suspensions?: PlayerSuspension[];
   condition?: number;
+  /** Current fitness used by training and the squad fitness column (0–100). */
   fitness?: number;
   form?: number;
   morale?: number;
+  fatigue?: number;
+  match_sharpness?: number;
+  happiness?: number;
+  is_on_national_duty?: boolean;
   is_injured: boolean;
   is_suspended: boolean;
   is_transfer_listed: boolean;
@@ -405,25 +445,19 @@ export interface PlayerStat {
 export interface TransferOffer {
   id: string;
   player_id: string;
-  player?: Player & {
-    common_name?: string;
-    age?: number;
-    reputation?: number;
-    ovr?: number;
-    photo_url?: string;
+  player?: (Omit<Player, 'position' | 'photo_url'> & {
+    photo_url?: string | null;
     position?: string;
-    nationality?: string;
     flag_url?: string | null;
-    market_value?: number;
-  };
+  }) | null;
   from_club_id?: string;
   to_club_id?: string;
   buyer_club_id?: string;
-  buyer_club?: { id: string; name: string; logo_url?: string };
+  buyer_club?: { id: string; name: string; logo_url?: string | null } | null;
   seller_club_id?: string;
-  seller_club?: { id: string; name: string; logo_url?: string };
-  from_club?: { id: string; name: string; logo_url?: string };
-  to_club?: { id: string; name: string; logo_url?: string };
+  seller_club?: { id: string; name: string; logo_url?: string | null } | null;
+  from_club?: { id: string; name: string; logo_url?: string | null } | null;
+  to_club?: { id: string; name: string; logo_url?: string | null } | null;
   offer_amount: number;
   proposed_wage?: number;
   contract_years?: number;
@@ -432,6 +466,8 @@ export interface TransferOffer {
   currency_type?: string;
   status: 'PENDING' | 'ACCEPTED' | 'REJECTED' | 'CANCELLED' | 'EXPIRED';
   created_at?: string;
+  season_number?: number | null;
+  season_day?: number | null;
 }
 
 export interface FinancialAccount {
@@ -446,6 +482,7 @@ export interface LedgerTransaction {
   club_id: string;
   transaction_type: string;
   amount: number;
+  currency_type?: 'CASH' | 'GOLD';
   balance_after?: number;
   description?: string;
   created_at: string;
@@ -459,23 +496,51 @@ export interface ShopItem {
   is_active?: boolean;
 }
 
+export type TrainingSquad = 'FIRST_TEAM' | 'YOUTH';
 export interface TrainingType {
   id: string;
+  code: string;
   name: string;
+  category: string;
   description?: string;
-  attribute_focus?: string;
-  intensity?: number;
+  attributes: string[];
+  fitnessCost: number;
 }
-
+export interface TrainingPlayer {
+  id: string;
+  name: string;
+  age: number;
+  squadType: string;
+  fitness: number;
+  eligible: boolean;
+  isInjured: boolean;
+  onNationalDuty: boolean;
+}
+export interface TrainingOverview {
+  squadType: TrainingSquad;
+  slots: number;
+  fitnessPerDrill: number;
+  fitnessCost: number;
+  level: number;
+  types: TrainingType[];
+  recommendation: { style: string; headCoach: { name: string } | null; trainingTypeIds: string[] };
+  players: TrainingPlayer[];
+}
 export interface TrainingSession {
   id: string;
-  club_id: string;
-  training_type_id: string;
-  training_type?: TrainingType;
-  intensity: number;
+  status: string;
   session_date: string;
+  season_day: number;
+  training_types?: { name: string };
+  plan?: { squadType?: TrainingSquad; level: number; drills: { slot: number; name: string; attributes: string[] }[] };
+  results?: {
+    completedAt: string;
+    players: {
+      id: string; name: string; fitnessBefore: number; fitnessAfter: number;
+      drills: { slot: number; gains: { attribute: string; from: number; to: number }[] }[];
+    }[];
+  };
 }
-
 export interface TimelineData {
   world: { id: string; name: string; status: string };
   season: {
@@ -525,6 +590,7 @@ export interface PlayerQualityProgressItem {
 }
 
 export interface PlayerSkillsData {
+  growth_season?: number;
   left_column: PlayerSkillItem[];
   right_column: PlayerSkillItem[];
   key_attributes?: PlayerSkillItem[];
@@ -780,6 +846,19 @@ export interface ClubNews {
   thumbnail_url?: string | null;
   content?: string | null;
   published_at?: string | null;
+  read_at?: string | null;
+  is_read?: boolean;
+}
+
+export type ClubNewsReadStatus = 'all' | 'read' | 'unread';
+
+export interface ClubNewsPage {
+  total: number;
+  unreadTotal: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  items: ClubNews[];
 }
 
 
@@ -848,6 +927,7 @@ export interface ClubTransferItem {
   currency_type: string;
   transfer_date: string;
   season_number: number;
+  season_day?: number | null;
   player: {
     id: string;
     name: string;
@@ -938,4 +1018,3 @@ export interface ClubStadiumResponse {
   totalMatchesHosted: number;
   facilities?: ClubFacilityItem[];
 }
-

@@ -223,15 +223,15 @@ export const LeagueView: React.FC = () => {
           justifyContent: 'space-between',
           marginBottom: '1rem',
           padding: '0.75rem 1.25rem',
-          backgroundColor: '#f8fafc',
-          border: '1px solid #e2e8f0',
+          backgroundColor: 'var(--game-input)',
+          border: '1px solid var(--game-line)',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <Globe size={18} color="#15803d" />
-          <span style={{ fontSize: '0.9rem', color: '#475569' }}>
+          <Globe size={18} color="var(--game-accent)" />
+          <span style={{ fontSize: '0.9rem', color: 'var(--game-text)' }}>
             {t('standings.viewing_country', 'Quốc gia:')}{' '}
-            <strong style={{ color: '#0f172a' }}>{viewingCountryName}</strong>
+            <strong style={{ color: 'var(--game-ink)' }}>{viewingCountryName}</strong>
           </span>
           {viewingCountryId !== userClubCountryId && (
             <span
@@ -239,7 +239,7 @@ export const LeagueView: React.FC = () => {
                 fontSize: '0.75rem',
                 padding: '2px 8px',
                 borderRadius: '12px',
-                backgroundColor: '#dcfce7', color: '#166534',
+                backgroundColor: 'var(--game-accent-soft)', color: 'var(--game-accent)',
                 fontWeight: 600,
               }}
             >
@@ -277,8 +277,8 @@ export const LeagueView: React.FC = () => {
               gap: '6px',
               fontSize: '0.82rem',
               padding: '5px 12px',
-              backgroundColor: '#16a34a',
-              borderColor: '#16a34a',
+              backgroundColor: 'var(--game-green-strong)',
+              borderColor: 'var(--game-success)',
             }}
           >
             <Globe size={14} />
@@ -293,8 +293,8 @@ export const LeagueView: React.FC = () => {
           
           {/* KHOANH ĐỎ 1: Tên Giải Đấu + Badge Thể Thức */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-            <h2 style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.35rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-              <Trophy size={24} color="#15803d" />
+            <h2 style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.35rem', fontWeight: 800, color: 'var(--game-ink)', margin: 0 }}>
+              <Trophy size={24} color="var(--game-accent)" />
               <span>{currentComp?.displayName || currentComp?.name || `${viewingCountryName} League ${currentTier}`}</span>
             </h2>
 
@@ -308,9 +308,9 @@ export const LeagueView: React.FC = () => {
                 borderRadius: '20px',
                 fontSize: '0.78rem',
                 fontWeight: 700,
-                backgroundColor: '#dcfce7',
-                color: '#166534',
-                border: '1px solid #bbf7d0',
+                backgroundColor: 'var(--game-accent-soft)',
+                color: 'var(--game-accent)',
+                border: '1px solid var(--game-green-line)',
               }}
             >
               <Trophy size={14} />
@@ -319,7 +319,7 @@ export const LeagueView: React.FC = () => {
           </div>
 
           {/* KHOANH ĐỎ 2: BỘ 3 TABS (League Table, Teams Directory, Player Statistics) */}
-          <div style={{ display: 'flex', background: '#f1f5f9', padding: '4px', borderRadius: '10px', gap: '4px' }}>
+          <div style={{ display: 'flex', background: 'var(--game-raised)', padding: '4px', borderRadius: '10px', gap: '4px' }}>
             <button
               type="button"
               style={{
@@ -329,8 +329,8 @@ export const LeagueView: React.FC = () => {
                 fontWeight: 700,
                 border: 'none',
                 cursor: 'pointer',
-                backgroundColor: activeTab === 'table' ? '#15803d' : 'transparent',
-                color: activeTab === 'table' ? '#ffffff' : '#64748b',
+                backgroundColor: activeTab === 'table' ? 'var(--game-green-strong)' : 'transparent',
+                color: activeTab === 'table' ? 'var(--game-on-color)' : 'var(--game-muted)',
                 transition: 'all 0.2s',
               }}
               onClick={() => setActiveTab('table')}
@@ -347,8 +347,8 @@ export const LeagueView: React.FC = () => {
                 fontWeight: 700,
                 border: 'none',
                 cursor: 'pointer',
-                backgroundColor: activeTab === 'teams' ? '#15803d' : 'transparent',
-                color: activeTab === 'teams' ? '#ffffff' : '#64748b',
+                backgroundColor: activeTab === 'teams' ? 'var(--game-green-strong)' : 'transparent',
+                color: activeTab === 'teams' ? 'var(--game-on-color)' : 'var(--game-muted)',
                 transition: 'all 0.2s',
               }}
               onClick={() => setActiveTab('teams')}
@@ -365,8 +365,8 @@ export const LeagueView: React.FC = () => {
                 fontWeight: 700,
                 border: 'none',
                 cursor: 'pointer',
-                backgroundColor: activeTab === 'stats' ? '#15803d' : 'transparent',
-                color: activeTab === 'stats' ? '#ffffff' : '#64748b',
+                backgroundColor: activeTab === 'stats' ? 'var(--game-green-strong)' : 'transparent',
+                color: activeTab === 'stats' ? 'var(--game-on-color)' : 'var(--game-muted)',
                 transition: 'all 0.2s',
               }}
               onClick={() => setActiveTab('stats')}
@@ -384,12 +384,12 @@ export const LeagueView: React.FC = () => {
             gap: '12px',
             marginTop: '1.25rem',
             paddingTop: '1rem',
-            borderTop: '1px solid #f1f5f9',
+            borderTop: '1px solid var(--game-line)',
             flexWrap: 'wrap',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ fontSize: '0.85rem', fontWeight: 800, color: '#15803d', letterSpacing: '0.5px' }}>
+            <span style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--game-accent)', letterSpacing: '0.5px' }}>
               {t('standings.tier_nav')}
             </span>
 
@@ -406,9 +406,9 @@ export const LeagueView: React.FC = () => {
                 fontSize: '0.8rem',
                 fontWeight: 600,
                 borderRadius: '6px',
-                border: '1px solid #cbd5e1',
-                backgroundColor: currentTier <= 1 ? '#f8fafc' : '#ffffff',
-                color: currentTier <= 1 ? '#94a3b8' : '#0f172a',
+                border: '1px solid var(--game-line-strong)',
+                backgroundColor: currentTier <= 1 ? 'var(--game-input)' : 'var(--game-surface)',
+                color: currentTier <= 1 ? 'var(--game-dim)' : 'var(--game-ink)',
                 cursor: currentTier <= 1 ? 'not-allowed' : 'pointer',
               }}
             >
@@ -429,9 +429,9 @@ export const LeagueView: React.FC = () => {
                 fontSize: '0.8rem',
                 fontWeight: 600,
                 borderRadius: '6px',
-                border: '1px solid #cbd5e1',
-                backgroundColor: currentTier >= 4 ? '#f8fafc' : '#ffffff',
-                color: currentTier >= 4 ? '#94a3b8' : '#0f172a',
+                border: '1px solid var(--game-line-strong)',
+                backgroundColor: currentTier >= 4 ? 'var(--game-input)' : 'var(--game-surface)',
+                color: currentTier >= 4 ? 'var(--game-dim)' : 'var(--game-ink)',
                 cursor: currentTier >= 4 ? 'not-allowed' : 'pointer',
               }}
             >
@@ -450,11 +450,11 @@ export const LeagueView: React.FC = () => {
             gap: '10px',
             marginTop: '0.85rem',
             paddingTop: '0.85rem',
-            borderTop: '1px dashed #e2e8f0',
+            borderTop: '1px dashed var(--game-line)',
             flexWrap: 'wrap',
           }}
         >
-          <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#475569' }}>
+          <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--game-text)' }}>
             Group:
           </span>
 
@@ -467,8 +467,8 @@ export const LeagueView: React.FC = () => {
                 fontSize: '0.8rem',
                 fontWeight: 700,
                 border: 'none',
-                backgroundColor: '#15803d',
-                color: '#ffffff',
+                backgroundColor: 'var(--game-green-strong)',
+                color: 'var(--game-on-color)',
               }}
             >
               Main Table ★
@@ -492,20 +492,20 @@ export const LeagueView: React.FC = () => {
                     fontSize: '0.82rem',
                     fontWeight: 700,
                     border: isSelected
-                      ? '1.5px solid #15803d'
+                      ? '1.5px solid var(--game-success)'
                       : hasMyClub
-                      ? '1.5px solid #eab308'
-                      : '1px solid #cbd5e1',
+                      ? '1.5px solid var(--game-gold)'
+                      : '1px solid var(--game-line-strong)',
                     backgroundColor: isSelected
-                      ? '#15803d'
+                      ? 'var(--game-green-strong)'
                       : hasMyClub
-                      ? '#fefce8'
-                      : '#ffffff',
+                      ? 'var(--game-gold-soft)'
+                      : 'var(--game-surface)',
                     color: isSelected
-                      ? '#ffffff'
+                      ? 'var(--game-on-color)'
                       : hasMyClub
-                      ? '#854d0e'
-                      : '#334155',
+                      ? 'var(--game-gold)'
+                      : 'var(--game-text)',
                     cursor: 'pointer',
                     transition: 'all 0.2s',
                     display: 'inline-flex',
@@ -524,8 +524,8 @@ export const LeagueView: React.FC = () => {
                         fontWeight: 800,
                         padding: '1px 5px',
                         borderRadius: '4px',
-                        backgroundColor: isSelected ? 'rgba(255,255,255,0.25)' : '#fef08a',
-                        color: isSelected ? '#ffffff' : '#854d0e',
+                        backgroundColor: isSelected ? 'rgba(255,255,255,0.25)' : 'var(--game-gold-soft)',
+                        color: isSelected ? 'var(--game-on-color)' : 'var(--game-gold)',
                       }}
                     >
                       Bảng của bạn
@@ -546,11 +546,11 @@ export const LeagueView: React.FC = () => {
             alignItems: 'center',
             justifyContent: 'space-between',
             padding: '10px 16px',
-            backgroundColor: '#f0fdf4',
-            border: '1.5px solid #86efac',
+            backgroundColor: 'var(--game-accent-soft)',
+            border: '1.5px solid var(--game-green-line)',
             borderRadius: '12px',
             marginBottom: '1rem',
-            color: '#166534',
+            color: 'var(--game-accent)',
             fontSize: '0.88rem',
             boxShadow: '0 2px 8px rgba(34, 197, 94, 0.08)',
           }}
@@ -567,8 +567,8 @@ export const LeagueView: React.FC = () => {
               fontWeight: 800,
               padding: '3px 10px',
               borderRadius: '20px',
-              backgroundColor: '#16a34a',
-              color: '#ffffff',
+              backgroundColor: 'var(--game-green-strong)',
+              color: 'var(--game-on-color)',
               letterSpacing: '0.5px',
             }}
           >
@@ -580,7 +580,7 @@ export const LeagueView: React.FC = () => {
       {/* NỘI DUNG CHÍNH THEO TỪNG TAB */}
       {loading ? (
         <div className="card text-center" style={{ padding: '3rem' }}>
-          <p style={{ color: '#64748b', fontWeight: 600 }}>{t('standings.loading_comp', 'Đang tải dữ liệu giải đấu...')}</p>
+          <p style={{ color: 'var(--game-muted)', fontWeight: 600 }}>{t('standings.loading_comp', 'Đang tải dữ liệu giải đấu...')}</p>
         </div>
       ) : activeTab === 'table' ? (
         <LeagueStandingsTable

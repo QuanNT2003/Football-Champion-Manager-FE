@@ -1,14 +1,95 @@
-@theme {
-  --color-primary: #16a34a;
-  --color-primary-hover: #15803d;
-  --color-primary-light: #f0fdf4;
-  --color-accent-gold: #f59e0b;
-  --color-neon-green: #10b981;
-  --color-pos-gk: #d97706;
-  --color-pos-def: #2563eb;
-  --color-pos-mid: #059669;
-  --color-pos-fwd: #dc2626;
+@theme inline {
+  --color-primary: var(--game-accent);
+  --color-primary-hover: var(--game-accent-hover);
+  --color-primary-light: var(--game-accent-soft);
+  --color-accent-gold: var(--game-gold);
+  --color-neon-green: var(--game-success);
+  --color-pos-gk: var(--game-gold);
+  --color-pos-def: var(--game-info);
+  --color-pos-mid: var(--game-success);
+  --color-pos-fwd: var(--game-danger);
+  --color-game-surface: var(--game-surface);
+  --color-game-ink: var(--game-ink);
+  --color-game-muted: var(--game-muted);
+  --color-game-accent: var(--game-accent);
+  --color-game-accent-soft: var(--game-accent-soft);
+  --font-game: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+  --font-sans: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+}
 
-  --font-game: 'Chakra Petch', sans-serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+:root {
+  --font-display: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+  --font-game: var(--font-display);
+  --font-body: var(--font-display);
+  --game-bg: #f3f6fb;
+  --game-rail: #ffffff;
+  --game-surface: #ffffff;
+  --game-raised: #f5f8fc;
+  --game-hover: #edf3fc;
+  --game-input: #f8fafc;
+  --game-line: #e3e9f2;
+  --game-line-strong: #cdd7e5;
+  --game-line-active: #a6bce2;
+  --game-ink: #17243b;
+  --game-text: #34445d;
+  --game-muted: #66758c;
+  --game-dim: #708098;
+  --game-accent: #2463eb;
+  --game-accent-hover: #194ecc;
+  --game-accent-soft: #eaf1ff;
+  --game-green-line: #a8d8bf;
+  --game-green-strong: #158054;
+  --game-green-deep: #0d573c;
+  --game-success: #168157;
+  --game-teal: #117c80;
+  --game-teal-soft: #e7f6f5;
+  --game-teal-line: #acd9d6;
+  --game-teal-strong: #106b70;
+  --game-info: #2268bf;
+  --game-info-soft: #eaf3ff;
+  --game-info-line: #b2cdec;
+  --game-info-strong: #205b9d;
+  --game-gold: #a26b10;
+  --game-gold-soft: #fff5df;
+  --game-gold-line: #e8d2a2;
+  --game-gold-strong: #92600c;
+  --game-orange: #b75c1b;
+  --game-orange-soft: #fff0e5;
+  --game-orange-line: #ecc3a4;
+  --game-orange-strong: #9c4b14;
+  --game-danger: #c73c53;
+  --game-danger-soft: #fff0f2;
+  --game-danger-line: #edb9c3;
+  --game-danger-strong: #ab2e44;
+  --game-violet: #7c50c4;
+  --game-violet-soft: #f3edfc;
+  --game-violet-line: #d0bdeb;
+  --game-violet-strong: #6540a6;
+  --game-pink: #b84283;
+  --game-pink-soft: #fceef6;
+  --game-pink-line: #e6b6d1;
+  --game-pink-strong: #9d316c;
+  --game-on-color: #ffffff;
+  --game-on-accent: #ffffff;
+  --game-scrim: rgb(15 30 52 / 52%);
+  --game-stadium-art: url('/assets/images/stadium-night.jpg');
+  --sidebar-bg: #102039;
+  --sidebar-text: #b8c6db;
+  --sidebar-muted: #8598b4;
+  --sidebar-active: #2463eb;
+  --shadow-card: 0 3px 16px rgb(25 45 80 / 4%);
+  --shadow-elevated: 0 16px 48px rgb(25 45 80 / 13%);
+  color-scheme: light;
+}
+
+html { overflow-x: clip; }
+body { background: var(--game-bg); color: var(--game-ink); font-family: var(--font-body); overflow-x: clip; }
+button, input, select, textarea { font-family: inherit; }
+button, a, input, select { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--game-accent); outline-offset: 3px; }
+::selection { background: #d5e3ff; color: #183e80; }
+::-webkit-scrollbar-track { background: var(--game-bg); }
+::-webkit-scrollbar-thumb { background: var(--game-line-strong); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }

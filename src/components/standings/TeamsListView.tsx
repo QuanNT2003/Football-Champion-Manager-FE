@@ -20,7 +20,7 @@ export const TeamsListView: React.FC<TeamsListViewProps> = ({ teams, currentClub
   const { t } = useTranslation();
   return (
     <div className="card" style={{ padding: '1.5rem' }}>
-      <h3 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '1rem', color: '#0f172a' }}>
+      <h3 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '1rem', color: 'var(--game-ink)' }}>
         {t('standings.teams_participating')} ({teams.length} Đội)
       </h3>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '14px' }}>
@@ -32,8 +32,8 @@ export const TeamsListView: React.FC<TeamsListViewProps> = ({ teams, currentClub
               style={{
                 padding: '12px 14px',
                 borderRadius: '12px',
-                border: isCurrent ? '2px solid #15803d' : '1px solid #e2e8f0',
-                background: isCurrent ? '#f0fdf4' : '#ffffff',
+                border: isCurrent ? '2px solid var(--game-success)' : '1px solid var(--game-line)',
+                background: isCurrent ? 'var(--game-accent-soft)' : 'var(--game-surface)',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '12px',
@@ -44,7 +44,7 @@ export const TeamsListView: React.FC<TeamsListViewProps> = ({ teams, currentClub
                   width: '40px',
                   height: '40px',
                   borderRadius: '8px',
-                  background: '#f1f5f9',
+                  background: 'var(--game-raised)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -62,7 +62,7 @@ export const TeamsListView: React.FC<TeamsListViewProps> = ({ teams, currentClub
                   style={{
                     fontWeight: 700,
                     fontSize: '0.95rem',
-                    color: isCurrent ? '#15803d' : '#0f172a',
+                    color: isCurrent ? 'var(--game-accent)' : 'var(--game-ink)',
                     whiteSpace: 'nowrap',
                     overflow: 'hidden',
                     textOverflow: 'ellipsis',
@@ -73,7 +73,7 @@ export const TeamsListView: React.FC<TeamsListViewProps> = ({ teams, currentClub
                 <div
                   style={{
                     fontSize: '0.8rem',
-                    color: '#64748b',
+                    color: 'var(--game-muted)',
                     display: 'flex',
                     alignItems: 'center',
                     gap: '8px',

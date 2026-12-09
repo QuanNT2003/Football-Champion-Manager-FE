@@ -1,8 +1,12 @@
 import { useTranslation } from '../i18n';
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { authApi } from '../services/auth.service';
-import { Shield, Lock, User, Mail, LogIn, UserPlus, AlertCircle, Sparkles, Trophy, Globe, Flame } from 'lucide-react';
+import { Lock, User, Mail, ArrowRight, AlertCircle, Sparkles } from 'lucide-react';
+
+import { AuthLayout } from './auth/AuthLayout';
+import { AuthField } from './auth/AuthField';
+import { GoogleSignIn } from './auth/GoogleSignIn';
 
 interface Props {
   onAuthSuccess: () => void;
@@ -14,9 +18,7 @@ export const AuthScreen: React.FC<Props> = ({ onAuthSuccess, defaultMode = 'logi
   const navigate = useNavigate();
   const location = useLocation();
   
-  const [mode, setMode] = useState<'login' | 'register'>(
-    location.pathname.includes('register') ? 'register' : defaultMode
-  );
+  const mode = location.pathname === '/register' ? 'register' : defaultMode;
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -24,16 +26,7 @@ export const AuthScreen: React.FC<Props> = ({ onAuthSuccess, defaultMode = 'logi
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (location.pathname.includes('register')) {
-      setMode('register');
-    } else if (location.pathname.includes('login')) {
-      setMode('login');
-    }
-  }, [location.pathname]);
-
   const switchMode = (newMode: 'login' | 'register') => {
-    setMode(newMode);
     setError(null);
     navigate(newMode === 'login' ? '/login' : '/register');
   };
@@ -91,170 +84,46 @@ export const AuthScreen: React.FC<Props> = ({ onAuthSuccess, defaultMode = 'logi
     setError(null);
   };
 
+
+  const isLogin = mode === 'login';
+
   return (
-    <div className="auth-arena-page">
-      {/* Background ambient lighting */}
-      <div className="stadium-spotlight left" />
-      <div className="stadium-spotlight right" />
-      <div className="hud-grid-overlay" />
-
-      <div className="auth-card-hud">
-        {/* Header with Esports Badge */}
-        <div className="auth-header">
-          <div className="auth-badge-hexagon">
-            <div className="hexagon-inner">
-              <span className="auth-logo-icon">⚽</span>
-            </div>
-          </div>
-          <div className="auth-title-tag">
-            <Flame size={14} className="text-amber animate-pulse" />
-            <span>ONLINE MULTIPLAYER MANAGER</span>
-          </div>
-          <h1 className="auth-title">FOOTBALL CHAMPION</h1>
-          <p className="auth-subtitle">
-            {t('auth.tagline', 'Hệ thống Quản lý Bóng đá Thực chiến • Tranh hùng 112 Quốc gia & Cúp Châu Lục')}
-          </p>
+    <AuthLayout>
+      <section className="game-auth-form" aria-labelledby="auth-title">
+        <h2 id="auth-title">{t(isLogin ? 'v2.signIn' : 'v2.signUp')}</h2>
+        <div className="game-auth-tabs">
+          <button type="button" aria-pressed={isLogin} onClick={() => switchMode('login')}>{t('v2.signIn')}</button>
+          <button type="button" aria-pressed={!isLogin} onClick={() => switchMode('register')}>{t('v2.signUp')}</button>
         </div>
-
-        {/* Tab Switcher */}
-        <div className="auth-tabs-hud">
-          <button
-            type="button"
-            className={`auth-tab-btn ${mode === 'login' ? 'active' : ''}`}
-            onClick={() => switchMode('login')}
-          >
-            <LogIn size={18} />
-            <span>{t('auth.login_tab', 'ĐĂNG NHẬP HLV')}</span>
-          </button>
-          <button
-            type="button"
-            className={`auth-tab-btn ${mode === 'register' ? 'active' : ''}`}
-            onClick={() => switchMode('register')}
-          >
-            <UserPlus size={18} />
-            <span>{t('auth.register_tab', 'ĐĂNG KÝ BẰNG HLV')}</span>
-          </button>
-        </div>
-
-        {/* Error Notification */}
-        {error && (
-          <div className="auth-alert-hud">
-            <AlertCircle size={18} />
-            <span>{error}</span>
-          </div>
-        )}
-
-        {/* Form */}
-        <form onSubmit={handleSubmit} className="auth-form-hud">
-          <div className="form-group-hud">
-            <label>{mode === 'login' ? t('auth.username_or_email_label', 'TÊN ĐĂNG NHẬP HOẶC EMAIL') : t('auth.username_label', 'TÊN ĐĂNG NHẬP')}</label>
-            <div className="input-hud-wrap">
-              <User size={18} className="input-icon" />
-              <input
-                type="text"
-                placeholder={mode === 'login' ? t('auth.username_login_placeholder', 'Nhập username hoặc email...') : t('auth.username_register_placeholder', 'Chọn tên HLV (ví dụ: coach_alex)')}
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                autoFocus
-                required
-              />
-              <div className="hud-corner-accent" />
-            </div>
-          </div>
-
-          {mode === 'register' && (
-            <div className="form-group-hud">
-              <label>{t('auth.email_label', 'ĐỊA CHỈ EMAIL LIÊN HỆ')}</label>
-              <div className="input-hud-wrap">
-                <Mail size={18} className="input-icon" />
-                <input
-                  type="email"
-                  placeholder="name@example.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
-                <div className="hud-corner-accent" />
-              </div>
-            </div>
+        {error && <p className="game-auth-error" role="alert"><AlertCircle size={17} /> {error}</p>}
+        <form onSubmit={handleSubmit} className="grid gap-4">
+          <AuthField
+            name="username" icon={User} autoComplete="username"
+            label={t(isLogin ? 'auth.username_or_email_label' : 'auth.username_label')}
+            value={username} onChange={event => setUsername(event.target.value)}
+          />
+          {!isLogin && (
+            <AuthField name="email" type="email" icon={Mail} autoComplete="email"
+              label={t('auth.email_label')} value={email} onChange={event => setEmail(event.target.value)}
+            />
           )}
-
-          <div className="form-group-hud">
-            <label>{t('auth.password_label', 'MẬT KHẨU TÀI KHOẢN')}</label>
-            <div className="input-hud-wrap">
-              <Lock size={18} className="input-icon" />
-              <input
-                type="password"
-                placeholder={t('auth.password_placeholder', 'Nhập mật khẩu bảo mật...')}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-              <div className="hud-corner-accent" />
-            </div>
-          </div>
-
-          {mode === 'register' && (
-            <div className="form-group-hud">
-              <label>{t('auth.confirm_password_label', 'XÁC NHẬN MẬT KHẨU')}</label>
-              <div className="input-hud-wrap">
-                <Lock size={18} className="input-icon" />
-                <input
-                  type="password"
-                  placeholder={t('auth.confirm_password_placeholder', 'Nhập lại mật khẩu...')}
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  required
-                />
-                <div className="hud-corner-accent" />
-              </div>
-            </div>
+          <AuthField name="password" type="password" icon={Lock} autoComplete={isLogin ? 'current-password' : 'new-password'}
+            label={t('auth.password_label')} value={password} onChange={event => setPassword(event.target.value)}
+          />
+          {!isLogin && (
+            <AuthField name="confirmPassword" type="password" icon={Lock} autoComplete="new-password"
+              label={t('auth.confirm_password_label')} value={confirmPassword} onChange={event => setConfirmPassword(event.target.value)}
+            />
           )}
-
-          <button
-            type="submit"
-            className="btn-auth-submit-hud"
-            disabled={loading}
-          >
-            {loading ? (
-              <span className="btn-spinner">{t('auth.verifying', 'Đang xác thực thông tin...')}</span>
-            ) : mode === 'login' ? (
-              <>
-                <LogIn size={20} />
-                <span>{t('auth.login_button', 'VÀO PHÒNG ĐIỀU HÀNH CHIẾN THUẬT')}</span>
-              </>
-            ) : (
-              <>
-                <UserPlus size={20} />
-                <span>{t('auth.register_button', 'HOÀN TẤT NHẬN CHỨNG CHỈ HLV')}</span>
-              </>
-            )}
+          <button type="submit" className="game-action game-action-primary game-auth-submit" disabled={loading}>
+            {t(loading ? 'auth.verifying' : isLogin ? 'v2.enterGame' : 'v2.createAccount')} <ArrowRight size={19} />
           </button>
         </form>
-
-        {/* Quick Demo Helper */}
-        <div className="auth-footer-hud">
-          <button
-            type="button"
-            className="btn-demo-hud"
-            onClick={handleDemoAccount}
-          >
-            <Sparkles size={16} className="text-amber" />
-            <span>{t('auth.random_profile_btn', 'Tạo nhanh hồ sơ HLV ngẫu nhiên (Thử nghiệm ngay)')}</span>
-          </button>
-
-          <div className="server-telemetry-row">
-            <div className="telemetry-item">
-              <Globe size={14} className="text-cyan" />
-              <span>{t('auth.server_season_badge', 'Máy chủ Mùa 1 Toàn Cầu')}</span>
-            </div>
-            <div className="telemetry-item">
-              <Trophy size={14} className="text-amber" />
-              <span>{t('auth.engine_badge', 'Real-time Engine 90 Phút')}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+        <GoogleSignIn onAuthSuccess={onAuthSuccess} onBusyChange={setLoading} disabled={loading} />
+        <button className="game-auth-demo" type="button" onClick={handleDemoAccount}>
+          <Sparkles size={16} /> {t('v2.demoProfile')}
+        </button>
+      </section>
+    </AuthLayout>
   );
 };

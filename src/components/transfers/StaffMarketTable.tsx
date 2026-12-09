@@ -170,9 +170,9 @@ export const StaffMarketTable: React.FC<StaffMarketTableProps> = ({
               style={{
                 gap: '0.5rem',
                 padding: '0.5rem 1.1rem',
-                borderColor: activeFilterCount > 0 ? '#0284c7' : '#cbd5e1',
-                background: activeFilterCount > 0 ? '#0284c7' : '#ffffff',
-                color: activeFilterCount > 0 ? '#ffffff' : '#334155',
+                borderColor: activeFilterCount > 0 ? 'var(--game-info)' : 'var(--game-line-strong)',
+                background: activeFilterCount > 0 ? 'var(--game-info-strong)' : 'var(--game-surface)',
+                color: activeFilterCount > 0 ? 'var(--game-on-color)' : 'var(--game-text)',
                 fontWeight: 700,
               }}
               title={t('staff_filter.subtitle', 'Bộ lọc chuyên sâu cho ban huấn luyện')}
@@ -182,8 +182,8 @@ export const StaffMarketTable: React.FC<StaffMarketTableProps> = ({
               {activeFilterCount > 0 && (
                 <span
                   style={{
-                    background: '#ffffff',
-                    color: '#0284c7',
+                    background: 'var(--game-surface)',
+                    color: 'var(--game-info)',
                     padding: '1px 6px',
                     borderRadius: '10px',
                     fontSize: '0.75rem',
@@ -205,9 +205,9 @@ export const StaffMarketTable: React.FC<StaffMarketTableProps> = ({
               style={{
                 gap: '0.4rem',
                 padding: '0.5rem 0.85rem',
-                color: '#ef4444',
-                borderColor: '#fca5a5',
-                background: '#fef2f2',
+                color: 'var(--game-danger)',
+                borderColor: 'var(--game-danger-line)',
+                background: 'var(--game-danger-soft)',
                 fontWeight: 600,
               }}
               title={t('common.reset_filters', 'Xóa toàn bộ bộ lọc')}
@@ -254,7 +254,7 @@ export const StaffMarketTable: React.FC<StaffMarketTableProps> = ({
                 const styleKey = st.tacticalStyle ? st.tacticalStyle.toLowerCase() : '';
                 const styleLabel = styleKey ? t(`staff.style_${styleKey}`, st.tacticalStyle) : (st.tacticalStyle || 'BALANCED');
                 const staffOvr = st.ovr || st.overall_rating || 60;
-                const ovrColor = staffOvr >= 65 ? '#10b981' : staffOvr >= 55 ? '#0284c7' : '#64748b';
+                const ovrColor = staffOvr >= 65 ? 'var(--game-success)' : staffOvr >= 55 ? 'var(--game-info)' : 'var(--game-muted)';
                 const ovrBg = staffOvr >= 65 ? 'rgba(16, 185, 129, 0.12)' : staffOvr >= 55 ? 'rgba(2, 132, 199, 0.12)' : 'rgba(100, 116, 139, 0.12)';
 
                 return (
@@ -288,7 +288,7 @@ export const StaffMarketTable: React.FC<StaffMarketTableProps> = ({
                           </div>
                           <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'nowrap' }}>
                             {st.age && (
-                              <span style={{ fontWeight: 600, color: '#334155' }}>
+                              <span style={{ fontWeight: 600, color: 'var(--game-text)' }}>
                                 {t('staff.age_format', '{age} tuổi').replace('{age}', String(st.age))}
                               </span>
                             )}
@@ -389,21 +389,21 @@ export const StaffMarketTable: React.FC<StaffMarketTableProps> = ({
             style={{
               justifyContent: 'space-between',
               padding: '0.85rem 1.5rem',
-              borderTop: '1px solid #e2e8f0',
-              background: '#ffffff',
+              borderTop: '1px solid var(--game-line)',
+              background: 'var(--game-surface)',
               flexWrap: 'wrap',
               gap: '0.75rem',
             }}
           >
             {/* Hiển thị số lượng nhân sự và trang */}
-            <div style={{ fontSize: '0.82rem', color: '#64748b', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+            <div style={{ fontSize: '0.82rem', color: 'var(--game-muted)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
               <span>
                 {t('common.page_info', 'Trang {page} / {totalPages}')
                   .replace('{page}', String(page))
                   .replace('{totalPages}', String(totalPages))}
               </span>
               {totalItems !== undefined && totalItems > 0 && (
-                <span style={{ color: '#94a3b8' }}>
+                <span style={{ color: 'var(--game-dim)' }}>
                   ({t('common.total_staff', 'Tổng cộng {total} nhân sự').replace('{total}', Number(totalItems).toLocaleString())})
                 </span>
               )}
@@ -426,8 +426,8 @@ export const StaffMarketTable: React.FC<StaffMarketTableProps> = ({
                   alignItems: 'center',
                   justifyContent: 'center',
                   borderRadius: '6px',
-                  borderColor: '#cbd5e1',
-                  color: page <= 1 ? '#cbd5e1' : '#475569',
+                  borderColor: 'var(--game-line-strong)',
+                  color: page <= 1 ? 'var(--game-dim)' : 'var(--game-text)',
                 }}
               >
                 <ChevronsLeft size={15} />
@@ -448,8 +448,8 @@ export const StaffMarketTable: React.FC<StaffMarketTableProps> = ({
                   alignItems: 'center',
                   justifyContent: 'center',
                   borderRadius: '6px',
-                  borderColor: '#cbd5e1',
-                  color: page <= 1 ? '#cbd5e1' : '#475569',
+                  borderColor: 'var(--game-line-strong)',
+                  color: page <= 1 ? 'var(--game-dim)' : 'var(--game-text)',
                 }}
               >
                 <ChevronLeft size={15} />
@@ -463,7 +463,7 @@ export const StaffMarketTable: React.FC<StaffMarketTableProps> = ({
                       key={`ellipsis-${idx}`}
                       style={{
                         padding: '0 6px',
-                        color: '#94a3b8',
+                        color: 'var(--game-dim)',
                         fontSize: '0.85rem',
                         fontWeight: 700,
                         userSelect: 'none',
@@ -489,9 +489,9 @@ export const StaffMarketTable: React.FC<StaffMarketTableProps> = ({
                       borderRadius: '6px',
                       fontSize: '0.82rem',
                       fontWeight: isActive ? 800 : 600,
-                      border: isActive ? '1px solid #0284c7' : '1px solid #cbd5e1',
-                      background: isActive ? '#0284c7' : '#ffffff',
-                      color: isActive ? '#ffffff' : '#334155',
+                      border: isActive ? '1px solid var(--game-info)' : '1px solid var(--game-line-strong)',
+                      background: isActive ? 'var(--game-info-strong)' : 'var(--game-surface)',
+                      color: isActive ? 'var(--game-on-color)' : 'var(--game-text)',
                       cursor: 'pointer',
                       display: 'flex',
                       alignItems: 'center',
@@ -520,8 +520,8 @@ export const StaffMarketTable: React.FC<StaffMarketTableProps> = ({
                   alignItems: 'center',
                   justifyContent: 'center',
                   borderRadius: '6px',
-                  borderColor: '#cbd5e1',
-                  color: page >= totalPages ? '#cbd5e1' : '#475569',
+                  borderColor: 'var(--game-line-strong)',
+                  color: page >= totalPages ? 'var(--game-dim)' : 'var(--game-text)',
                 }}
               >
                 <ChevronRight size={15} />
@@ -542,8 +542,8 @@ export const StaffMarketTable: React.FC<StaffMarketTableProps> = ({
                   alignItems: 'center',
                   justifyContent: 'center',
                   borderRadius: '6px',
-                  borderColor: '#cbd5e1',
-                  color: page >= totalPages ? '#cbd5e1' : '#475569',
+                  borderColor: 'var(--game-line-strong)',
+                  color: page >= totalPages ? 'var(--game-dim)' : 'var(--game-text)',
                 }}
               >
                 <ChevronsRight size={15} />

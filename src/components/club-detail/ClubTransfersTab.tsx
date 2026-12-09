@@ -23,29 +23,29 @@ export const ClubTransfersTab: React.FC<Props> = ({
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
       {/* 3 Thẻ thống kê tài chính */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
-        <div className="glass-panel" style={{ padding: '16px 20px', borderLeft: '4px solid #ef4444' }}>
-          <span style={{ fontSize: '0.78rem', fontWeight: 800, textTransform: 'uppercase', color: '#dc2626' }}>
+        <div className="glass-panel" style={{ padding: '16px 20px', borderLeft: '4px solid var(--game-danger)' }}>
+          <span style={{ fontSize: '0.78rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--game-danger)' }}>
             {t('club_detail.total_spent')}
           </span>
-          <h3 style={{ fontSize: '1.4rem', fontWeight: 900, color: '#dc2626', margin: '4px 0 0', fontFamily: 'var(--font-game)' }}>
+          <h3 style={{ fontSize: '1.4rem', fontWeight: 900, color: 'var(--game-danger)', margin: '4px 0 0', fontFamily: 'var(--font-game)' }}>
             {formatCurrency(transfers?.totalSpend || 0)}
           </h3>
         </div>
 
-        <div className="glass-panel" style={{ padding: '16px 20px', borderLeft: '4px solid #10b981' }}>
-          <span style={{ fontSize: '0.78rem', fontWeight: 800, textTransform: 'uppercase', color: '#059669' }}>
+        <div className="glass-panel" style={{ padding: '16px 20px', borderLeft: '4px solid var(--game-success)' }}>
+          <span style={{ fontSize: '0.78rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--game-success)' }}>
             {t('club_detail.total_earned')}
           </span>
-          <h3 style={{ fontSize: '1.4rem', fontWeight: 900, color: '#059669', margin: '4px 0 0', fontFamily: 'var(--font-game)' }}>
+          <h3 style={{ fontSize: '1.4rem', fontWeight: 900, color: 'var(--game-success)', margin: '4px 0 0', fontFamily: 'var(--font-game)' }}>
             {formatCurrency(transfers?.totalIncome || 0)}
           </h3>
         </div>
 
-        <div className="glass-panel" style={{ padding: '16px 20px', borderLeft: '4px solid #0284c7' }}>
-          <span style={{ fontSize: '0.78rem', fontWeight: 800, textTransform: 'uppercase', color: '#0284c7' }}>
+        <div className="glass-panel" style={{ padding: '16px 20px', borderLeft: '4px solid var(--game-info)' }}>
+          <span style={{ fontSize: '0.78rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--game-info)' }}>
             {t('club_detail.net_spend')}
           </span>
-          <h3 style={{ fontSize: '1.4rem', fontWeight: 900, color: '#0f172a', margin: '4px 0 0', fontFamily: 'var(--font-game)' }}>
+          <h3 style={{ fontSize: '1.4rem', fontWeight: 900, color: 'var(--game-ink)', margin: '4px 0 0', fontFamily: 'var(--font-game)' }}>
             {formatCurrency((transfers?.totalIncome || 0) - (transfers?.totalSpend || 0))}
           </h3>
         </div>
@@ -74,16 +74,16 @@ export const ClubTransfersTab: React.FC<Props> = ({
       {/* Table */}
       <div className="glass-panel" style={{ overflowX: 'auto', padding: '16px 20px' }}>
         {loadingTransfers ? (
-          <div style={{ textAlign: 'center', padding: '40px 0', color: '#64748b' }}>
-            <Loader2 size={32} className="animate-spin text-emerald-600" style={{ margin: '0 auto 8px' }} />
+          <div style={{ textAlign: 'center', padding: '40px 0', color: 'var(--game-muted)' }}>
+            <Loader2 size={32} className="animate-spin text-game-accent" style={{ margin: '0 auto 8px' }} />
             <span>{t('common.loading')}...</span>
           </div>
         ) : (() => {
           const currentList = transferTab === 'arrivals' ? transfers?.arrivals || [] : transfers?.departures || [];
           if (currentList.length === 0) {
             return (
-              <div style={{ textAlign: 'center', padding: '40px 0', color: '#64748b' }}>
-                <ArrowLeftRight size={40} style={{ margin: '0 auto 8px', color: '#cbd5e1' }} />
+              <div style={{ textAlign: 'center', padding: '40px 0', color: 'var(--game-muted)' }}>
+                <ArrowLeftRight size={40} style={{ margin: '0 auto 8px', color: 'var(--game-dim)' }} />
                 <p>{t('club_detail.no_transfers')}</p>
               </div>
             );
@@ -115,15 +115,15 @@ export const ClubTransfersTab: React.FC<Props> = ({
                           fontWeight: 800,
                           padding: '2px 8px',
                           borderRadius: '4px',
-                          background: tItem.transfer_type === 'LOAN' ? '#fef3c7' : '#dcfce7',
-                          color: tItem.transfer_type === 'LOAN' ? '#b45309' : '#15803d',
+                          background: tItem.transfer_type === 'LOAN' ? 'var(--game-gold-soft)' : 'var(--game-accent-soft)',
+                          color: tItem.transfer_type === 'LOAN' ? 'var(--game-gold)' : 'var(--game-accent)',
                         }}
                       >
                         {tItem.transfer_type === 'LOAN' ? t('club_detail.loan_type') : t('club_detail.buy_type')}
                       </span>
                     </td>
                     <td style={{ textAlign: 'right' }}>
-                      <strong style={{ color: '#15803d', fontFamily: 'var(--font-game)' }}>
+                      <strong style={{ color: 'var(--game-accent)', fontFamily: 'var(--font-game)' }}>
                         {formatCurrency(tItem.transfer_fee)}
                       </strong>
                     </td>

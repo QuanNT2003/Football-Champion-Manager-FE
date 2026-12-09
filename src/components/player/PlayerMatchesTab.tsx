@@ -36,7 +36,7 @@ export const PlayerMatchesTab: React.FC<Props> = ({ detail }) => {
           <tbody>
             {(!detail?.matches?.list || detail.matches.list.length === 0) ? (
               <tr>
-                <td colSpan={8} style={{ textAlign: 'center', padding: '24px', color: '#94a3b8' }}>
+                <td colSpan={8} style={{ textAlign: 'center', padding: '24px', color: 'var(--game-dim)' }}>
                   {t('player.no_matches')}
                 </td>
               </tr>

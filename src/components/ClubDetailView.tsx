@@ -182,8 +182,8 @@ export const ClubDetailView: React.FC<{ onMatchSimulated?: () => void | Promise<
   if (loadingClub) {
     return (
       <div className="view-container flex flex-col items-center justify-center min-h-[60vh] gap-3">
-        <Loader2 size={40} className="animate-spin text-emerald-600" />
-        <span className="text-slate-600 font-bold text-sm tracking-wide">{t('common.loading')}...</span>
+        <Loader2 size={40} className="animate-spin text-game-accent" />
+        <span className="text-game-muted font-bold text-sm tracking-wide">{t('common.loading')}...</span>
       </div>
     );
   }
@@ -191,8 +191,8 @@ export const ClubDetailView: React.FC<{ onMatchSimulated?: () => void | Promise<
   if (!club) {
     return (
       <div className="view-container text-center py-20">
-        <Shield size={56} className="mx-auto mb-4 text-slate-300" />
-        <h3 className="text-xl font-extrabold text-slate-700">{t('common.error', 'Không tìm thấy CLB')}</h3>
+        <Shield size={56} className="mx-auto mb-4 text-game-muted" />
+        <h3 className="text-xl font-extrabold text-game-ink">{t('common.error', 'Không tìm thấy CLB')}</h3>
         <button className="btn btn-secondary mt-6" onClick={() => navigate(-1)}>
           <ArrowLeft size={16} />
           <span>{t('club_detail.back_btn')}</span>
@@ -216,14 +216,14 @@ export const ClubDetailView: React.FC<{ onMatchSimulated?: () => void | Promise<
           <span>{t('club_detail.back_btn')}</span>
         </button>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem', color: '#64748b' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem', color: 'var(--game-muted)' }}>
           <span>{subTitle(club.country) || 'Việt Nam'}</span>
           <span>•</span>
           <span
             style={{
-              color: '#15803d',
+              color: 'var(--game-accent)',
               fontWeight: 800,
-              background: '#dcfce7',
+              background: 'var(--game-accent-soft)',
               padding: '3px 10px',
               borderRadius: '6px',
             }}
@@ -252,9 +252,9 @@ export const ClubDetailView: React.FC<{ onMatchSimulated?: () => void | Promise<
             borderRadius: '8px',
             ...(activeTab === 'players'
               ? {
-                  background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-                  borderColor: '#34d399',
-                  color: '#fff',
+                  background: 'var(--game-green-strong)',
+                  borderColor: 'var(--game-success)',
+                  color: 'var(--game-on-color)',
                   boxShadow: '0 4px 12px rgba(16, 185, 129, 0.35)',
                 }
               : {}),
@@ -274,9 +274,9 @@ export const ClubDetailView: React.FC<{ onMatchSimulated?: () => void | Promise<
             borderRadius: '8px',
             ...(activeTab === 'staff'
               ? {
-                  background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-                  borderColor: '#34d399',
-                  color: '#fff',
+                  background: 'var(--game-green-strong)',
+                  borderColor: 'var(--game-success)',
+                  color: 'var(--game-on-color)',
                   boxShadow: '0 4px 12px rgba(16, 185, 129, 0.35)',
                 }
               : {}),
@@ -296,9 +296,9 @@ export const ClubDetailView: React.FC<{ onMatchSimulated?: () => void | Promise<
             borderRadius: '8px',
             ...(activeTab === 'matches'
               ? {
-                  background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-                  borderColor: '#34d399',
-                  color: '#fff',
+                  background: 'var(--game-green-strong)',
+                  borderColor: 'var(--game-success)',
+                  color: 'var(--game-on-color)',
                   boxShadow: '0 4px 12px rgba(16, 185, 129, 0.35)',
                 }
               : {}),
@@ -318,9 +318,9 @@ export const ClubDetailView: React.FC<{ onMatchSimulated?: () => void | Promise<
             borderRadius: '8px',
             ...(activeTab === 'transfers'
               ? {
-                  background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-                  borderColor: '#34d399',
-                  color: '#fff',
+                  background: 'var(--game-green-strong)',
+                  borderColor: 'var(--game-success)',
+                  color: 'var(--game-on-color)',
                   boxShadow: '0 4px 12px rgba(16, 185, 129, 0.35)',
                 }
               : {}),
@@ -340,9 +340,9 @@ export const ClubDetailView: React.FC<{ onMatchSimulated?: () => void | Promise<
             borderRadius: '8px',
             ...(activeTab === 'history'
               ? {
-                  background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-                  borderColor: '#34d399',
-                  color: '#fff',
+                  background: 'var(--game-green-strong)',
+                  borderColor: 'var(--game-success)',
+                  color: 'var(--game-on-color)',
                   boxShadow: '0 4px 12px rgba(16, 185, 129, 0.35)',
                 }
               : {}),
@@ -362,9 +362,9 @@ export const ClubDetailView: React.FC<{ onMatchSimulated?: () => void | Promise<
             borderRadius: '8px',
             ...(activeTab === 'stadium'
               ? {
-                  background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-                  borderColor: '#34d399',
-                  color: '#fff',
+                  background: 'var(--game-green-strong)',
+                  borderColor: 'var(--game-success)',
+                  color: 'var(--game-on-color)',
                   boxShadow: '0 4px 12px rgba(16, 185, 129, 0.35)',
                 }
               : {}),
@@ -395,7 +395,7 @@ export const ClubDetailView: React.FC<{ onMatchSimulated?: () => void | Promise<
             clubId={String(club.id)}
             userClubId={myClubId}
             cashBalance={myClub?.financial_accounts?.[0]?.cash_balance ?? myClub?.finances?.cash ?? 0}
-            onNavigateToMarket={isOwnClub ? () => navigate('/transfers') : undefined}
+            onNavigateToMarket={isOwnClub ? () => navigate('/transfers?tab=staff') : undefined}
           />
         </div>
       )}

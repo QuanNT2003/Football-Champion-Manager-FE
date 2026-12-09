@@ -72,7 +72,7 @@ export const ClubMatchesTab: React.FC<Props> = ({
           ))}
         </div>
 
-        <span style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 600 }}>
+        <span style={{ fontSize: '0.85rem', color: 'var(--game-muted)', fontWeight: 600 }}>
           {t('club_detail.showing_matches', 'Hiển thị: {count} trận đấu').replace(
             '{count}',
             String(filteredMatches.length),
@@ -83,13 +83,13 @@ export const ClubMatchesTab: React.FC<Props> = ({
       {/* Fixture cards list */}
       <div className="glass-panel" style={{ padding: '16px 20px' }}>
         {loadingMatches ? (
-          <div style={{ textAlign: 'center', padding: '40px 0', color: '#64748b' }}>
-            <Loader2 size={32} className="animate-spin text-emerald-600" style={{ margin: '0 auto 8px' }} />
+          <div style={{ textAlign: 'center', padding: '40px 0', color: 'var(--game-muted)' }}>
+            <Loader2 size={32} className="animate-spin text-game-accent" style={{ margin: '0 auto 8px' }} />
             <span>{t('common.loading')}...</span>
           </div>
         ) : filteredMatches.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '40px 0', color: '#64748b' }}>
-            <Calendar size={40} style={{ margin: '0 auto 8px', color: '#cbd5e1' }} />
+          <div style={{ textAlign: 'center', padding: '40px 0', color: 'var(--game-muted)' }}>
+            <Calendar size={40} style={{ margin: '0 auto 8px', color: 'var(--game-dim)' }} />
             <p>{t('club_detail.no_matches')}</p>
           </div>
         ) : (

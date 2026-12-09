@@ -18,7 +18,7 @@ export const StaffHistoryTab: React.FC<Props> = ({ detail, formatMoney }) => {
   const { t } = useTranslation();
   return (
     <div>
-      <h4 style={{ margin: '0 0 1rem 0', fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>
+      <h4 style={{ margin: '0 0 1rem 0', fontSize: '0.95rem', fontWeight: 800, color: 'var(--game-ink)' }}>
         {t('staff.history_title')}
       </h4>
 
@@ -28,8 +28,8 @@ export const StaffHistoryTab: React.FC<Props> = ({ detail, formatMoney }) => {
             <div
               key={item.id || idx}
               style={{
-                background: '#f8fafc',
-                border: '1px solid #e2e8f0',
+                background: 'var(--game-input)',
+                border: '1px solid var(--game-line)',
                 borderRadius: '10px',
                 padding: '1rem 1.25rem',
                 display: 'flex',
@@ -43,19 +43,19 @@ export const StaffHistoryTab: React.FC<Props> = ({ detail, formatMoney }) => {
                     width: 38,
                     height: 38,
                     borderRadius: '8px',
-                    background: '#e2e8f0',
+                    background: 'var(--game-hover)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}
                 >
-                  <Shield size={20} color="#64748b" />
+                  <Shield size={20} color="var(--game-muted)" />
                 </div>
                 <div>
-                  <div style={{ fontWeight: 800, fontSize: '0.92rem', color: '#0f172a' }}>
+                  <div style={{ fontWeight: 800, fontSize: '0.92rem', color: 'var(--game-ink)' }}>
                     {item.club?.name || t('staff.history_free_club', 'CLB Tự do')}
                   </div>
-                  <div style={{ fontSize: '0.78rem', color: '#64748b', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--game-muted)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                     <Calendar size={13} />
                     <span>{formatDate(item.startDate)} - {formatDate(item.endDate)}</span>
                   </div>
@@ -63,7 +63,7 @@ export const StaffHistoryTab: React.FC<Props> = ({ detail, formatMoney }) => {
               </div>
 
               <div style={{ textAlign: 'right' }}>
-                <div style={{ fontWeight: 800, color: '#16a34a', fontSize: '0.92rem' }}>
+                <div style={{ fontWeight: 800, color: 'var(--game-accent)', fontSize: '0.92rem' }}>
                   {formatMoney(item.salary)} {t('staff.per_week', '/ tuần')}
                 </div>
                 <span
@@ -72,8 +72,8 @@ export const StaffHistoryTab: React.FC<Props> = ({ detail, formatMoney }) => {
                     fontWeight: 700,
                     padding: '0.1rem 0.4rem',
                     borderRadius: '4px',
-                    background: item.status === 'ACTIVE' ? '#dcfce7' : '#f1f5f9',
-                    color: item.status === 'ACTIVE' ? '#16a34a' : '#64748b',
+                    background: item.status === 'ACTIVE' ? 'var(--game-accent-soft)' : 'var(--game-raised)',
+                    color: item.status === 'ACTIVE' ? 'var(--game-accent)' : 'var(--game-muted)',
                   }}
                 >
                   {item.status === 'ACTIVE' ? t('staff.status_active', 'Đang hiệu lực') : t('staff.status_ended', 'Đã kết thúc')}
@@ -83,7 +83,7 @@ export const StaffHistoryTab: React.FC<Props> = ({ detail, formatMoney }) => {
           ))}
         </div>
       ) : (
-        <div style={{ textAlign: 'center', padding: '2rem', color: '#94a3b8', fontSize: '0.88rem' }}>
+        <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--game-dim)', fontSize: '0.88rem' }}>
           {t('staff.no_history', 'Chưa có ghi nhận lịch sử công tác trước đây')}
         </div>
       )}

@@ -66,15 +66,15 @@ export const ClubStaffView: React.FC<Props> = ({
   const getLicenseBadge = (license: string) => {
     switch (license) {
       case 'PRO':
-        return { text: 'PRO', bg: 'linear-gradient(135deg, #f59e0b, #d97706)', color: '#ffffff' };
+        return { text: 'PRO', bg: 'var(--game-gold-strong)', color: 'var(--game-on-color)' };
       case 'A':
-        return { text: 'A', bg: 'linear-gradient(135deg, #10b981, #059669)', color: '#ffffff' };
+        return { text: 'A', bg: 'var(--game-green-strong)', color: 'var(--game-on-color)' };
       case 'B':
-        return { text: 'B', bg: 'linear-gradient(135deg, #0284c7, #0369a1)', color: '#ffffff' };
+        return { text: 'B', bg: 'var(--game-info-strong)', color: 'var(--game-on-color)' };
       case 'C':
-        return { text: 'C', bg: 'linear-gradient(135deg, #64748b, #475569)', color: '#ffffff' };
+        return { text: 'C', bg: 'linear-gradient(135deg, var(--game-line-strong), var(--game-hover))', color: 'var(--game-on-color)' };
       default:
-        return { text: license || 'C', bg: '#e2e8f0', color: '#475569' };
+        return { text: license || 'C', bg: 'var(--game-hover)', color: 'var(--game-text)' };
     }
   };
 
@@ -87,8 +87,8 @@ export const ClubStaffView: React.FC<Props> = ({
             key={i}
             size={12}
             style={{
-              color: i <= starCount ? '#f59e0b' : '#cbd5e1',
-              fill: i <= starCount ? '#f59e0b' : 'none',
+              color: i <= starCount ? 'var(--game-gold)' : 'var(--game-dim)',
+              fill: i <= starCount ? 'var(--game-gold)' : 'none',
             }}
           />
         ))}
@@ -124,10 +124,10 @@ export const ClubStaffView: React.FC<Props> = ({
         {/* Total Staff */}
         <div
           style={{
-            background: '#ffffff',
+            background: 'var(--game-surface)',
             borderRadius: '14px',
             padding: '1.25rem',
-            border: '1px solid #e2e8f0',
+            border: '1px solid var(--game-line)',
             boxShadow: '0 2px 4px rgba(0,0,0,0.03)',
             display: 'flex',
             alignItems: 'center',
@@ -139,8 +139,8 @@ export const ClubStaffView: React.FC<Props> = ({
               width: 48,
               height: 48,
               borderRadius: '12px',
-              background: '#ecfdf5',
-              color: '#059669',
+              background: 'var(--game-accent-soft)',
+              color: 'var(--game-success)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -149,11 +149,11 @@ export const ClubStaffView: React.FC<Props> = ({
             <Users size={24} />
           </div>
           <div>
-            <div style={{ fontSize: '0.8rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>
+            <div style={{ fontSize: '0.8rem', color: 'var(--game-muted)', fontWeight: 700, textTransform: 'uppercase' }}>
               {t('staff.total_members', 'Quy Mô Nhân Sự')}
             </div>
-            <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#0f172a' }}>
-              {staffList.length} <span style={{ fontSize: '0.9rem', color: '#64748b', fontWeight: 600 }}>{t('staff.member_unit', 'thành viên')}</span>
+            <div style={{ fontSize: '1.4rem', fontWeight: 900, color: 'var(--game-ink)' }}>
+              {staffList.length} <span style={{ fontSize: '0.9rem', color: 'var(--game-muted)', fontWeight: 600 }}>{t('staff.member_unit', 'thành viên')}</span>
             </div>
           </div>
         </div>
@@ -161,10 +161,10 @@ export const ClubStaffView: React.FC<Props> = ({
         {/* Total Weekly Wages */}
         <div
           style={{
-            background: '#ffffff',
+            background: 'var(--game-surface)',
             borderRadius: '14px',
             padding: '1.25rem',
-            border: '1px solid #e2e8f0',
+            border: '1px solid var(--game-line)',
             boxShadow: '0 2px 4px rgba(0,0,0,0.03)',
             display: 'flex',
             alignItems: 'center',
@@ -176,8 +176,8 @@ export const ClubStaffView: React.FC<Props> = ({
               width: 48,
               height: 48,
               borderRadius: '12px',
-              background: '#fef3c7',
-              color: '#d97706',
+              background: 'var(--game-gold-soft)',
+              color: 'var(--game-gold)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -186,11 +186,11 @@ export const ClubStaffView: React.FC<Props> = ({
             <Briefcase size={24} />
           </div>
           <div>
-            <div style={{ fontSize: '0.8rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>
+            <div style={{ fontSize: '0.8rem', color: 'var(--game-muted)', fontWeight: 700, textTransform: 'uppercase' }}>
               {t('staff.total_wage_bill', 'Tổng Quỹ Lương Staff')}
             </div>
-            <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#059669' }}>
-              {formatMoney(totalWage)} <span style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 600 }}>{t('staff.per_week', '/ tuần')}</span>
+            <div style={{ fontSize: '1.4rem', fontWeight: 900, color: 'var(--game-success)' }}>
+              {formatMoney(totalWage)} <span style={{ fontSize: '0.85rem', color: 'var(--game-muted)', fontWeight: 600 }}>{t('staff.per_week', '/ tuần')}</span>
             </div>
           </div>
         </div>
@@ -198,10 +198,10 @@ export const ClubStaffView: React.FC<Props> = ({
         {/* Head Coach Status */}
         <div
           style={{
-            background: '#ffffff',
+            background: 'var(--game-surface)',
             borderRadius: '14px',
             padding: '1.25rem',
-            border: '1px solid #e2e8f0',
+            border: '1px solid var(--game-line)',
             boxShadow: '0 2px 4px rgba(0,0,0,0.03)',
             display: 'flex',
             alignItems: 'center',
@@ -221,8 +221,8 @@ export const ClubStaffView: React.FC<Props> = ({
                 width: 48,
                 height: 48,
                 borderRadius: '12px',
-                background: '#fee2e2',
-                color: '#dc2626',
+                background: 'var(--game-danger-soft)',
+                color: 'var(--game-danger)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -232,10 +232,10 @@ export const ClubStaffView: React.FC<Props> = ({
             </div>
           )}
           <div>
-            <div style={{ fontSize: '0.8rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>
+            <div style={{ fontSize: '0.8rem', color: 'var(--game-muted)', fontWeight: 700, textTransform: 'uppercase' }}>
               {t('staff.current_head_coach', 'HLV Trưởng Hiện Tại')}
             </div>
-            <div style={{ fontSize: '1.05rem', fontWeight: 800, color: headCoach ? '#0f172a' : '#dc2626' }}>
+            <div style={{ fontSize: '1.05rem', fontWeight: 800, color: headCoach ? 'var(--game-ink)' : 'var(--game-danger)' }}>
               {headCoach ? headCoach.name : t('staff.no_head_coach', 'Chưa Có HLV Trưởng!')}
             </div>
           </div>
@@ -245,10 +245,10 @@ export const ClubStaffView: React.FC<Props> = ({
       {/* 2. Control Bar: Filter, Search, Action */}
       <div
         style={{
-          background: '#ffffff',
+          background: 'var(--game-surface)',
           borderRadius: '14px',
           padding: '1rem 1.25rem',
-          border: '1px solid #e2e8f0',
+          border: '1px solid var(--game-line)',
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
@@ -259,7 +259,7 @@ export const ClubStaffView: React.FC<Props> = ({
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: 1, minWidth: '260px' }}>
           {/* Search Input */}
           <div style={{ position: 'relative', flex: 1, maxWidth: '320px' }}>
-            <Search size={16} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }} />
+            <Search size={16} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: 'var(--game-dim)' }} />
             <input
               type="text"
               placeholder={t('staff.search_placeholder', 'Tìm theo tên nhân sự, quốc gia...')}
@@ -269,7 +269,7 @@ export const ClubStaffView: React.FC<Props> = ({
                 width: '100%',
                 padding: '0.55rem 0.75rem 0.55rem 2.1rem',
                 borderRadius: '8px',
-                border: '1px solid #cbd5e1',
+                border: '1px solid var(--game-line-strong)',
                 fontSize: '0.88rem',
               }}
             />
@@ -277,18 +277,18 @@ export const ClubStaffView: React.FC<Props> = ({
 
           {/* Role Filter */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-            <Filter size={16} color="#64748b" />
+            <Filter size={16} color="var(--game-muted)" />
             <select
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value)}
               style={{
                 padding: '0.55rem 0.75rem',
                 borderRadius: '8px',
-                border: '1px solid #cbd5e1',
+                border: '1px solid var(--game-line-strong)',
                 fontSize: '0.88rem',
                 fontWeight: 600,
-                color: '#334155',
-                background: '#ffffff',
+                color: 'var(--game-text)',
+                background: 'var(--game-surface)',
                 maxWidth: '260px',
               }}
             >
@@ -350,17 +350,17 @@ export const ClubStaffView: React.FC<Props> = ({
 
       {/* 3. Danh sách thẻ nhân sự trong CLB */}
       {loading ? (
-        <div style={{ textAlign: 'center', padding: '4rem 1rem', background: '#ffffff', borderRadius: '14px', border: '1px solid #e2e8f0' }}>
+        <div style={{ textAlign: 'center', padding: '4rem 1rem', background: 'var(--game-surface)', borderRadius: '14px', border: '1px solid var(--game-line)' }}>
           <div className="spinner" style={{ width: 32, height: 32, margin: '0 auto 1rem' }} />
-          <div style={{ color: '#64748b' }}>{t('staff.loading_club_staff', 'Đang nạp dữ liệu ban huấn luyện CLB...')}</div>
+          <div style={{ color: 'var(--game-muted)' }}>{t('staff.loading_club_staff', 'Đang nạp dữ liệu ban huấn luyện CLB...')}</div>
         </div>
       ) : filteredStaff.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '4rem 1rem', background: '#ffffff', borderRadius: '14px', border: '1px solid #e2e8f0' }}>
-          <Users size={48} color="#94a3b8" style={{ margin: '0 auto 1rem' }} />
-          <h4 style={{ margin: '0 0 0.5rem', fontWeight: 800, color: '#0f172a' }}>
+        <div style={{ textAlign: 'center', padding: '4rem 1rem', background: 'var(--game-surface)', borderRadius: '14px', border: '1px solid var(--game-line)' }}>
+          <Users size={48} color="var(--game-dim)" style={{ margin: '0 auto 1rem' }} />
+          <h4 style={{ margin: '0 0 0.5rem', fontWeight: 800, color: 'var(--game-ink)' }}>
             {t('staff.empty_club_staff', 'Chưa Có Nhân Sự Nào')}
           </h4>
-          <p style={{ margin: 0, color: '#64748b', fontSize: '0.9rem' }}>
+          <p style={{ margin: 0, color: 'var(--game-muted)', fontSize: '0.9rem' }}>
             {t('staff.empty_club_staff_desc', 'Hãy ghé qua Thị trường Tuyển mộ để ký hợp đồng với những chuyên gia bóng đá hàng đầu.')}
           </p>
           {onNavigateToMarket && (
@@ -381,7 +381,7 @@ export const ClubStaffView: React.FC<Props> = ({
             const styleKey = st.tacticalStyle ? st.tacticalStyle.toLowerCase() : '';
             const styleLabel = styleKey ? t(`staff.style_${styleKey}`, st.tacticalStyle) : (st.tacticalStyle || 'BALANCED');
             const staffOvr = st.ovr || st.overall_rating || 60;
-            const ovrColor = staffOvr >= 65 ? '#10b981' : staffOvr >= 55 ? '#0284c7' : '#64748b';
+            const ovrColor = staffOvr >= 65 ? 'var(--game-success)' : staffOvr >= 55 ? 'var(--game-info)' : 'var(--game-muted)';
             const ovrBg = staffOvr >= 65 ? 'rgba(16, 185, 129, 0.12)' : staffOvr >= 55 ? 'rgba(2, 132, 199, 0.12)' : 'rgba(100, 116, 139, 0.12)';
 
             return (
@@ -389,9 +389,9 @@ export const ClubStaffView: React.FC<Props> = ({
                 key={st.id}
                 onClick={() => setSelectedStaff(st)}
                 style={{
-                  background: '#ffffff',
+                  background: 'var(--game-surface)',
                   borderRadius: '14px',
-                  border: '1px solid #e2e8f0',
+                  border: '1px solid var(--game-line)',
                   padding: '1.25rem',
                   display: 'flex',
                   flexDirection: 'column',
@@ -403,12 +403,12 @@ export const ClubStaffView: React.FC<Props> = ({
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform = 'translateY(-2px)';
                   e.currentTarget.style.boxShadow = '0 8px 16px rgba(0,0,0,0.08)';
-                  e.currentTarget.style.borderColor = '#94a3b8';
+                  e.currentTarget.style.borderColor = 'var(--game-line-active)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.transform = 'translateY(0)';
                   e.currentTarget.style.boxShadow = '0 2px 5px rgba(0,0,0,0.03)';
-                  e.currentTarget.style.borderColor = '#e2e8f0';
+                  e.currentTarget.style.borderColor = 'var(--game-line)';
                 }}
               >
                 {/* Header: Avatar, Name, License, Role */}
@@ -445,7 +445,7 @@ export const ClubStaffView: React.FC<Props> = ({
                         style={{
                           fontWeight: 800,
                           fontSize: '0.96rem',
-                          color: '#0f172a',
+                          color: 'var(--game-ink)',
                           whiteSpace: 'nowrap',
                           overflow: 'hidden',
                           textOverflow: 'ellipsis',
@@ -472,7 +472,7 @@ export const ClubStaffView: React.FC<Props> = ({
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginTop: '0.2rem', flexWrap: 'wrap' }}>
                       <RoleBadge role={st.role || st.staffType} size="sm" />
 
-                      <span style={{ fontSize: '0.74rem', color: '#64748b', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+                      <span style={{ fontSize: '0.74rem', color: 'var(--game-muted)', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
                         {st.age && <span>{t('staff.age_format', '{age} tuổi').replace('{age}', String(st.age))}</span>}
                         {st.countryFlag && <img src={st.countryFlag} alt="" style={{ width: 14, height: 10, borderRadius: 2 }} />}
                         <span>{st.countryCode || st.nationality}</span>
@@ -484,7 +484,7 @@ export const ClubStaffView: React.FC<Props> = ({
                 {/* Body Specs */}
                 <div
                   style={{
-                    background: '#f8fafc',
+                    background: 'var(--game-input)',
                     borderRadius: '10px',
                     padding: '0.65rem 0.85rem',
                     fontSize: '0.82rem',
@@ -494,29 +494,29 @@ export const ClubStaffView: React.FC<Props> = ({
                   }}
                 >
                   <div>
-                    <span style={{ color: '#64748b' }}>{t('staff.philosophy_label', 'Triết lý:')} </span>
-                    <strong style={{ color: '#16a34a' }}>{styleLabel}</strong>
+                    <span style={{ color: 'var(--game-muted)' }}>{t('staff.philosophy_label', 'Triết lý:')} </span>
+                    <strong style={{ color: 'var(--game-accent)' }}>{styleLabel}</strong>
                   </div>
                   <div>
-                    <span style={{ color: '#64748b' }}>{t('staff.formation_label', 'Sơ đồ:')} </span>
-                    <strong style={{ color: '#0f172a' }}>{st.preferredFormation?.name || '4-3-3'}</strong>
+                    <span style={{ color: 'var(--game-muted)' }}>{t('staff.formation_label', 'Sơ đồ:')} </span>
+                    <strong style={{ color: 'var(--game-ink)' }}>{st.preferredFormation?.name || '4-3-3'}</strong>
                   </div>
                   <div>
-                    <span style={{ color: '#64748b' }}>{t('staff.weekly_wage_label', 'Lương tuần:')} </span>
-                    <strong style={{ color: '#d97706' }}>{formatMoney(st.wage)}</strong>
+                    <span style={{ color: 'var(--game-muted)' }}>{t('staff.weekly_wage_label', 'Lương tuần:')} </span>
+                    <strong style={{ color: 'var(--game-gold)' }}>{formatMoney(st.wage)}</strong>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                    <span style={{ color: '#64748b' }}>{t('staff.reputation_label', 'Danh tiếng:')} </span>
+                    <span style={{ color: 'var(--game-muted)' }}>{t('staff.reputation_label', 'Danh tiếng:')} </span>
                     {renderStars(st.reputation)}
                   </div>
                 </div>
 
                 {/* Footer Action */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.78rem', color: '#64748b', paddingTop: '0.25rem' }}>
-                  <span style={{ color: '#16a34a', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.78rem', color: 'var(--game-muted)', paddingTop: '0.25rem' }}>
+                  <span style={{ color: 'var(--game-accent)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
                     <UserCheck size={14} /> {t('staff.official_contract', 'Hợp đồng chính thức')}
                   </span>
-                  <span style={{ color: '#0284c7', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.2rem' }}>
+                  <span style={{ color: 'var(--game-info)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.2rem' }}>
                     {t('staff.view_profile', 'Xem hồ sơ')} <ChevronRight size={14} />
                   </span>
                 </div>

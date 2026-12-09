@@ -50,7 +50,7 @@ export const PlayerInjuriesTab: React.FC<Props> = ({ detail }) => {
                       <tbody>
                         {(!detail?.injuries_tab?.history || detail.injuries_tab.history.length === 0) ? (
                           <tr>
-                            <td colSpan={5} style={{ textAlign: 'center', padding: '24px', color: '#94a3b8' }}>
+                            <td colSpan={5} style={{ textAlign: 'center', padding: '24px', color: 'var(--game-dim)' }}>
                               {t('injury.no_injuries', 'Chưa có hồ sơ chấn thương nào trong cơ sở dữ liệu')}
                             </td>
                           </tr>
