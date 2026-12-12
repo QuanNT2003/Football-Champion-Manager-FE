@@ -16,7 +16,8 @@
     "test:finances": "node --test test/finances.test.cjs test/sponsorship-localization.test.cjs test/finance-workspace.test.cjs",
     "test": "node --test test/*.test.cjs",
     "test:training": "node --test test/training.test.cjs",
-    "check:v2-parity": "node scripts/check-v2-parity.mjs"
+    "check:v2-parity": "node scripts/check-v2-parity.mjs",
+    "test:scouting": "node --test test/scouting.test.cjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
