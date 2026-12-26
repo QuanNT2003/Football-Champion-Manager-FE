@@ -115,7 +115,8 @@ export const ClubStaffView: React.FC<Props> = ({
 
   // Calculate telemetry
   const totalWage = staffList.reduce((acc, cur) => acc + (cur.wage || 0), 0);
-  const headCoach = staffList.find((s) => s.role === 'HEAD_COACH' || s.staffType === 'HEAD_COACH' || s.staffType === 'COACH') || staffList[0];
+  const headCoach = staffList.find((s) => s.role === 'HEAD_COACH')
+    || staffList.find((s) => s.role === 'ASSISTANT_COACH');
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
@@ -211,7 +212,7 @@ export const ClubStaffView: React.FC<Props> = ({
           {headCoach ? (
             <StaffAvatar
               name={headCoach.name}
-              role={headCoach.staffType}
+              role={headCoach.role || headCoach.staffType}
               photoUrl={headCoach.photoUrl || (headCoach as any).photo_url}
               size={48}
             />
@@ -379,7 +380,7 @@ export const ClubStaffView: React.FC<Props> = ({
           {filteredStaff.map((st) => {
             const licenseBadge = getLicenseBadge(st.coachingLicense);
             const styleKey = st.tacticalStyle ? st.tacticalStyle.toLowerCase() : '';
-            const styleLabel = styleKey ? t(`staff.style_${styleKey}`, st.tacticalStyle) : (st.tacticalStyle || 'BALANCED');
+            const styleLabel = styleKey ? t(`staff.style_${styleKey}`, st.tacticalStyle) : t('staff.style_balanced');
             const staffOvr = st.ovr || st.overall_rating || 60;
             const ovrColor = staffOvr >= 65 ? 'var(--game-success)' : staffOvr >= 55 ? 'var(--game-info)' : 'var(--game-muted)';
             const ovrBg = staffOvr >= 65 ? 'rgba(16, 185, 129, 0.12)' : staffOvr >= 55 ? 'rgba(2, 132, 199, 0.12)' : 'rgba(100, 116, 139, 0.12)';
