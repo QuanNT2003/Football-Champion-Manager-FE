@@ -14,7 +14,7 @@ function competitionPath(item: Competition, countryId?: string) {
 
 export function CompetitionBoard({ club, competitions }: { club: Club; competitions: Competition[] }) {
   const { t } = useTranslation();
-  const { comp, round, status, subTitle } = useTournamentLocale();
+  const { comp, status, subTitle } = useTournamentLocale();
   const [tab, setTab] = useState<'competitions' | 'friends'>('competitions');
 
   return (
@@ -36,12 +36,12 @@ export function CompetitionBoard({ club, competitions }: { club: Club; competiti
               <Link key={item.id} to={competitionPath(item, club.country_id)} className="game-board-row">
                 <span className={`game-board-icon game-board-icon-${item.color}`}><Trophy size={17} /></span>
                 <span>
-                  <strong>{comp(item.name)}</strong>
+                  <strong>{comp(item.name, { competition_type: item.competition_type })}</strong>
                   <small>{subTitle(item.sub_title)}</small>
                 </span>
                 <span className="game-board-result">
                   {item.round_label
-                    ? round(item.round_label)
+                    ? status(item.round_label)
                     : item.rank != null ? `#${item.rank}` : status(item.status_label)}
                   {item.points != null && <small>{item.points} {t('common.points')}</small>}
                 </span>
