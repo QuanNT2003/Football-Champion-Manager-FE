@@ -47,7 +47,7 @@
 .game-profile-button { color: var(--game-ink); }
 .game-profile-initials { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--game-accent-soft); color: var(--game-accent); font-size: 10px; font-weight: 700; }
 .game-federation-grid, .game-profile-popup { position: absolute; right: 24px; top: 100%; margin-top: 8px; display: grid; gap: 20px; max-height: min(70vh,580px); overflow-y: auto; border: 1px solid var(--game-line); border-radius: 12px; padding: 20px; background: white; color: var(--game-text); box-shadow: var(--shadow-elevated); }
-.game-federation-grid { width: min(720px,calc(100% - 32px)); grid-template-columns: repeat(3,minmax(0,1fr)); }
+.game-federation-grid { width: min(900px,calc(100% - 32px)); grid-template-columns: repeat(4,minmax(0,1fr)); }
 .game-federation-grid h2 { display: flex; align-items: center; gap: 7px; margin-bottom: 9px; font-size: 12px; font-weight: 700; color: var(--game-ink); }
 .game-federation-grid h2 svg { color: var(--game-accent); }
 .game-federation-grid a { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 7px; font-size: 11px; border-radius: 6px; }
