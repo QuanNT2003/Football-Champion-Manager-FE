@@ -359,6 +359,7 @@ export function App() {
             <TransfersView
               currentClubId={club?.id || '1'}
               cashBalance={cashBalance}
+              timeline={timeline}
               onRefreshFinance={refreshClubData}
             />
           }

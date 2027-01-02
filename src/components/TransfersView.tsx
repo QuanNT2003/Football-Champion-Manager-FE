@@ -2,7 +2,8 @@ import { useTranslation } from '../i18n';
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { transfersApi, StaffMarketItem, FilterOptionsResponse } from '../services/transfers.service';
-import { Player } from '../types';
+import { gameWorldApi } from '../services/gameWorld.service';
+import { Player, TimelineData } from '../types';
 import { ShoppingCart, Users } from 'lucide-react';
 
 import { PlayerMarketTable } from './transfers/PlayerMarketTable';
@@ -11,21 +12,45 @@ import { PlayerDetailModal } from './player';
 import { StaffDetailModal } from './staff';
 import { PlayerSkillFilterModal, SkillFilterValues } from './transfers/PlayerSkillFilterModal';
 import { StaffFilterModal, StaffFilterValues } from './transfers/StaffFilterModal';
+import { TransferWindowClosedNotice } from './common/TransferWindowClosedNotice';
 
 interface TransfersViewProps {
   currentClubId: string;
   cashBalance: number;
+  timeline?: TimelineData | null;
   onRefreshFinance: () => void;
 }
 
 export const TransfersView: React.FC<TransfersViewProps> = ({
   currentClubId,
   cashBalance,
+  timeline,
   onRefreshFinance,
 }) => {
   const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const isStaffMarket = searchParams.get('tab') === 'staff';
+  const [freshTimeline, setFreshTimeline] = useState<TimelineData | null>(timeline ?? null);
+
+  useEffect(() => {
+    if (timeline) setFreshTimeline(timeline);
+  }, [timeline]);
+
+  useEffect(() => {
+    let active = true;
+    gameWorldApi.getTimeline('1')
+      .then((tl) => {
+        if (active && tl) setFreshTimeline(tl);
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, [isStaffMarket]);
+
+  const activeTimeline = freshTimeline ?? timeline ?? null;
+  const isTransferWindowOpen = activeTimeline?.season
+    ? Boolean(activeTimeline.season.is_transfer_window_open)
+    : null;
+  const currentSeasonDay = activeTimeline?.season?.current_day ?? null;
 
   // Player Market States
   const [marketPlayers, setMarketPlayers] = useState<Player[]>([]);
@@ -131,11 +156,12 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
   useEffect(() => {
     if (isStaffMarket) {
       loadStaff();
-    } else {
+    } else if (isTransferWindowOpen === true) {
       loadMarket();
     }
   }, [
     isStaffMarket,
+    isTransferWindowOpen,
     page,
     statusFilter,
     positionFilter,
@@ -357,6 +383,8 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
           onOpenOfferModal={handleOpenStaffOffer}
           onOpenHireModal={handleOpenStaffOffer}
         />
+      ) : isTransferWindowOpen === false ? (
+        <TransferWindowClosedNotice seasonDay={currentSeasonDay} />
       ) : (
         <PlayerMarketTable
           players={marketPlayers}
